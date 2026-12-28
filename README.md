@@ -11,8 +11,9 @@ a different architectural shape. Switch between them with a single command.
 ## Content structure
 
 - **Course 1 — How to use iii** (profiles 1–60): building apps with iii workers — foundations, data, agentic, automation, infrastructure, **the iii console app (42)**, IDE, distributed, protocols, architecture, security.
-- **Course 2 — How to build on iii** (profiles 61–124): production agentic services, data platform, every language, SDKs, publishing workers/kits/executables, iii cloud (121–124), browser SDK, agent kits, registry.
-- **Book** (hands-on-iii): both courses combined, plus VPS self-hosting, deep cloud operations, and running your whole business platform on iii.
+- **Course 2 — How to build on iii** (profiles 61–120): production agentic services, data platform, every language, your own SDK, custom workers/kits/executables, publishing to the registry, deployment strategies. (Kept long on purpose — this is the bulk of the book.)
+- **Course 3 — iii cloud & the iii platform** (profiles 121–127): deep dive on iii cloud — auth (login / `III_TOKEN` / OIDC), deploy (folder or commit), rollback, multi-environment management — plus the remaining iii products: browser SDK (125), agent kits (126), and the registry (127).
+- **Book** (hands-on-iii): parts 1 + 2 + 3 together — all 127 profiles, nothing additional.
 
 
 ## Why iii is a platform engine
