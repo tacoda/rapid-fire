@@ -33,3 +33,7 @@ iii.config.yaml
 
 # OS
 .DS_Store
+
+# Rust build output (profile 120 executable)
+/target/
+profiles/*/target/

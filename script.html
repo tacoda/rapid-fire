@@ -56,7 +56,7 @@ footer { text-align: center; padding: 2rem; color: var(--muted-foreground); font
 <header>
   <div>
     <h1>rapid-fire</h1>
-    <div class="eyebrow">Video script · Part 1 "Use iii": 1–60 · Part 2 "Build on iii": 61–111 · Part 3 "Share, host & deliver": 112–129 · 129 profiles</div>
+    <div class="eyebrow">Video script · Part 1 "Use iii": 1–60 · Part 2 "Build on iii": 61–111 · Part 3 "Share, host & deliver": 112–130 · 130 profiles</div>
   </div>
   <button class="theme-toggle">☾ dark</button>
 </header>
@@ -864,7 +864,7 @@ footer { text-align: center; padding: 2rem; color: var(--muted-foreground); font
 <span class="prompt">$ </span>iii compose --up</pre>
   <p class="cue-text">Switch to <code>ruby-sdk</code> and start the engine. Call functions from the profile README.</p>
 </section>
-<section class="course-break"><h2>Part 3 — Share, host &amp; deliver (112–129)</h2><p>Publish to the registry &amp; contribute to iii open source (112/119/120/127) · deploy strategies &amp; targets — VPS self-host vs iii cloud (116–117) · iii cloud deep dive: auth, CI delivery, rollback, environments (121–124) · browser SDK, agent kits, registry (125–127), practices capstone: testing (128), observation &amp; learnings (129). The book is exactly these three parts together.</p></section>
+<section class="course-break"><h2>Part 3 — Share, host &amp; deliver (112–130)</h2><p>Publish to the registry &amp; contribute to iii open source (112/119/120/127) · deploy strategies &amp; targets — VPS self-host vs iii cloud (116–117) · iii cloud deep dive: auth, CI delivery, rollback, environments (121–124) · browser SDK, agent kits, registry (125–127), practices capstone: testing (128), observation &amp; learnings (129), standards &amp; regulations (130). The book is exactly these three parts together.</p></section>
 <section class="scene" id="scene-112">
   <div class="scene-index"><span class="num">112</span><span class="profile-name">audit-log</span></div>
   <h3>audit-log: Publish Your Custom Worker</h3>
@@ -986,7 +986,6 @@ footer { text-align: center; padding: 2rem; color: var(--muted-foreground); font
 <span class="prompt">$ </span>iii compose --up</pre>
   <p class="cue-text">Switch to <code>testing</code> and start the engine. Call functions from the profile README.</p>
 </section>
-<div class="course-end-note">◉ Part 3 ends — all 129 profiles complete. Book: hands-on-iii = parts 1 + 2 + 3, nothing additional.</div>
 <section class="scene" id="scene-129">
   <div class="scene-index"><span class="num">129</span><span class="profile-name">analytics-learnings</span></div>
   <h3>Analytics & learnings (practice)</h3>
@@ -994,7 +993,16 @@ footer { text-align: center; padding: 2rem; color: var(--muted-foreground); font
 <span class="prompt">$ </span>iii compose --up</pre>
   <p class="cue-text">Switch to <code>analytics-learnings</code> and start the engine. Call functions from the profile README.</p>
 </section>
-<section class="section-note"><h2>Cross-cutting practices — woven through every part</h2><p><b>Observation / data-gathering:</b> any data that can inform a future decision about the product or platform — logs, traces, metrics, events, evals, agent logs, audit trails (20, 38, 41–43, 85, 112, 118, 119, 129). <b>Analytics &amp; learnings:</b> act on that data — events → metrics → evals → promote the best config (129). Also: testing (128, 14), security (61–64, 83), resilience (29–31, 54, 58–60, 115), compliance (112, 70, 113), cost (81), config &amp; flags (36, 124), incident response (23, 118), release &amp; deployment (116, 117, 121–124), documentation (every README).</p></section>
+<section class="act-header"><h2>Act 23 — Standards, regulations & compliance</h2><p>Policy-as-code + evidence-backed proof from the observation layer: HIPAA, SOC 2, PCI-DSS, SOX, GDPR, company policy.</p></section>
+<div class="course-end-note">◉ Part 3 ends — all 130 profiles complete. Book: hands-on-iii = parts 1 + 2 + 3, nothing additional.</div>
+<section class="scene" id="scene-130">
+  <div class="scene-index"><span class="num">130</span><span class="profile-name">compliance-standards</span></div>
+  <h3>Standards, regulations & policy compliance</h3>
+  <pre class="code"><span class="prompt">$ </span>./switch 130
+<span class="prompt">$ </span>iii compose --up</pre>
+  <p class="cue-text">Switch to <code>compliance-standards</code> and start the engine. Call functions from the profile README.</p>
+</section>
+<section class="section-note"><h2>Cross-cutting practices — woven through every part</h2><p><b>Observation / data-gathering:</b> any data that can inform a future decision about the product or platform — logs, traces, metrics, events, evals, agent logs, audit trails (20, 38, 41–43, 85, 112, 118, 119, 129). <b>Analytics &amp; learnings:</b> act on that data — events → metrics → evals → promote the best config (129). Also: testing (128, 14), security (61–64, 83), resilience (29–31, 54, 58–60, 115), compliance (112, 70, 113), cost (81), config &amp; flags (36, 124), incident response (23, 118), release &amp; deployment (116, 117, 121–124), <b>standards &amp; regulations</b> (130: policy-as-code + evidence-backed proof — HIPAA/SOC 2/PCI-DSS/SOX/GDPR fed by observation data), documentation (every README).</p></section>
 </main>
 <footer>rapid-fire · iii 0.28.1 · observer API · <a href="https://iii.dev">iii.dev</a></footer>
 <script>

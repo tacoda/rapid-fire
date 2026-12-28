@@ -25,6 +25,6 @@
 fn main() {
     match std::env::var("III_URL") {
         Ok(url) => println!("Connecting to engine at {}", url),
-        Err(_) => println!(r#"{"mode":"standalone","result":"ok"}"#),
+        Err(_) => println!("{}", r#"{"mode":"standalone","result":"ok"}"#),
     }
 }

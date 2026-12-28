@@ -91,9 +91,13 @@ case "${1:-}" in
     cp "$profile_dir/worker-compose.yaml" "$COMPOSE_FILE"
     rm -rf "$ROOT/workers"
     [ -d "$profile_dir/workers" ] && cp -r "$profile_dir/workers" "$ROOT/workers"
-    rm -rf "$ROOT/config" "$ROOT/data" "$ROOT/state"
-    for d in config data state settings rules prompts; do
+    rm -rf "$ROOT/config" "$ROOT/data" "$ROOT/state" "$ROOT/src" "$ROOT/target"
+    for d in config data state settings rules prompts src target; do
       [ -d "$profile_dir/$d" ] && cp -r "$profile_dir/$d" "$ROOT/$d"
+    done
+    # build manifests/files some profiles need (rust executable, go, etc.)
+    for f in Cargo.toml Cargo.lock go.mod go.sum package.json; do
+      [ -f "$profile_dir/$f" ] && cp "$profile_dir/$f" "$ROOT/$f"
     done
     # Copy .env files — but NEVER overwrite .env.models (user-owned, root-level)
     for env_file in .env .env.forge; do

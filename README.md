@@ -1,7 +1,7 @@
-# rapid-fire — 129 iii apps in one repo
+# rapid-fire — 130 iii apps in one repo
 
 A rapid-fire tour of what you can build on [iii](https://iii.dev) — the
-process communication engine. One repo, 129 swappable profiles, each showing
+process communication engine. One repo, 130 swappable profiles, each showing
 a different architectural shape. Switch between them with a single command.
 
 > **iii 0.28.1** · Uses the **observer API** (0.26+) — `worker.observe()`
@@ -31,7 +31,7 @@ The spine of the whole repo — four lines plus cross-cutting practices, each ma
 | **Testing & verification** | assert on functions, state, HTTP routes; suites in CI | 128, 14 | woven from 1 |
 | **Security & access** | authn, RBAC, secrets, input validation, sandboxing | 61–64, 23, 83 | 2 |
 | **Resilience & reliability** | rate limit, cache, circuit breaker, bulkhead, health, graceful shutdown, timeouts, idempotency | 29–31, 54, 58–60, 115 | 1–2 |
-| **Compliance & audit** | immutable audit log, retention, multi-tenancy | 112, 70, 113 | 3 |
+| **Compliance, regulations & policy** | immutable audit log, retention, tenancy + policy-as-code with evidence-backed reports (HIPAA, SOC 2, PCI-DSS, SOX, GDPR…) | 112, 70, 113, 130 | 3 |
 | **Cost management** | track and budget LLM/agent spend | 81 | 2 |
 | **Configuration & flags** | feature flags, env-based config per environment | 36, 124 | 1, 3 |
 | **Incident response** | detect → alert → remediate → postmortem | 23, 118 | 1–2 |
@@ -40,8 +40,8 @@ The spine of the whole repo — four lines plus cross-cutting practices, each ma
 
 - **Part 1 — Use iii** (profiles 1–60): foundations, data, agentic, automation, infrastructure patterns, **the iii console app (42)**, IDE, distributed (44), protocols, architecture, security.
 - **Part 2 — Build on iii** (profiles 61–111): security (61–64), production integrations (71–75), production agentic services (76–85), data platform (86–90), **every language** (91–111 incl. the Ruby SDK), business workflows (106–108). (Kept long on purpose — this is the bulk of the book.)
-- **Part 3 — Share, host & deliver** (profiles 112–129): SaaS/compliance patterns (112–115), deploy strategies (116) and deploy targets — self-host on a VPS vs iii cloud (117), alerting & monitoring kit (118–119), publishing artifacts + contributing (112/119/120/127), **iii cloud deep dive** (121 auth, 122 deploy & CI delivery, 123 rollback, 124 environments), iii products — browser SDK (125), agent kits (126), registry (127) — and the cross-cutting practices capstone: testing (128), observation/analytics & learnings (129).
-- **Book** (hands-on-iii): parts 1 + 2 + 3 together — all 129 profiles, nothing additional.
+- **Part 3 — Share, host & deliver** (profiles 112–130): SaaS/compliance patterns (112–115), deploy strategies (116) and deploy targets — self-host on a VPS vs iii cloud (117), alerting & monitoring kit (118–119), publishing artifacts + contributing (112/119/120/127), **iii cloud deep dive** (121 auth, 122 deploy & CI delivery, 123 rollback, 124 environments), iii products — browser SDK (125), agent kits (126), registry (127) — cross-cutting practices capstone: testing (128), observation/analytics & learnings (129), standards & regulations (130).
+- **Book** (hands-on-iii): parts 1 + 2 + 3 together — all 130 profiles, nothing additional.
 
 
 ## Why iii is a platform engine
@@ -88,7 +88,7 @@ iii compose --up
 iii call echo::hello --json '{"name":"world"}'
 ```
 
-## The 129 profiles
+## The 130 profiles
 
 ### Act 1 — Foundations (the primitives)
 
@@ -353,7 +353,27 @@ iii build --publish           # -> package://your-org/your-worker:0.1.0
 | iii.dev/docs + SDKs (Python/Node/Rust/Browser) | Docs and language SDKs | Doc PRs, SDK improvements, examples |
 
 - Workflow: fork → branch → PR. The registry also lists community workers, so a merged worker or a published `package://` both end up discoverable on workers.iii.dev
-- Publishing (channel 1) is for *your* apps; contributing (channel 2) is for improving *the platform* — this repo's 129 profiles are designed to generate exactly the feedback and examples that feed both
+- Publishing (channel 1) is for *your* apps; contributing (channel 2) is for improving *the platform* — this repo's 130 profiles are designed to generate exactly the feedback and examples that feed both
+
+### Standards, regulations & policy compliance (part 3 — profile 130)
+
+Regulations are **policies + rules + proof** — and the proof is data the platform
+already collects. Observation feeds compliance: every control's evidence *is*
+observed data (audit log 112, logs/traces/metrics 38/41–43/85/129, deploy
+history 122–124). Profile **130 `compliance-standards`** implements the loop:
+policy-as-code + checks + evidence-citing reports.
+
+| Standard | iii controls | Proof |
+|---|---|---|
+| HIPAA | RBAC 61–62, secrets 63, retention 70, audit 112, TLS 117 | audit log + access logs |
+| SOC 2 | monitoring 85/118/119, incident 23, deploys 116/122–124, access 61–63 | metrics/traces + audit + deploy history |
+| PCI-DSS | Stripe tokenization 72, validation 64, tenancy 113, audit 112 | audit + payment logs |
+| SOX | audit 112, change pipeline 116/122, RBAC 62 | audit + deploy history |
+| GDPR/CCPA | retention 70, export 03/34, audit 112, incident 23/118 | audit + deletion records |
+| ISO 27001 / FedRAMP | policy-as-code 130, observation 38–43/85/129 | compliance reports (130) |
+| Company policy | cost caps 81, guardrails 80, CI-enforced rules 14/122, 130 | policy check reports |
+
+Full regulation→control→proof map: `profiles/130-compliance-standards/README.md`.
 
 ### Act 20 — iii cloud deep dive
 
@@ -378,6 +398,12 @@ iii build --publish           # -> package://your-org/your-worker:0.1.0
 |---|---|---|
 | 128 | `testing` | Test functions, state, and HTTP routes; run suites (in CI: 14) |
 | 129 | `analytics-learnings` | Observation/data-gathering + the eval → improve learnings loop |
+
+### Act 23 — Standards, regulations & compliance
+
+| # | Profile | What it proves |
+|---|---|---|
+| 130 | `compliance-standards` | Policy-as-code + evidence-backed compliance reports (HIPAA, SOC 2, PCI-DSS, SOX, GDPR, company policy) fed by the observation layer |
 
 ## Verification
 
@@ -496,7 +522,7 @@ rapid-fire/
 │   │           ├── main.py     # Custom worker code (observer API)
 │   │           └── requirements.txt
 │   ├── 02-crud/
-│   └── ... (129 total)
+│   └── ... (130 total)
 └── README.md           # This file
 ```
 

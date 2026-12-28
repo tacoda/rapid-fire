@@ -21,15 +21,25 @@ for i in $(seq $START $END); do
     ./switch $i > /dev/null 2>&1
     iii compose --up > /tmp/iii_test_$i.log 2>&1 &
 
-    # Wait for engine with retry
+    # Wait for engine with retry (two rounds: slow builds like cargo get a second, longer chance)
     READY=0
-    for attempt in $(seq 1 $WAIT_START); do
+    for round in 1 2; do
+      ROUND_WAIT=$WAIT_START; [ $round -eq 2 ] && ROUND_WAIT=$((WAIT_START * 2))
+      for attempt in $(seq 1 $ROUND_WAIT); do
         sleep 1
         RESULT=$(timeout 3 iii call engine::functions::list --json '{}' 2>&1)
         if echo "$RESULT" | python3 -c "import sys,json; d=json.load(sys.stdin); sys.exit(0 if d.get('functions') else 1)" 2>/dev/null; then
             READY=1
             break
         fi
+      done
+      [ "$READY" = "1" ] && break
+      # engine may have died (e.g. build still running) — restart compose once
+      if [ $round -eq 1 ]; then
+        timeout 3 iii kill --port 49134 >/dev/null 2>&1 || true
+        sleep 1
+        iii compose --up >> /tmp/iii_test_$i.log 2>&1 &
+      fi
     done
 
     if [ "$READY" = "1" ]; then
