@@ -35,5 +35,9 @@ iii.config.yaml
 .DS_Store
 
 # Rust build output (profile 120 executable)
+/Cargo.toml
+/src/
 /target/
-profiles/*/target/
+profiles/*/Cargo.toml
+/src/
+/target/
