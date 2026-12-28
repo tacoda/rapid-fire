@@ -1,6 +1,6 @@
 """HTTP-exposed notes API.
 
-Binds http triggers to handler functions. Every route is a normal iii
+Binds http::on-request observers to handler functions. Every route is a normal iii
 function — the http worker just translates requests into invocations.
 
 Routes:
@@ -40,7 +40,7 @@ def health(payload: dict) -> dict:
 
 def list_notes(payload: dict) -> dict:
     result = _state("state::list", {"scope": SCOPE})
-    notes = result.get("values", [])
+    notes = result if isinstance(result, list) else []
     return {
         "status_code": 200,
         "body": {"notes": notes, "count": len(notes)},
@@ -62,18 +62,18 @@ def create_note(payload: dict) -> dict:
 def read_note(payload: dict) -> dict:
     note_id = payload.get("path_params", {}).get("id")
     result = _state("state::get", {"scope": SCOPE, "key": note_id})
-    if result.get("value") is None:
+    if result is None:
         return {"status_code": 404, "body": {"error": "not found"}}
-    return {"status_code": 200, "body": result["value"]}
+    return {"status_code": 200, "body": result}
 
 
 def update_note(payload: dict) -> dict:
     note_id = payload.get("path_params", {}).get("id")
     body = payload.get("body", {})
     existing = _state("state::get", {"scope": SCOPE, "key": note_id})
-    if existing.get("value") is None:
+    if existing is None:
         return {"status_code": 404, "body": {"error": "not found"}}
-    note = existing["value"]
+    note = existing
     if "title" in body:
         note["title"] = body["title"]
     if "body" in body:
@@ -88,7 +88,7 @@ def delete_note(payload: dict) -> dict:
     return {"status_code": 200, "body": {"deleted": note_id}}
 
 
-# ── register functions + bind http triggers ─────────────────────────────────
+# ── register functions + bind http::on-request observers ─────────────────────────────────
 
 worker.register_function("api::health", health)
 worker.register_function("api::list", list_notes)
@@ -97,30 +97,36 @@ worker.register_function("api::read", read_note)
 worker.register_function("api::update", update_note)
 worker.register_function("api::delete", delete_note)
 
-worker.observe(
+_obs = worker.observe(
     {"function_id": "http::on-request", "args": {"path": "/health", "method": "GET"}},
     "api::health",
 )
-worker.observe(
+_obs.ready(timeout=30)
+_obs = worker.observe(
     {"function_id": "http::on-request", "args": {"path": "/notes", "method": "GET"}},
     "api::list",
 )
-worker.observe(
+_obs.ready(timeout=30)
+_obs = worker.observe(
     {"function_id": "http::on-request", "args": {"path": "/notes", "method": "POST"}},
     "api::create",
 )
-worker.observe(
+_obs.ready(timeout=30)
+_obs = worker.observe(
     {"function_id": "http::on-request", "args": {"path": "/notes/:id", "method": "GET"}},
     "api::read",
 )
-worker.observe(
+_obs.ready(timeout=30)
+_obs = worker.observe(
     {"function_id": "http::on-request", "args": {"path": "/notes/:id", "method": "PUT"}},
     "api::update",
 )
-worker.observe(
+_obs.ready(timeout=30)
+_obs = worker.observe(
     {"function_id": "http::on-request", "args": {"path": "/notes/:id", "method": "DELETE"}},
     "api::delete",
 )
+_obs.ready(timeout=30)
 
 if __name__ == "__main__":
     sys.excepthook = lambda *exc: (sys.__excepthook__(*exc), os._exit(1))

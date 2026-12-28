@@ -26,7 +26,7 @@ def get_cached(payload: dict) -> dict:
     
     # Check cache
     result = _state("state::get", {"scope": "cache", "key": key})
-    cached = result.get("value")
+    cached = result
     
     if cached:
         age = (time.time() * 1000) - cached.get("cached_at", 0)
@@ -64,10 +64,11 @@ def invalidate(payload: dict) -> dict:
 worker.register_function("cache::get", get_cached)
 worker.register_function("cache::invalidate", invalidate)
 
-worker.observe(
+_obs = worker.observe(
     {"function_id": "http::on-request", "args": {"method": "GET", "path": "/expensive"}},
     "cache::get",
 )
+_obs.ready(timeout=30)
 
 if __name__ == "__main__":
     sys.excepthook = lambda *exc: (sys.__excepthook__(*exc), os._exit(1))

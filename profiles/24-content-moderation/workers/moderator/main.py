@@ -26,7 +26,7 @@ def submit(payload: dict) -> dict:
     item = {"content_id": content_id, "content": body.get("content", ""),
              "user": body.get("user", "anonymous"), "status": "pending", "submitted_at": _now()}
     worker.call({"function_id": "state::set", "payload": {"scope": "moderation", "key": content_id, "value": item}, "action": CallAction.Void()})
-    worker.call({"function_id": "iii::durable::publish", "payload": {"queue": "moderation", "data": item}, "action": CallAction.Void()})
+    worker.call({"function_id": "iii::durable::publish", "payload": {"topic": "moderation", "data": item}, "action": CallAction.Void()})
     return {"status_code": 202, "body": {"content_id": content_id, "status": "pending_review"}}
 
 def moderate(payload: dict) -> dict:
@@ -52,7 +52,7 @@ def decision(payload: dict) -> dict:
     reason = payload.get("reason", "")
     print(f"[moderator] decision for {content_id}: {decision_val} ({reason})")
     result = worker.call({"function_id": "state::get", "payload": {"scope": "moderation", "key": content_id}})
-    item = result.get("value") or {}
+    item = result or {}
     item["decision"] = decision_val
     item["reason"] = reason
     item["decided_at"] = _now()
@@ -67,7 +67,7 @@ def decision(payload: dict) -> dict:
 
 def queue(payload: dict) -> dict:
     result = worker.call({"function_id": "state::list", "payload": {"scope": "moderation"}})
-    items = result.get("values", [])
+    items = result if isinstance(result, list) else []
     if isinstance(items, dict):
         items = list(items.values())
     return {"items": items, "pending": len([i for i in items if i.get("status") == "pending"])}
@@ -76,8 +76,10 @@ worker.register_function("moderator::submit", submit)
 worker.register_function("moderator::moderate", moderate)
 worker.register_function("moderator::decision", decision)
 worker.register_function("moderator::queue", queue)
-worker.observe({"function_id": "http::on-request", "args": {"path": "/moderate", "method": "POST"}}, "moderator::submit")
-worker.observe({"function_id": "queue::on-message", "args": {"topic": "moderation"}}, "moderator::moderate")
+_obs = worker.observe({"function_id": "http::on-request", "args": {"path": "/moderate", "method": "POST"}}, "moderator::submit")
+_obs.ready(timeout=30)
+_obs = worker.observe({"function_id": "queue::on-message", "args": {"topic": "moderation"}}, "moderator::moderate")
+_obs.ready(timeout=30)
 
 if __name__ == "__main__":
     sys.excepthook = lambda *exc: (sys.__excepthook__(*exc), os._exit(1))

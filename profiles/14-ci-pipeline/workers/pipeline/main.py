@@ -51,7 +51,7 @@ def _set_status(run_id: str, stage: str, status: str, detail: str = ""):
 
 
 def _publish(topic: str, data: dict):
-    worker.call({"function_id": "iii::durable::publish", "payload": {"queue": topic, "data": data}, "action": CallAction.Void()})
+    worker.call({"function_id": "iii::durable::publish", "payload": {"topic": topic, "data": data}, "action": CallAction.Void()})
 
 
 def _run_shell(command: str) -> dict:
@@ -135,18 +135,21 @@ worker.register_function("pipeline::build", build)
 worker.register_function("pipeline::test", test)
 worker.register_function("pipeline::deploy", deploy)
 
-worker.observe(
+_obs = worker.observe(
     {"function_id": "queue::on-message", "args": {"topic": "ci.build"}},
     "pipeline::build",
 )
-worker.observe(
+_obs.ready(timeout=30)
+_obs = worker.observe(
     {"function_id": "queue::on-message", "args": {"topic": "ci.test"}},
     "pipeline::test",
 )
-worker.observe(
+_obs.ready(timeout=30)
+_obs = worker.observe(
     {"function_id": "queue::on-message", "args": {"topic": "ci.deploy"}},
     "pipeline::deploy",
 )
+_obs.ready(timeout=30)
 
 
 if __name__ == "__main__":

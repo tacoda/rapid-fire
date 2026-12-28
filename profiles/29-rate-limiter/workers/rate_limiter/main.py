@@ -26,7 +26,7 @@ def check_limit(payload: dict) -> dict:
     key = f"rl:{path}"
     
     result = _state("state::get", {"scope": "rate_limits", "key": key})
-    bucket = result.get("value") or {"tokens": RATE_LIMIT, "last_refill": time.time() * 1000}
+    bucket = result or {"tokens": RATE_LIMIT, "last_refill": time.time() * 1000}
     
     now = time.time() * 1000
     elapsed = now - bucket["last_refill"]
@@ -57,10 +57,11 @@ def get_data(payload: dict) -> dict:
 worker.register_function("limiter::data", get_data)
 
 # Observe HTTP requests — check_limit runs first as a condition
-worker.observe(
+_obs = worker.observe(
     {"function_id": "http::on-request", "args": {"method": "GET", "path": "/api/data"}},
     "limiter::data",
 )
+_obs.ready(timeout=30)
 
 # Also observe to enforce the limit (simpler approach: check inside handler)
 # For demo simplicity, we check inside the handler:
@@ -75,10 +76,11 @@ def limited_data(payload: dict) -> dict:
 worker.register_function("limiter::limited_data", limited_data)
 
 # Re-register with the limited handler
-worker.observe(
+_obs = worker.observe(
     {"function_id": "http::on-request", "args": {"method": "GET", "path": "/api/limited"}},
     "limiter::limited_data",
 )
+_obs.ready(timeout=30)
 
 if __name__ == "__main__":
     sys.excepthook = lambda *exc: (sys.__excepthook__(*exc), os._exit(1))

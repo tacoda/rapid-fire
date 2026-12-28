@@ -23,10 +23,10 @@ def _set_job(job_id, job):
 
 def _get_job(job_id):
     r = worker.call({"function_id": "state::get", "payload": {"scope": "migrations", "key": job_id}})
-    return r.get("value") or {}
+    return r or {}
 
 def _publish(topic, data):
-    worker.call({"function_id": "iii::durable::publish", "payload": {"queue": topic, "data": data}, "action": CallAction.Void()})
+    worker.call({"function_id": "iii::durable::publish", "payload": {"topic": topic, "data": data}, "action": CallAction.Void()})
 
 def start(payload: dict) -> dict:
     job_id = str(uuid.uuid4())[:8]
@@ -137,7 +137,7 @@ def create_pr(payload: dict) -> dict:
 
 def status(payload: dict) -> dict:
     result = worker.call({"function_id": "state::list", "payload": {"scope": "migrations"}})
-    return {"jobs": result.get("values", [])}
+    return {"jobs": result if isinstance(result, list) else []}
 
 worker.register_function("migrator::start", start)
 worker.register_function("migrator::analyze", analyze)
@@ -150,7 +150,8 @@ worker.register_function("migrator::status", status)
 for topic, handler in [("migrate.analyze", "migrator::analyze"), ("migrate.worktree", "migrator::create_worktree"),
                         ("migrate.refactor", "migrator::refactor"), ("migrate.test", "migrator::test"),
                         ("migrate.pr", "migrator::create_pr")]:
-    worker.observe({"function_id": "queue::on-message", "args": {"topic": topic}}, handler)
+    _obs = worker.observe({"function_id": "queue::on-message", "args": {"topic": topic}}, handler)
+    _obs.ready(timeout=30)
 
 if __name__ == "__main__":
     sys.excepthook = lambda *exc: (sys.__excepthook__(*exc), os._exit(1))

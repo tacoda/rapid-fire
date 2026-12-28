@@ -1,6 +1,6 @@
 """Webhook receiver: HTTP in → validate → queue → async process → store.
 
-Demonstrates: http trigger + queue publish + durable subscriber + state.
+Demonstrates: http::on-request observer + queue publish + durable subscriber + state.
 The full async ingestion pattern.
 
 Try:
@@ -47,7 +47,7 @@ def receive_webhook(payload: dict) -> dict:
     }
 
     # Push to queue for async processing — return immediately
-    worker.call({"function_id": "iii::durable::publish", "payload": {"queue": "webhooks", "data": event}, "action": CallAction.Void()})
+    worker.call({"function_id": "iii::durable::publish", "payload": {"topic": "webhooks", "data": event}, "action": CallAction.Void()})
 
     return {
         "status_code": 202,
@@ -87,22 +87,24 @@ worker.register_function("receiver::webhook", receive_webhook)
 worker.register_function("receiver::process", process_webhook)
 
 # HTTP route
-worker.observe(
+_obs = worker.observe(
     {
         "function_id": "http::on-request",
         "args": {"path": "/webhooks/orders", "method": "POST"},
     },
     "receiver::webhook",
 )
+_obs.ready(timeout=30)
 
 # Queue consumer
-worker.observe(
+_obs = worker.observe(
     {
         "function_id": "queue::on-message",
         "args": {"topic": "webhooks"},
     },
     "receiver::process",
 )
+_obs.ready(timeout=30)
 
 
 if __name__ == "__main__":

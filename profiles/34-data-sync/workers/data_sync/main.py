@@ -27,8 +27,10 @@ def make_sync_handler(src_scope, dst_scope):
 
 worker.register_function("sync::a_to_b", make_sync_handler("scope_a", "scope_b"))
 worker.register_function("sync::b_to_a", make_sync_handler("scope_b", "scope_a"))
-worker.observe({"function_id": "state::on-changed", "args": {"scope": "scope_a"}}, "sync::a_to_b")
-worker.observe({"function_id": "state::on-changed", "args": {"scope": "scope_b"}}, "sync::b_to_a")
+_obs = worker.observe({"function_id": "state::on-changed", "args": {"scope": "scope_a"}}, "sync::a_to_b")
+_obs.ready(timeout=30)
+_obs = worker.observe({"function_id": "state::on-changed", "args": {"scope": "scope_b"}}, "sync::b_to_a")
+_obs.ready(timeout=30)
 
 if __name__ == "__main__":
     sys.excepthook = lambda *exc: (sys.__excepthook__(*exc), os._exit(1))

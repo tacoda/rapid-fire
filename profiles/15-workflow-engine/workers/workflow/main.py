@@ -41,7 +41,7 @@ def _now() -> str:
 
 def _get_workflow(order_id: str) -> dict:
     result = worker.call({"function_id": "state::get", "payload": {"scope": "workflows", "key": order_id}})
-    return result.get("value") or {}
+    return result or {}
 
 
 def _set_workflow(order_id: str, wf: dict):
@@ -50,7 +50,7 @@ def _set_workflow(order_id: str, wf: dict):
 
 
 def _publish(topic: str, data: dict):
-    worker.call({"function_id": "iii::durable::publish", "payload": {"queue": topic, "data": data}, "action": CallAction.Void()})
+    worker.call({"function_id": "iii::durable::publish", "payload": {"topic": topic, "data": data}, "action": CallAction.Void()})
 
 
 # ── workflow definition ─────────────────────────────────────────────────────
@@ -184,13 +184,14 @@ worker.register_function("workflow::start", start)
 worker.register_function("workflow::execute_step", execute_step)
 worker.register_function("workflow::status", status)
 
-worker.observe(
+_obs = worker.observe(
     {
         "function_id": "queue::on-message",
         "args": {"topic": "wf.step"},
     },
     "workflow::execute_step",
 )
+_obs.ready(timeout=30)
 
 
 if __name__ == "__main__":

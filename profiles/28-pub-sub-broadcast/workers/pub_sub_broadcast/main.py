@@ -40,7 +40,8 @@ def make_subscriber(name: str):
 for name in ["email", "sms", "push"]:
     fid = f"broadcaster::sub_{name}"
     worker.register_function(fid, make_subscriber(name))
-    worker.observe({"function_id": "broadcaster::event"}, fid)
+    _obs = worker.observe({"function_id": "broadcaster::event"}, fid)
+    _obs.ready(timeout=30)
 
 # ── publisher: call this to broadcast ────────────────────────────────────
 

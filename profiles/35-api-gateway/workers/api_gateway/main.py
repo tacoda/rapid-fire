@@ -39,9 +39,12 @@ worker.register_function("gateway::route_users", route_users)
 worker.register_function("gateway::route_orders", route_orders)
 worker.register_function("gateway::route_dashboard", route_dashboard)
 
-worker.observe({"function_id": "http::on-request", "args": {"method": "GET", "path": "/users/:id"}}, "gateway::route_users")
-worker.observe({"function_id": "http::on-request", "args": {"method": "GET", "path": "/orders/:id"}}, "gateway::route_orders")
-worker.observe({"function_id": "http::on-request", "args": {"method": "GET", "path": "/dashboard/:id"}}, "gateway::route_dashboard")
+_obs = worker.observe({"function_id": "http::on-request", "args": {"method": "GET", "path": "/users/:id"}}, "gateway::route_users")
+_obs.ready(timeout=30)
+_obs = worker.observe({"function_id": "http::on-request", "args": {"method": "GET", "path": "/orders/:id"}}, "gateway::route_orders")
+_obs.ready(timeout=30)
+_obs = worker.observe({"function_id": "http::on-request", "args": {"method": "GET", "path": "/dashboard/:id"}}, "gateway::route_dashboard")
+_obs.ready(timeout=30)
 
 if __name__ == "__main__":
     sys.excepthook = lambda *exc: (sys.__excepthook__(*exc), os._exit(1))

@@ -84,7 +84,7 @@ def report(payload: dict) -> dict:
 
     # Store the sub-agent's findings
     result = worker.call({"function_id": "state::get", "payload": {"scope": "research", "key": research_id}})
-    job = result.get("value") or {}
+    job = result or {}
     job.setdefault("results", {})[aspect] = findings
 
     # Check if all aspects are done
@@ -103,7 +103,7 @@ def results(payload: dict) -> dict:
     """Get the results of a research job."""
     research_id = payload.get("research_id")
     result = worker.call({"function_id": "state::get", "payload": {"scope": "research", "key": research_id}})
-    return result.get("value") or {"error": "not found"}
+    return result or {"error": "not found"}
 
 
 worker.register_function("coordinator::research", research)

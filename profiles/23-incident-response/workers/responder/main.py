@@ -29,7 +29,7 @@ def alert(payload: dict) -> dict:
     incident_id = str(uuid.uuid4())[:8]
     service = payload.get("service", "unknown")
     metric = payload.get("metric", "unknown")
-    value = payload.get("value", 0)
+    value = payload or 0
     threshold = payload.get("threshold", 0)
     print(f"[responder:ALERT] {service} {metric}={value} (threshold={threshold})")
     worker.call({"function_id": "state::set", "payload": {
@@ -60,7 +60,7 @@ def propose_fix(payload: dict) -> dict:
     reason = payload.get("reason", "")
     print(f"[responder] fix proposed for {incident_id}: {command}")
     result = worker.call({"function_id": "state::get", "payload": {"scope": "incidents", "key": incident_id}})
-    incident = result.get("value") or {}
+    incident = result or {}
     incident["proposed_fix"] = {"command": command, "reason": reason, "at": _now()}
     incident["status"] = "awaiting_approval"
     incident.setdefault("history", []).append({"event": "fix_proposed", "command": command, "at": _now()})
@@ -69,13 +69,14 @@ def propose_fix(payload: dict) -> dict:
 
 def status(payload: dict) -> dict:
     result = worker.call({"function_id": "state::list", "payload": {"scope": "incidents"}})
-    return {"incidents": result.get("values", [])}
+    return {"incidents": result if isinstance(result, list) else []}
 
 worker.register_function("responder::alert", alert)
 worker.register_function("responder::propose_fix", propose_fix)
 worker.register_function("responder::status", status)
 worker.register_function("responder::check_health", check_health)
-worker.observe({"function_id": "cron::on-tick", "args": {"expression": "*/30 * * * * *"}}, "responder::check_health")
+_obs = worker.observe({"function_id": "cron::on-tick", "args": {"expression": "*/30 * * * * *"}}, "responder::check_health")
+_obs.ready(timeout=30)
 
 if __name__ == "__main__":
     sys.excepthook = lambda *exc: (sys.__excepthook__(*exc), os._exit(1))

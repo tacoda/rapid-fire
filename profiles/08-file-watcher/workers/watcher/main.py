@@ -3,7 +3,8 @@
 Instead of a custom trigger type, the watcher registers a regular function
 'fs::changed' and calls it when a file changes. Other workers observe it:
 
-    worker.observe({"function_id": "fs::changed"}, "my_handler")
+    _obs = worker.observe({"function_id": "fs::changed"}, "my_handler")
+    _obs.ready(timeout=30)
 
 This is the 0.26+ pattern: event sources are functions, not trigger types.
 Any worker can publish events by calling a function; any worker can react
@@ -58,7 +59,8 @@ def on_file_change(payload: dict) -> dict:
 worker.register_function("watcher::on-change", on_file_change)
 
 # Observe our own event function
-worker.observe({"function_id": "fs::changed"}, "watcher::on-change")
+_obs = worker.observe({"function_id": "fs::changed"}, "watcher::on-change")
+_obs.ready(timeout=30)
 
 # ── the file watching loop ───────────────────────────────────────────────
 

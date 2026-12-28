@@ -86,7 +86,7 @@ def search(payload: dict) -> dict:
         return {"error": "query required"}
 
     result = worker.call({"function_id": "state::list", "payload": {"scope": "rag_chunks"}})
-    chunks = result.get("values", [])
+    chunks = result if isinstance(result, list) else []
 
     # Simple substring matching (a real system would use embeddings)
     terms = query.split()

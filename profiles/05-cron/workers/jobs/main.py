@@ -1,6 +1,6 @@
 """Scheduled jobs bound to cron expressions.
 
-Demonstrates: cron trigger type + state worker for tracking run counts.
+Demonstrates: cron::on-tick observer type + state worker for tracking run counts.
 
 Schedules (seconds field first!):
   */5 * * * * *   → every 5 seconds: heartbeat
@@ -30,7 +30,7 @@ def _state(function_id: str, payload: dict) -> dict:
 
 def _increment(key: str) -> int:
     result = _state("state::get", {"scope": "cron", "key": key})
-    count = (result.get("value") or 0) + 1
+    count = (result or 0) + 1
     _state("state::set", {"scope": "cron", "key": key, "value": count})
     return count
 
@@ -45,8 +45,8 @@ def heartbeat(payload: dict) -> dict:
 def stats_report(payload: dict) -> dict:
     count = _increment("report_count")
     hb = _state("state::get", {"scope": "cron", "key": "heartbeat_count"})
-    print(f"[report] #{count} — heartbeats so far: {hb.get('value', 0)}")
-    return {"report": count, "heartbeats": hb.get("value", 0)}
+    print(f"[report] #{count} — heartbeats so far: {hb or 0}")
+    return {"report": count, "heartbeats": hb or 0}
 
 
 def cleanup(payload: dict) -> dict:
@@ -59,19 +59,22 @@ worker.register_function("jobs::heartbeat", heartbeat)
 worker.register_function("jobs::stats_report", stats_report)
 worker.register_function("jobs::cleanup", cleanup)
 
-# Bind cron triggers. Format: second minute hour day-of-month month day-of-week
-worker.observe(
+# Bind cron::on-tick observers. Format: second minute hour day-of-month month day-of-week
+_obs = worker.observe(
     {"function_id": "cron::on-tick", "args": {"expression": "*/5 * * * * *"}},
     "jobs::heartbeat",
 )
-worker.observe(
+_obs.ready(timeout=30)
+_obs = worker.observe(
     {"function_id": "cron::on-tick", "args": {"expression": "0 * * * * *"}},
     "jobs::stats_report",
 )
-worker.observe(
+_obs.ready(timeout=30)
+_obs = worker.observe(
     {"function_id": "cron::on-tick", "args": {"expression": "0 */2 * * * *"}},
     "jobs::cleanup",
 )
+_obs.ready(timeout=30)
 
 if __name__ == "__main__":
     sys.excepthook = lambda *exc: (sys.__excepthook__(*exc), os._exit(1))

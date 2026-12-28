@@ -1,7 +1,7 @@
-# rapid-fire — 40 iii apps in one repo
+# rapid-fire — 45 iii apps in one repo
 
 A rapid-fire tour of what you can build on [iii](https://iii.dev) — the
-process communication engine. One repo, 40 swappable profiles, each showing
+process communication engine. One repo, 45 swappable profiles, each showing
 a different architectural shape. Switch between them with a single command.
 
 > **iii 0.28.1** · Uses the **observer API** (0.26+) — `worker.observe()`
@@ -21,6 +21,7 @@ a different architectural shape. Switch between them with a single command.
 ./switch 1          # echo — the smallest possible app
 ./switch web-api    # or by name
 ./switch 40         # webhook-dispatcher — reliable webhook delivery
+./switch 45         # polyglot — best language for each job
 
 # Start the engine (in your terminal, so you can see the output)
 iii compose --up
@@ -29,7 +30,7 @@ iii compose --up
 iii call echo::hello --json '{"name":"world"}'
 ```
 
-## The 40 profiles
+## The 45 profiles
 
 ### Act 1 — Foundations (the primitives)
 
@@ -100,6 +101,16 @@ iii call echo::hello --json '{"name":"world"}'
 | 38 | `metrics-aggregator` | Counters, gauges, aggregation, /metrics endpoint | state + cron + http + custom |
 | 39 | `file-processor` | Directory watcher + queue-based file pipeline | state + queue + custom |
 | 40 | `webhook-dispatcher` | Reliable outbound webhook delivery with retries | queue + state + http + custom |
+
+### Act 7 — Observability, tooling & advanced patterns
+
+| # | Profile | What it proves | Workers |
+|---|---|---|---|
+| 41 | `logs` | Centralized log aggregation via pub-sub | queue + state + custom |
+| 42 | `console` | iii console for monitoring and debugging | console + state + queue + cron + http + custom |
+| 43 | `ide` | Agentic development environment (ADE) | state + queue + shell + http + llm-router + custom |
+| 44 | `distributed` | Cross-server function calls via gateway pattern | state + http + custom (multi-engine) |
+| 45 | `polyglot` | Best language for each job — Python, TS, Rust, Go, Shell | state + queue + http + custom |
 
 ## The observer API (iii 0.26+)
 
@@ -192,7 +203,7 @@ rapid-fire/
 │   │           ├── main.py     # Custom worker code (observer API)
 │   │           └── requirements.txt
 │   ├── 02-crud/
-│   └── ... (40 total)
+│   └── ... (45 total)
 └── README.md           # This file
 ```
 

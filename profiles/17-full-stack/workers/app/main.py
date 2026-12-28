@@ -54,7 +54,7 @@ def _state(fn: str, payload: dict) -> dict:
 
 
 def _publish(topic: str, data: dict):
-    worker.call({"function_id": "iii::durable::publish", "payload": {"queue": topic, "data": data}, "action": CallAction.Void()})
+    worker.call({"function_id": "iii::durable::publish", "payload": {"topic": topic, "data": data}, "action": CallAction.Void()})
 
 
 def _stream(item: dict):
@@ -83,7 +83,7 @@ def create_task(payload: dict) -> dict:
 def list_tasks(payload: dict) -> dict:
     """Agent-callable: list all tasks."""
     result = _state("state::list", {"scope": "tasks"})
-    tasks = result.get("values", [])
+    tasks = result if isinstance(result, list) else []
     return {"tasks": tasks, "count": len(tasks)}
 
 
@@ -93,7 +93,7 @@ def get_dashboard(payload: dict) -> dict:
     return {
         "status_code": 200,
         "body": {
-            "tasks": tasks.get("values", []),
+            "tasks": tasks if isinstance(tasks, list) else [],
             "recent_events": events.get("items", [])[-10:],
             "timestamp": _now(),
         },
@@ -117,7 +117,7 @@ def process_task(payload: dict) -> dict:
 
     # Update task status
     result = _state("state::get", {"scope": "tasks", "key": task_id})
-    task = result.get("value")
+    task = result
     if task:
         task["status"] = "processing"
         task["processed_at"] = _now()
@@ -143,7 +143,7 @@ def on_task_change(payload: dict) -> dict:
 
 def hourly_summary(payload: dict) -> dict:
     result = _state("state::list", {"scope": "tasks"})
-    count = len(result.get("values", []))
+    count = len(result if isinstance(result, list) else [])
     print(f"[app:cron] hourly summary: {count} tasks")
     _stream({"event": "summary.hourly", "task_count": count})
     return {"ok": True, "count": count}
@@ -160,40 +160,47 @@ worker.register_function("app::on_task_change", on_task_change)
 worker.register_function("app::hourly_summary", hourly_summary)
 
 # HTTP routes
-worker.observe(
+_obs = worker.observe(
     {"function_id": "http::on-request", "args": {"path": "/health", "method": "GET"}},
     "app::health",
 )
-worker.observe(
+_obs.ready(timeout=30)
+_obs = worker.observe(
     {"function_id": "http::on-request", "args": {"path": "/tasks", "method": "POST"}},
     "app::create_task",
 )
-worker.observe(
+_obs.ready(timeout=30)
+_obs = worker.observe(
     {"function_id": "http::on-request", "args": {"path": "/tasks", "method": "GET"}},
     "app::list_tasks",
 )
-worker.observe(
+_obs.ready(timeout=30)
+_obs = worker.observe(
     {"function_id": "http::on-request", "args": {"path": "/dashboard", "method": "GET"}},
     "app::dashboard",
 )
+_obs.ready(timeout=30)
 
 # Queue consumer
-worker.observe(
+_obs = worker.observe(
     {"function_id": "queue::on-message", "args": {"topic": "tasks"}},
     "app::process_task",
 )
+_obs.ready(timeout=30)
 
 # State trigger: react to task changes
-worker.observe(
+_obs = worker.observe(
     {"function_id": "state::on-changed", "args": {"scope": "tasks"}},
     "app::on_task_change",
 )
+_obs.ready(timeout=30)
 
 # Cron: hourly summary
-worker.observe(
+_obs = worker.observe(
     {"function_id": "cron::on-tick", "args": {"expression": "0 0 * * * *"}},
     "app::hourly_summary",
 )
+_obs.ready(timeout=30)
 
 
 if __name__ == "__main__":

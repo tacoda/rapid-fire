@@ -9,7 +9,7 @@ def _state(fn, p): return worker.call({"function_id": fn, "payload": p})
 
 def get_status():
     r = _state("state::get", {"scope": "circuit", "key": "flaky_service"})
-    return r.get("value") or {"state": "closed", "failures": 0, "opened_at": 0}
+    return r or {"state": "closed", "failures": 0, "opened_at": 0}
 
 def set_status(s): _state("state::set", {"scope": "circuit", "key": "flaky_service", "value": s})
 
@@ -48,7 +48,8 @@ def reset(payload):
 worker.register_function("breaker::call", call_service)
 worker.register_function("breaker::simulate_failure", simulate_failure)
 worker.register_function("breaker::reset", reset)
-worker.observe({"function_id": "http::on-request", "args": {"method": "GET", "path": "/api/flaky"}}, "breaker::call")
+_obs = worker.observe({"function_id": "http::on-request", "args": {"method": "GET", "path": "/api/flaky"}}, "breaker::call")
+_obs.ready(timeout=30)
 
 if __name__ == "__main__":
     sys.excepthook = lambda *exc: (sys.__excepthook__(*exc), os._exit(1))

@@ -50,7 +50,7 @@ def add_source(payload: dict) -> dict:
     title = payload.get("title", "")
     snippet = payload.get("snippet", "")
     result = worker.call({"function_id": "state::get", "payload": {"scope": "research", "key": research_id}})
-    r = result.get("value") or {}
+    r = result or {}
     r.setdefault("sources", []).append({"url": url, "title": title, "snippet": snippet, "at": _now()})
     worker.call({"function_id": "state::set", "payload": {"scope": "research", "key": research_id, "value": r}, "action": CallAction.Void()})
     return {"ok": True, "sources_count": len(r["sources"])}
@@ -59,7 +59,7 @@ def submit_findings(payload: dict) -> dict:
     research_id = payload.get("research_id")
     findings = payload.get("findings", "")
     result = worker.call({"function_id": "state::get", "payload": {"scope": "research", "key": research_id}})
-    r = result.get("value") or {}
+    r = result or {}
     r["findings"] = findings
     r["status"] = "complete"
     r["completed_at"] = _now()
@@ -70,7 +70,7 @@ def submit_findings(payload: dict) -> dict:
 def results(payload: dict) -> dict:
     research_id = payload.get("research_id")
     result = worker.call({"function_id": "state::get", "payload": {"scope": "research", "key": research_id}})
-    return result.get("value") or {"error": "not found"}
+    return result or {"error": "not found"}
 
 worker.register_function("researcher::investigate", investigate)
 worker.register_function("researcher::add_source", add_source)

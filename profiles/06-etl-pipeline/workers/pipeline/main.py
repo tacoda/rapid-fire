@@ -67,10 +67,11 @@ worker.register_function("pipeline::run", run_pipeline)
 worker.register_function("pipeline::scheduled", scheduled_fetch)
 
 # Fetch HN front page every 30 seconds
-worker.observe(
+_obs = worker.observe(
     {"function_id": "cron::on-tick", "args": {"expression": "*/30 * * * * *"}},
     "pipeline::scheduled",
 )
+_obs.ready(timeout=30)
 
 if __name__ == "__main__":
     sys.excepthook = lambda *exc: (sys.__excepthook__(*exc), os._exit(1))

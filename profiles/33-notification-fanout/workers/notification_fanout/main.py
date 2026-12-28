@@ -17,7 +17,8 @@ def make_channel(name):
 for ch in ["email", "sms", "push", "slack"]:
     fid = f"fanout::ch_{ch}"
     worker.register_function(fid, make_channel(ch))
-    worker.observe({"function_id": "fanout::event"}, fid)
+    _obs = worker.observe({"function_id": "fanout::event"}, fid)
+    _obs.ready(timeout=30)
 
 def notify(payload):
     worker.call({"function_id": "fanout::event", "payload": payload, "action": CallAction.Void()})

@@ -40,9 +40,9 @@ def read(payload: dict) -> dict:
     if not note_id:
         return {"error": "id is required"}
     result = _state_call("state::get", {"scope": SCOPE, "key": note_id})
-    if result.get("value") is None:
+    if result is None:
         return {"error": "not found"}
-    return result["value"]
+    return result
 
 
 def update(payload: dict) -> dict:
@@ -50,9 +50,9 @@ def update(payload: dict) -> dict:
     if not note_id:
         return {"error": "id is required"}
     existing = _state_call("state::get", {"scope": SCOPE, "key": note_id})
-    if existing.get("value") is None:
+    if existing is None:
         return {"error": "not found"}
-    note = existing["value"]
+    note = existing
     if "title" in payload:
         note["title"] = payload["title"]
     if "body" in payload:
@@ -71,7 +71,7 @@ def delete(payload: dict) -> dict:
 
 def list_all(payload: dict) -> dict:
     result = _state_call("state::list", {"scope": SCOPE})
-    return {"notes": result.get("values", [])}
+    return {"notes": result if isinstance(result, list) else []}
 
 
 worker.register_function("notes::create", create)

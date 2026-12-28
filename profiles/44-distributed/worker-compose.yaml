@@ -1,0 +1,46 @@
+startup_timeout: 30s
+stop_timeout: 5s
+
+engine:
+  url: ws://127.0.0.1:49134
+
+containers:
+  state:
+    worker: package://state
+    version: "0.23.1"
+    config_name: state
+  http:
+    worker: package://http
+    version: "0.19.1"
+    config_name: http
+  worker_a:
+    worker: path://./workers/worker_a
+    start_after: [state, http]
+    scripts:
+      run: .venv/bin/python workers/worker_a/main.py
+    working_dir: .
+    environment:
+      ENGINE_URL: ws://127.0.0.1:49134
+      SERVER_ID: server-a
+  worker_b:
+    worker: path://./workers/worker_b
+    start_after: [state, http]
+    scripts:
+      run: .venv/bin/python workers/worker_b/main.py
+    working_dir: .
+    environment:
+      ENGINE_URL: ws://127.0.0.1:49134
+      SERVER_ID: server-b
+      # In production, this would be a remote engine:
+      # REMOTE_ENGINE_URL: wss://api.example.com:49134
+      REMOTE_ENGINE_URL: ws://127.0.0.1:49134
+  gateway:
+    worker: path://./workers/gateway
+    start_after: [state, http, worker_a, worker_b]
+    scripts:
+      run: .venv/bin/python workers/gateway/main.py
+    working_dir: .
+    environment:
+      ENGINE_URL: ws://127.0.0.1:49134
+      # Comma-separated list of remote engine URLs
+      REMOTE_ENGINES: ws://127.0.0.1:49134

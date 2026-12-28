@@ -23,7 +23,7 @@ def receive_webhook(payload: dict) -> dict:
     if action not in ("opened", "synchronize"):
         return {"status_code": 200, "body": {"ignored": action}}
     event = {"event_id": str(uuid.uuid4())[:8], "action": action, "pr": pr, "received_at": _now()}
-    worker.call({"function_id": "iii::durable::publish", "payload": {"queue": "pr_reviews", "data": event}, "action": CallAction.Void()})
+    worker.call({"function_id": "iii::durable::publish", "payload": {"topic": "pr_reviews", "data": event}, "action": CallAction.Void()})
     return {"status_code": 202, "body": {"accepted": True, "event_id": event["event_id"]}}
 
 def review_pr(payload: dict) -> dict:
@@ -40,8 +40,10 @@ def review_pr(payload: dict) -> dict:
 
 worker.register_function("reviewer::webhook", receive_webhook)
 worker.register_function("reviewer::review", review_pr)
-worker.observe({"function_id": "http::on-request", "args": {"path": "/webhooks/pull_request", "method": "POST"}}, "reviewer::webhook")
-worker.observe({"function_id": "queue::on-message", "args": {"topic": "pr_reviews"}}, "reviewer::review")
+_obs = worker.observe({"function_id": "http::on-request", "args": {"path": "/webhooks/pull_request", "method": "POST"}}, "reviewer::webhook")
+_obs.ready(timeout=30)
+_obs = worker.observe({"function_id": "queue::on-message", "args": {"topic": "pr_reviews"}}, "reviewer::review")
+_obs.ready(timeout=30)
 
 if __name__ == "__main__":
     sys.excepthook = lambda *exc: (sys.__excepthook__(*exc), os._exit(1))

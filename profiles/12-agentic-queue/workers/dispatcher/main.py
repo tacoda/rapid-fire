@@ -60,13 +60,14 @@ def dispatch_task(payload: dict) -> dict:
 
 worker.register_function("dispatcher::handle", dispatch_task)
 
-worker.observe(
+_obs = worker.observe(
     {
         "function_id": "queue::on-message",
         "args": {"topic": "tasks"},
     },
     "dispatcher::handle",
 )
+_obs.ready(timeout=30)
 
 
 if __name__ == "__main__":

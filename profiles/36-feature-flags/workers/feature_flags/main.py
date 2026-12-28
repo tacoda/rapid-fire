@@ -7,7 +7,7 @@ def _state(fn, p): return worker.call({"function_id": fn, "payload": p})
 
 def is_enabled(flag, user_id="anonymous"):
     r = _state("state::get", {"scope": "flags", "key": flag})
-    config = r.get("value")
+    config = r
     if not config or not config.get("enabled"):
         return False
     pct = config.get("percentage", 100)
@@ -45,8 +45,10 @@ worker.register_function("flags::set", set_flag)
 worker.register_function("flags::list", list_flags)
 worker.register_function("flags::new_feature", new_feature)
 worker.register_function("flags::beta_feature", beta_feature)
-worker.observe({"function_id": "http::on-request", "args": {"method": "GET", "path": "/new-feature"}}, "flags::new_feature")
-worker.observe({"function_id": "http::on-request", "args": {"method": "GET", "path": "/beta-feature"}}, "flags::beta_feature")
+_obs = worker.observe({"function_id": "http::on-request", "args": {"method": "GET", "path": "/new-feature"}}, "flags::new_feature")
+_obs.ready(timeout=30)
+_obs = worker.observe({"function_id": "http::on-request", "args": {"method": "GET", "path": "/beta-feature"}}, "flags::beta_feature")
+_obs.ready(timeout=30)
 
 if __name__ == "__main__":
     sys.excepthook = lambda *exc: (sys.__excepthook__(*exc), os._exit(1))

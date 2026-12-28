@@ -43,11 +43,11 @@ def _set_job(job_id: str, job: dict):
 
 def _get_job(job_id: str) -> dict:
     r = worker.call({"function_id": "state::get", "payload": {"scope": "factory_jobs", "key": job_id}})
-    return r.get("value") or {}
+    return r or {}
 
 
 def _publish(topic: str, data: dict):
-    worker.call({"function_id": "iii::durable::publish", "payload": {"queue": topic, "data": data}, "action": CallAction.Void()})
+    worker.call({"function_id": "iii::durable::publish", "payload": {"topic": topic, "data": data}, "action": CallAction.Void()})
 
 
 # ── entry point ─────────────────────────────────────────────────────────────
@@ -73,7 +73,7 @@ def submit(payload: dict) -> dict:
 
 def status(payload: dict) -> dict:
     result = worker.call({"function_id": "state::list", "payload": {"scope": "factory_jobs"}})
-    return {"jobs": result.get("values", [])}
+    return {"jobs": result if isinstance(result, list) else []}
 
 
 # ── stage: plan ─────────────────────────────────────────────────────────────
@@ -216,7 +216,7 @@ def create_pr(payload: dict) -> dict:
 
     # Request human approval for the merge
     worker.call({"function_id": "iii::durable::publish", "payload": {
-            "queue": "factory.approve",
+            "topic": "factory.approve",
             "data": {
                 "job_id": job_id,
                 "action": "merge_pr",
@@ -265,13 +265,14 @@ for topic, handler in [
     ("factory.pr", "factory::create_pr"),
     ("factory.approve", "factory::approve"),
 ]:
-    worker.observe(
+    _obs = worker.observe(
         {
             "function_id": "queue::on-message",
             "args": {"topic": topic},
         },
         handler,
     )
+    _obs.ready(timeout=30)
 
 
 if __name__ == "__main__":

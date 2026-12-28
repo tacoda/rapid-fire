@@ -20,7 +20,7 @@ def dispatch(payload):
     matching = [ep for ep in (endpoints.values() if isinstance(endpoints, dict) else []) if ep.get("event") == event]
     for ep in matching:
         delivery_id = str(uuid.uuid4())[:8]
-        worker.call({"function_id": "iii::durable::publish", "payload": {"queue": "webhooks", "data": {"delivery_id": delivery_id, "url": ep["url"], "event": event, "data": data}}, "action": CallAction.Void()})
+        worker.call({"function_id": "iii::durable::publish", "payload": {"topic": "webhooks", "data": {"delivery_id": delivery_id, "url": ep["url"], "event": event, "data": data}}, "action": CallAction.Void()})
     return {"ok": True, "dispatched": len(matching)}
 
 def deliver(payload):
@@ -41,7 +41,8 @@ worker.register_function("dispatcher::register", register_endpoint)
 worker.register_function("dispatcher::dispatch", dispatch)
 worker.register_function("dispatcher::deliver", deliver)
 worker.register_function("dispatcher::list", list_deliveries)
-worker.observe({"function_id": "queue::on-message", "args": {"topic": "webhooks"}}, "dispatcher::deliver")
+_obs = worker.observe({"function_id": "queue::on-message", "args": {"topic": "webhooks"}}, "dispatcher::deliver")
+_obs.ready(timeout=30)
 
 if __name__ == "__main__":
     sys.excepthook = lambda *exc: (sys.__excepthook__(*exc), os._exit(1))

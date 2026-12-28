@@ -45,7 +45,7 @@ def score(payload: dict) -> dict:
     score_val = payload.get("score")
     notes = payload.get("notes", "")
     result = worker.call({"function_id": "state::get", "payload": {"scope": "evals", "key": eval_key}})
-    ev = result.get("value") or {}
+    ev = result or {}
     if "results" in ev and run_idx < len(ev["results"]):
         ev["results"][run_idx]["score"] = score_val
         ev["results"][run_idx]["notes"] = notes
@@ -61,7 +61,9 @@ def score(payload: dict) -> dict:
 def results(payload: dict) -> dict:
     name = payload.get("name")
     all_evals = worker.call({"function_id": "state::list", "payload": {"scope": "evals"}})
-    matching = [v for k, v in (all_evals.get("values") or {}).items() if name in k] if isinstance(all_evals.get("values"), dict) else []
+    # state::list returns a list directly
+    evals_list = all_evals if isinstance(all_evals, list) else []
+    matching = [v for v in evals_list if isinstance(v, dict) and name in str(v.get("name", ""))]
     return {"name": name, "evals": matching}
 
 worker.register_function("evaluator::run", run_eval)

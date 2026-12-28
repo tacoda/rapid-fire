@@ -1,6 +1,6 @@
 """A queue consumer that processes 'tasks' topic messages.
 
-Demonstrates: durable:subscriber trigger + iii::durable::publish.
+Demonstrates: queue::on-message observer + iii::durable::publish.
 Messages are retried on failure (up to max_retries) and land in a DLQ
 when retries are exhausted.
 
@@ -53,7 +53,7 @@ def process_task(payload: dict) -> dict:
 worker.register_function("processor::handle", process_task)
 
 # Bind a durable subscriber: consume from 'tasks' with retries + DLQ.
-worker.observe(
+_obs = worker.observe(
     {
         "function_id": "queue::on-message",
         "args": {
@@ -62,6 +62,7 @@ worker.observe(
     },
     "processor::handle",
 )
+_obs.ready(timeout=30)
 
 if __name__ == "__main__":
     sys.excepthook = lambda *exc: (sys.__excepthook__(*exc), os._exit(1))

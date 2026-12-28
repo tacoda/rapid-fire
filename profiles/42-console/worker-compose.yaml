@@ -1,0 +1,32 @@
+startup_timeout: 30s
+stop_timeout: 5s
+
+engine:
+  url: ws://127.0.0.1:49134
+
+containers:
+  console:
+    worker: package://console
+    version: "1.10.5"
+  state:
+    worker: package://state
+    version: "0.23.1"
+    config_name: state
+  queue:
+    worker: package://queue
+    version: "0.22.2"
+    config_name: queue
+  cron:
+    worker: package://cron
+    version: "0.22.1"
+    config_name: cron
+  http:
+    worker: package://http
+    version: "0.19.1"
+    config_name: http
+  app:
+    worker: path://./workers/app
+    start_after: [state, queue, cron, http]
+    scripts:
+      run: .venv/bin/python workers/app/main.py
+    working_dir: .

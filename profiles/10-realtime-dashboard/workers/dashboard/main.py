@@ -1,6 +1,6 @@
 """Real-time dashboard: state changes → stream events → HTTP view.
 
-Demonstrates: state triggers (react to writes) + stream (event log) +
+Demonstrates: state::on-changed observers (react to writes) + stream (event log) +
 http (serve current view). A write anywhere on the bus updates the
 dashboard.
 
@@ -40,16 +40,16 @@ def set_metric(payload: dict) -> dict:
     if not name:
         return {"error": "name required"}
 
-    # Write to state — this fires the state trigger below
+    # Write to state — this fires the state::on-changed observer below
     worker.call({"function_id": "state::set", "payload": {"scope": "metrics", "key": name, "value": value}})
     return {"ok": True, "name": name, "value": value}
 
 
-# ── reactive side: state trigger fires on every metric change ───────────────
+# ── reactive side: state::on-changed observer fires on every metric change ───────────────
 
 
 def on_metric_change(payload: dict) -> dict:
-    """Bound to a state trigger — fires after every state::set on 'metrics'."""
+    """Bound to a state::on-changed observer — fires after every state::set on 'metrics'."""
     event_type = payload.get("event_type", "")
     key = payload.get("key", "")
     new_value = payload.get("new_value")
@@ -91,25 +91,27 @@ worker.register_function("dashboard::on_change", on_metric_change)
 worker.register_function("dashboard::view", get_dashboard)
 
 # React to every write in the 'metrics' scope
-worker.observe(
+_obs = worker.observe(
     {
         "function_id": "state::on-changed",
         "args": {"scope": "metrics"},
     },
     "dashboard::on_change",
 )
+_obs.ready(timeout=30)
 
 # HTTP endpoint
-worker.observe(
+_obs = worker.observe(
     {
         "function_id": "http::on-request",
         "args": {"path": "/dashboard", "method": "GET"},
     },
     "dashboard::view",
 )
+_obs.ready(timeout=30)
 
 
 if __name__ == "__main__":
     sys.excepthook = lambda *exc: (sys.__excepthook__(*exc), os._exit(1))
-    print("dashboard worker: state triggers → stream → http :3111/dashboard")
+    print("dashboard worker: state::on-changed observers → stream → http :3111/dashboard")
     threading.Event().wait()

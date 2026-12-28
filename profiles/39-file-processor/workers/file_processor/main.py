@@ -32,7 +32,7 @@ def on_file(payload):
     data = payload.get("input", payload)
     path = data.get("path", "")
     print(f"[processor] new file: {path}")
-    worker.call({"function_id": "iii::durable::publish", "payload": {"queue": "files", "data": {"path": path}}, "action": CallAction.Void()})
+    worker.call({"function_id": "iii::durable::publish", "payload": {"topic": "files", "data": {"path": path}}, "action": CallAction.Void()})
     return {"ok": True}
 
 def process_file(payload):
@@ -53,8 +53,10 @@ def process_file(payload):
 
 worker.register_function("processor::on_file", on_file)
 worker.register_function("processor::process", process_file)
-worker.observe({"function_id": "processor::fs_changed"}, "processor::on_file")
-worker.observe({"function_id": "queue::on-message", "args": {"topic": "files"}}, "processor::process")
+_obs = worker.observe({"function_id": "processor::fs_changed"}, "processor::on_file")
+_obs.ready(timeout=30)
+_obs = worker.observe({"function_id": "queue::on-message", "args": {"topic": "files"}}, "processor::process")
+_obs.ready(timeout=30)
 
 if __name__ == "__main__":
     sys.excepthook = lambda *exc: (sys.__excepthook__(*exc), os._exit(1))
