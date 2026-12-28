@@ -1,13 +1,15 @@
 #!/usr/bin/env ruby
-# examples/quickstart.rb — 10-line iii worker in Ruby
+# frozen_string_literal: true
+
+# Ten lines. That's the whole worker.
 
 require "iii"  # gem install iii-sdk-ruby
 
-worker = III.connect(ENV["III_URL"], worker_name: "quickstart")
+worker = III.connect ENV["III_URL"], as: "quickie"
 
-worker.register_function("quick::hello") do |payload|
-  { "message" => "Hello from Ruby!", "input" => payload }
+worker.serve "quickie::hi" do |payload|
+  { hi: payload["name"] || "there" }
 end
 
-puts "quickstart worker running. Call: iii call quick::hello --json '{\"name\":\"world\"}'"
+puts "saying hi — call: iii call quickie::hi --json '{\"name\":\"iii\"}'"
 sleep

@@ -1,43 +1,42 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# Demo worker built with the Ruby SDK (lib/iii.rb).
+# A worker that reads like a sentence.
 #
 # Run: III_URL=ws://127.0.0.1:49134 ruby workers/demo/main.rb
 
 $LOAD_PATH.unshift File.expand_path("../lib", __dir__)
 require "iii"
 
-worker = III.connect(ENV.fetch("III_URL", "ws://127.0.0.1:49134"), worker_name: "ruby_demo")
+worker = III.connect ENV.fetch("III_URL", "ws://127.0.0.1:49134"), as: "greeter"
 
-# Register a function
-worker.register_function("ruby::greet") do |payload|
-  name = payload["name"] || "World"
-  { "message" => "Hello, #{name}!", "from" => "ruby", "version" => III::VERSION }
+# When someone asks me to greet, say hello.
+worker.serve "greeter::hello" do |payload|
+  { message: "Hello, #{payload['name'] || 'World'}!", from: "ruby", sdk: III::VERSION }
 end
 
-# Register another function that calls the state worker
-worker.register_function("ruby::increment") do |payload|
-  count = worker.call("state::get", { "scope" => "ruby", "key" => "counter" }) || 0
-  count += 1
-  worker.call("state::set", { "scope" => "ruby", "key" => "counter", "value" => count })
-  { "counter" => count, "from" => "ruby" }
+# When someone asks me to count, count.
+worker.serve "greeter::count" do |_payload|
+  current = worker.ask("state::get", scope: "demo", key: "counter") || 0
+  worker.tell "state::set", scope: "demo", key: "counter", value: current + 1
+  { counter: current + 1, from: "ruby" }
 end
 
-# Observe a queue topic
-worker.observe(
-  { "function_id" => "queue::on-message", "args" => { "topic" => "ruby-events" } },
-  "ruby::handle_event",
-  { id: "ruby-events-observer" }
-).ready(timeout: 30)
+# When a message arrives on the "events" topic, handle it.
+worker.listen_to "queue::on-message", { topic: "events" }, then_call: "greeter::on_event"
 
-worker.register_function("ruby::handle_event") do |event|
-  puts "[ruby] received event: #{event.inspect}"
-  { "ok" => true, "event" => event }
+# When an event comes in, log it.
+worker.serve "greeter::on_event" do |event|
+  puts "[greeter] got event: #{event.inspect}"
+  { ok: true }
 end
 
-puts "ruby_demo worker: ruby::greet, ruby::increment, ruby::handle_event"
-puts "SDK version: #{III::VERSION}"
+# When an HTTP GET hits /ping, pong.
+worker.listen_to "http::on-request", { method: "GET", path: "/ping" }, then_call: "greeter::ping"
 
-# Block forever (the message loop runs in a background thread)
+worker.serve "greeter::ping" do |_request|
+  { status_code: 200, body: { pong: true, at: Time.now.utc.iso8601 } }
+end
+
+puts "greeter worker ready — serving hello, count, ping, and listening to events"
 sleep

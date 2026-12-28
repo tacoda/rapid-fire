@@ -1,45 +1,64 @@
-# 111 — Build Your Own SDK: Ruby SDK for iii
+# 111 — Build Your Own SDK: Idiomatic Ruby SDK for iii
 
-A complete Ruby SDK for the iii engine, **built from scratch in pure Ruby** (zero dependencies — just `socket` + `json` from stdlib). This is the capstone for the book chapter on building and publishing your own SDK.
+A complete Ruby SDK built from scratch — **reads like English, writes like Ruby**. Pure stdlib (socket + json), zero dependencies. The capstone for the book chapter on building and publishing SDKs.
 
-## What it proves
+## The API reads like sentences
 
-- The iii wire protocol is simple enough to implement in any language in ~150 lines
-- Ruby can be a first-class iii language (gem-installable SDK)
-- How to publish an SDK as a gem (`gem build` + `gem push`)
-- The protocol: hello → register → observe → call → invoke → result
+```ruby
+worker = III.connect "ws://127.0.0.1:49134", as: "greeter"
 
-## The wire protocol (6 message types)
+worker.serve "greeter::hello" do |payload|           # when asked to hello…
+  { message: "Hello, #{payload['name']}!" }
+end
 
+worker.listen_to "queue::on-message",                 # when a message arrives…
+  { topic: "events" },
+  then_call: "greeter::on_event"
+
+worker.listen_to "http::on-request",                    # when a GET hits /ping…
+  { method: "GET", path: "/ping" },
+  then_call: "greeter::ping"
+
+count = worker.ask "state::get", scope: "demo", key: "n"  # ask the state worker…
+worker.tell "state::set", scope: "demo", key: "n", value: 42  # tell it to set…
+worker.publish "events", kind: "user_signup", user_id: 42 # publish an event
 ```
-Worker → Engine    {"type":"hello",     "worker_name":"ruby_demo"}
-Engine → Worker    {"type":"welcome"}
-Worker → Engine    {"type":"register",  "function_id":"ruby::greet", ...}
-Worker → Engine    {"type":"observe",   "id":"...", "source":{...}, "target":{...}}
-Engine → Worker    {"type":"observed",  "id":"..."}
-Caller → Engine    {"type":"call",      "id":"...", "function_id":"...", "payload":{...}}
-Engine → Worker    {"type":"invoke",    "call_id":"...", "function_id":"ruby::greet", "payload":{...}}
-Worker → Engine    {"type":"result",    "call_id":"...", "payload":{...}}
-Engine → Caller    {"type":"result",    "call_id":"...", "payload":{...}}
-```
 
-## Files
+## Method aliases (pick your favorite phrasing)
 
-| File | Purpose |
+| Primary | Aliases |
 |---|---|
-| `lib/iii.rb` | The SDK — Worker class, FunctionRef, ObserverHandle, protocol |
-| `lib/iii/version.rb` | Version constant |
-| `iii-sdk-ruby.gemspec` | Gem specification for publishing to rubygems.org |
-| `workers/demo/main.rb` | Demo worker using the SDK |
-| `examples/quickstart.rb` | 10-line minimal worker |
+| `serve` | `handle`, `define` |
+| `listen_to` | `watch`, `when_event` |
+| `ask` | `invoke`, `call` |
+| `tell` | `notify`, `emit` |
+| `publish` | — |
+
+## The wire protocol underneath
+
+Same six messages, now hidden behind English:
+
+```
+hello → welcome → register → observed → call → invoke → result
+```
 
 ## Publish as a gem
 
 ```bash
 gem build iii-sdk-ruby.gemspec
 gem push iii-sdk-ruby-0.1.0.gem
-# Users then: gem install iii-sdk-ruby
+# Users: gem install iii-sdk-ruby
 ```
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `lib/iii.rb` | The SDK — `III.connect`, `serve`, `listen_to`, `ask`, `tell`, `publish` |
+| `lib/iii/version.rb` | Version |
+| `iii-sdk-ruby.gemspec` | Gem spec — zero runtime dependencies |
+| `workers/demo/main.rb` | Full demo worker |
+| `examples/quickstart.rb` | 10-line minimal worker |
 
 ## Try it
 
@@ -47,21 +66,18 @@ gem push iii-sdk-ruby-0.1.0.gem
 ./switch 111
 iii compose --up
 
-# Call the Ruby worker
-iii call ruby::greet --json '{"name":"from iii"}'
-iii call ruby::increment --json '{}'
-
-# Publish an event
-iii call iii::durable::publish --json '{"topic":"ruby-events","data":{"kind":"test"}}'
+iii call greeter::hello --json '{"name":"iii"}'
+iii call greeter::count --json '{}'
+curl http://127.0.0.1:3111/ping
+iii call iii::durable::publish --json '{"topic":"events","data":{"kind":"test"}}'
 ```
 
 ## The pattern for any language
 
-1. Open WebSocket to engine
-2. Send `hello` with worker name
-3. `register` functions with handlers
-4. `observe` sources → route to handlers
-5. `call` other functions (sync with promise/queue)
-6. Handle `invoke` → run handler → send `result`
+1. WebSocket connect → `hello`
+2. `register` functions with handlers
+3. `observe` sources → route to handlers
+4. `call` functions (sync = promise + queue)
+5. Handle `invoke` → run handler → `result`
 
-That's it. ~150 lines in any language with WebSocket + JSON.
+~150 lines in any language with WebSocket + JSON.

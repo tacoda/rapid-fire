@@ -1,15 +1,15 @@
-# iii-sdk-ruby — a Ruby SDK for the iii engine, built from scratch.
+# iii-sdk-ruby — an idiomatic Ruby SDK for the iii engine.
 #
-# This file IS the SDK. It speaks the iii wire protocol over WebSocket:
-#   1. Connect to ws://host:port
-#   2. Send {"type":"hello","worker_name":"..."} — engine replies "welcome"
-#   3. Register functions: {"type":"register","function_id":"...","schema":{...}}
-#   4. Observe sources:  {"type":"observe","source":{...},"target":"...","id":"..."}
-#   5. Call functions:   {"type":"call","function_id":"...","payload":{...},"id":"..."}
-#   6. Receive invocations: {"type":"invoke","function_id":"...","payload":{...},"call_id":"..."}
-#      → run handler, reply {"type":"result","call_id":"...","payload":<return value>}
+# Reads like English. Writes like Ruby.
 #
-# Everything else (reconnect, acks, observer delivery) builds on these six messages.
+#   worker = III.connect "ws://127.0.0.1:49134", as: "greeter"
+#   worker.serve "greeter::hello" do |payload|
+#     { message: "Hello, #{payload[:name]}!" }
+#   end
+#   worker.listen_to "queue::on-message", topic: "events", then_call: "greeter::handle"
+#   count = worker.ask "state::get", scope: "demo", key: "counter"
+#
+# Under the hood it speaks the same six-message wire protocol over WebSocket.
 
 require "socket"
 require "json"
@@ -19,7 +19,7 @@ module III
   VERSION = "0.1.0"
 
   class Error < StandardError; end
-  class ConnectionError < Error; end
+
   class InvocationError < Error
     attr_reader :code
     def initialize(code, message)
@@ -28,182 +28,174 @@ module III
     end
   end
 
-  # A registered function on this worker.
-  class FunctionRef
-    attr_reader :function_id, :handler
-
-    def initialize(function_id, handler)
-      @function_id = function_id
-      @handler = handler
-    end
-  end
-
-  # An observer handle.
-  class ObserverHandle
-    attr_reader :id, :source, :target
-
-    def initialize(id, source, target)
-      @id = id
-      @source = source
-      @target = target
-      @ready = false
-    end
-
-    def ready?(timeout = 30)
-      deadline = Time.now + timeout
-      sleep 0.05 until @ready || Time.now > deadline
-      raise Error, "observer #{@id} not ready after #{timeout}s" unless @ready
-      self
-    end
-
-    def mark_ready!
-      @ready = true
-    end
-  end
-
-  # The worker: connects to an iii engine, registers functions, observes sources.
   class Worker
-    attr_reader :worker_name, :functions, :observers
+    attr_reader :name
 
-    def initialize(url, worker_name:)
+    def initialize(url, name:)
       @url = url
-      @worker_name = worker_name
-      @functions = {}
-      @observers = {}
-      @pending_calls = {}
-      @ws = nil
-      @thread = nil
+      @name = name
+      @handlers = {}       # function_id => proc
+      @listeners = {}      # observer id => ObserverHandle
+      @pending = {}        # call_id => Queue
       @seq = 0
     end
 
-    # Connect and run the message loop. Blocks forever.
+    # Connect to the engine and start listening. Blocks the calling thread
+    # only until connected; the message loop runs in a background thread.
     def connect!
-      uri = parse_url(@url)
-      @ws = TCPSocket.new(uri[:host], uri[:port])
-      send_json({ "type" => "hello", "worker_name" => @worker_name })
-
-      @thread = Thread.new { message_loop }
+      uri = parse(@url)
+      @socket = TCPSocket.new(uri[:host], uri[:port])
+      say type: "hello", worker_name: @name
+      @thread = Thread.new { listen }
       self
     end
 
-    # Register a function: worker.register_function("my::handler") { |payload| ... }
-    def register_function(function_id, &handler)
-      ref = FunctionRef.new(function_id, handler)
-      @functions[function_id] = ref
-      send_json({
-        "type" => "register",
-        "function_id" => function_id,
-        "request_schema" => { "type" => "object" },
-        "response_schema" => { "type" => "object" },
-      })
-      ref
+    # ── Serve: register a function ──────────────────────────────────────
+    #   worker.serve "greeter::hello" do |payload|
+    #     { message: "Hello, #{payload["name"]}!" }
+    #   end
+    def serve(function_id, &block)
+      @handlers[function_id] = block
+      say type: "register", function_id: function_id,
+          request_schema: { type: "object" }, response_schema: { type: "object" }
+      block
     end
+    alias handle serve
+    alias define serve
 
-    # Observe a source: worker.observe({"function_id"=>"queue::on-message","args"=>{"topic"=>"x"}}, "my::handler")
-    def observe(source, target, options = {})
-      id = options[:id] || SecureRandom.hex(4)
-      handle = ObserverHandle.new(id, source, target)
-      @observers[id] = handle
-      send_json({
-        "type" => "observe",
-        "id" => id,
-        "source" => source.is_a?(String) ? { "function_id" => source } : source,
-        "target" => { "function_id" => target },
-      })
+    # ── Listen: observe an event source ──────────────────────────────────
+    #   worker.listen_to "queue::on-message", topic: "events",
+    #                    then_call: "greeter::handle"
+    #   worker.listen_to "http::on-request", method: "GET", path: "/ping",
+    #                    then_call: "greeter::ping"
+    def listen_to(source, args = {}, then_call:, id: nil)
+      id ||= SecureRandom.hex(4)
+      handle = ObserverHandle.new(id, source, args, then_call)
+      @listeners[id] = handle
+      say type: "observe", id: id,
+          source: { function_id: source, args: args },
+          target: { function_id: then_call }
       handle
     end
+    alias watch listen_to
+    alias when_event listen_to
 
-    # Call a function synchronously: result = worker.call("state::get", {"scope"=>"s","key"=>"k"})
-    def call(function_id, payload = {}, timeout: 30)
-      call_id = next_id
-      promise = Queue.new
-      @pending_calls[call_id] = promise
-      send_json({
-        "type" => "call",
-        "id" => call_id,
-        "function_id" => function_id,
-        "payload" => payload,
-        "timeout_ms" => timeout * 1000,
-      })
-      result = promise.pop
-      raise InvocationError.new(result["code"], result["message"]) if result["error"]
-      result["payload"]
+    # Wait until a listener is confirmed by the engine.
+    #   worker.listen_to(...).once_ready
+    def once_ready(timeout = 30)
+      deadline = Time.now + timeout
+      sleep 0.05 until @ready || Time.now > deadline
+      raise Error, "listener not ready after #{timeout}s" unless @ready
+      self
     end
 
-    # Fire-and-forget call.
-    def call_void(function_id, payload = {})
-      send_json({ "type" => "call", "id" => next_id, "function_id" => function_id,
-                  "payload" => payload, "action" => "void" })
+    # ── Ask: call a function and wait for the answer ─────────────────────
+    #   result = worker.ask "state::get", scope: "demo", key: "count"
+    def ask(function_id, payload = {}, timeout: 30)
+      call_id = next_id
+      q = Queue.new
+      @pending[call_id] = q
+      say type: "call", id: call_id, function_id: function_id,
+          payload: symbolize(payload), timeout_ms: timeout * 1000
+      reply = q.pop
+      raise InvocationError.new(reply["code"], reply["message"]) if reply["error"]
+      reply["payload"]
+    end
+    alias invoke ask
+    alias call ask
+
+    # ── Tell: fire-and-forget (no answer expected) ───────────────────────
+    #   worker.tell "logger::log", level: "info", message: "hi"
+    def tell(function_id, payload = {})
+      say type: "call", id: next_id, function_id: function_id,
+          payload: symbolize(payload), action: "void"
       nil
+    end
+    alias notify tell
+    alias emit tell
+
+    # ── Publish: put a message on a durable topic ───────────────────────
+    #   worker.publish "events", kind: "user_signup", user_id: 42
+    def publish(topic, data = {})
+      tell "iii::durable::publish", topic: topic, data: data
     end
 
     private
 
-    def message_loop
+    def listen
       loop do
-        msg = read_json
-        break unless msg
-        handle_message(msg)
+        line = @socket&.gets
+        break unless line
+        handle(JSON.parse(line))
       end
     rescue => e
-      warn "iii: connection error: #{e.message}"
+      warn "iii [#{@name}]: #{e.message}"
     end
 
-    def handle_message(msg)
+    def handle(msg)
       case msg["type"]
-      when "welcome"
-        # Engine accepted our hello
-      when "registered"
-        # Function registration confirmed
+      when "welcome" then @connected = true
       when "observed"
-        obs = @observers[msg["id"]]
-        obs&.mark_ready!
+        @listeners[msg["id"]]&.mark_ready
       when "invoke"
-        # Engine is calling one of our functions
-        fn = @functions[msg["function_id"]]
-        if fn
-          result = fn.handler.call(msg["payload"] || {})
-          send_json({ "type" => "result", "call_id" => msg["call_id"], "payload" => result })
+        handler = @handlers[msg["function_id"]]
+        if handler
+          result = handler.call(symbolize(msg["payload"] || {}))
+          say type: "result", call_id: msg["call_id"], payload: result
         else
-          send_json({ "type" => "result", "call_id" => msg["call_id"],
-                      "error" => { "code" => "NOT_FOUND", "message" => "no handler for #{msg['function_id']}" } })
+          say type: "result", call_id: msg["call_id"],
+              error: { code: "NOT_FOUND", message: "no handler for #{msg['function_id']}" }
         end
       when "observation"
-        # An observed source fired — deliver to target handler
-        fn = @functions[msg["target"]]
-        fn&.handler&.call(msg["payload"] || {})
+        handler = @handlers[msg.dig("target", "function_id")]
+        handler&.call(symbolize(msg["payload"] || {}))
       when "result"
-        promise = @pending_calls.delete(msg["call_id"])
-        promise&.push(msg)
+        @pending.delete(msg["call_id"])&.push(msg)
       when "error"
-        promise = @pending_calls.delete(msg["call_id"])
-        promise&.push({ "error" => true, "code" => msg["code"], "message" => msg["message"] })
+        @pending.delete(msg["call_id"])&.push(
+          { "error" => true, "code" => msg["code"], "message" => msg["message"] })
       end
     end
 
-    def send_json(obj)
-      @ws&.puts(JSON.generate(obj))
-    end
-
-    def read_json
-      line = @ws&.gets
-      return nil unless line
-      JSON.parse(line)
+    def say(obj)
+      @socket&.puts(JSON.generate(obj))
     end
 
     def next_id
       @seq += 1
-      "#{@worker_name}-#{@seq}"
+      "#{@name}-#{@seq}"
     end
 
-    def parse_url(url)
-      url =~ %r{ws://([^:/]+):(\d+)} or raise ConnectionError, "bad url: #{url}"
-      { host: $1, port: $2.to_i }
+    def symbolize(obj)
+      case obj
+      when Hash then obj.transform_keys(&:to_s)
+      else obj
+      end
+    end
+
+    def parse(url)
+      url =~ %r{ws://([^:/]+):(\d+)} or raise Error, "bad url: #{url}"
+      { host: Regexp.last_match(1), port: Regexp.last_match(2).to_i }
     end
   end
 
-  # Convenience: III.connect("ws://127.0.0.1:49134", worker_name: "my_worker")
-  def self.connect(url, worker_name:)
-    Worker.new(url, worker_name: worker_name).connect!
+  class ObserverHandle
+    attr_reader :id, :source, :args, :target
+    def initialize(id, source, args, target)
+      @id, @source, @args, @target = id, source, args, target
+    end
+    def mark_ready; @ready = true; end
+    def ready?; @ready; end
+    def once_ready(timeout = 30)
+      deadline = Time.now + timeout
+      sleep 0.05 until @ready || Time.now > deadline
+      raise Error, "not ready" unless @ready
+      self
+    end
+  end
+
+  # III.connect "ws://127.0.0.1:49134", as: "greeter"
+  def self.connect(url, as:)
+    Worker.new(url, name: as).connect!
   end
 end
