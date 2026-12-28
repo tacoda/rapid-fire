@@ -1,7 +1,7 @@
-# rapid-fire — 111 iii apps in one repo
+# rapid-fire — 118 iii apps in one repo
 
 A rapid-fire tour of what you can build on [iii](https://iii.dev) — the
-process communication engine. One repo, 111 swappable profiles, each showing
+process communication engine. One repo, 118 swappable profiles, each showing
 a different architectural shape. Switch between them with a single command.
 
 > **iii 0.28.1** · Uses the **observer API** (0.26+) — `worker.observe()`
@@ -11,7 +11,7 @@ a different architectural shape. Switch between them with a single command.
 ## Content structure
 
 - **Course 1 — How to use iii** (profiles 1–43): building apps with iii workers — foundations, data, agentic, automation, infrastructure, console, IDE.
-- **Course 2 — How to build on iii** (profiles 44–111): distributed, cloud & advanced — custom patterns, protocols, architecture, security, data platform, production agentic, every language, and building your own SDK.
+- **Course 2 — How to build on iii** (profiles 44–118): distributed, cloud & advanced — custom patterns, protocols, architecture, security, data platform, production agentic, every language, and building your own SDK.
 - **Book** (hands-on-iii): both courses combined, plus custom workers, kits, executables, publishing, VPS self-hosting, iii cloud.
 
 ## Quick start
@@ -36,7 +36,7 @@ iii compose --up
 iii call echo::hello --json '{"name":"world"}'
 ```
 
-## The 111 profiles
+## The 118 profiles
 
 ### Act 1 — Foundations (the primitives)
 
@@ -244,6 +244,18 @@ iii call echo::hello --json '{"name":"world"}'
 > Java/JVM, Elixir/BEAM+OTP, C#/.NET, EVM/Solidity — all on one engine.
 > iii is an extensible platform engine: your whole platform on one bus.
 
+### Act 18 — Compliance, SaaS & deployment
+
+| # | Profile | What it proves | Workers |
+|---|---|---|---|
+| 112 | `audit-trail` | Immutable action log for SOX/GDPR/HIPAA | state + queue + http + custom |
+| 113 | `multi-tenancy` | Tenant isolation for SaaS platforms | state + queue + http + custom |
+| 114 | `structured-output` | LLM JSON mode with schema validation | state + queue + http + custom |
+| 115 | `timeout-fallback` | Degrade gracefully when deps are slow | state + queue + http + custom |
+| 116 | `rolling-deploy` | Update instances one at a time | state + queue + http + custom |
+| 117 | `iii-cloud` | Deploy to iii cloud from the CLI | state + queue + http + custom |
+| 118 | `alerting` | PagerDuty-style alert routing and on-call | state + queue + http + custom |
+
 ## The observer API (iii 0.26+)
 
 All profiles use the **observer API** introduced in iii 0.26.0, which
@@ -335,7 +347,7 @@ rapid-fire/
 │   │           ├── main.py     # Custom worker code (observer API)
 │   │           └── requirements.txt
 │   ├── 02-crud/
-│   └── ... (111 total)
+│   └── ... (118 total)
 └── README.md           # This file
 ```
 
