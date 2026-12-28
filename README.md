@@ -1,7 +1,7 @@
-# rapid-fire — 45 iii apps in one repo
+# rapid-fire — 70 iii apps in one repo
 
 A rapid-fire tour of what you can build on [iii](https://iii.dev) — the
-process communication engine. One repo, 45 swappable profiles, each showing
+process communication engine. One repo, 70 swappable profiles, each showing
 a different architectural shape. Switch between them with a single command.
 
 > **iii 0.28.1** · Uses the **observer API** (0.26+) — `worker.observe()`
@@ -30,7 +30,7 @@ iii compose --up
 iii call echo::hello --json '{"name":"world"}'
 ```
 
-## The 45 profiles
+## The 70 profiles
 
 ### Act 1 — Foundations (the primitives)
 
@@ -111,6 +111,56 @@ iii call echo::hello --json '{"name":"world"}'
 | 43 | `ide` | Agentic development environment (ADE) | state + queue + shell + http + llm-router + custom |
 | 44 | `distributed` | Cross-server function calls via gateway pattern | state + http + custom (multi-engine) |
 | 45 | `polyglot` | Best language for each job — Python, TS, Rust, Go, Shell | state + queue + http + custom |
+
+### Act 8 — Service & protocol types
+
+| # | Profile | What it proves | Workers |
+|---|---|---|---|
+| 46 | `websocket-server` | Bidirectional real-time via WebSocket | state + http + custom |
+| 47 | `graphql-api` | GraphQL query language endpoint | state + http + custom |
+| 48 | `grpc-service` | gRPC patterns: unary, streaming, bidi | state + http + custom |
+| 49 | `sse-stream` | Server-Sent Events — one-way server push | state + http + cron + custom |
+| 50 | `email-service` | SMTP send + IMAP receive patterns | state + queue + http + custom |
+| 51 | `object-storage` | S3-compatible storage with presigned URLs | state + http + queue + custom |
+
+### Act 9 — Architectural patterns
+
+| # | Profile | What it proves | Workers |
+|---|---|---|---|
+| 52 | `cqrs` | Command Query Responsibility Segregation | state + queue + http + custom |
+| 53 | `transactional-outbox` | Reliable event publishing with transactions | state + queue + http + custom |
+| 54 | `idempotency-keys` | Prevent duplicate processing on retries | state + http + queue + custom |
+| 55 | `distributed-locking` | Leader election, mutual exclusion | state + http + custom |
+| 56 | `backend-for-frontend` | Tailored API per client type | state + http + custom |
+| 57 | `strangler-fig` | Incremental legacy migration | state + http + queue + custom |
+| 58 | `health-checks` | Liveness, readiness, startup probes | state + http + custom |
+| 59 | `graceful-shutdown` | Drain connections, finish in-flight work | state + http + queue + custom |
+| 60 | `bulkhead` | Resource isolation — failure containment | state + http + queue + custom |
+
+### Act 10 — Security patterns
+
+| # | Profile | What it proves | Workers |
+|---|---|---|---|
+| 61 | `authentication` | API key + JWT validation | state + http + custom |
+| 62 | `rbac` | Role-based access control | state + http + custom |
+| 63 | `secrets-management` | Encrypted storage, rotation, audit | state + http + custom |
+| 64 | `input-validation` | Schema validation + sanitization | state + http + custom |
+
+### Act 11 — Advanced agentic patterns
+
+| # | Profile | What it proves | Workers |
+|---|---|---|---|
+| 65 | `tool-use` | LLM function calling / tool use | state + http + queue + custom |
+| 66 | `self-correction` | Agent reviews and improves its output | state + http + queue + custom |
+| 67 | `multi-modal` | Image, audio, document processing | state + http + queue + custom |
+| 68 | `agent-to-agent` | Agents calling other agents directly | state + http + queue + custom |
+
+### Act 12 — Data lifecycle
+
+| # | Profile | What it proves | Workers |
+|---|---|---|---|
+| 69 | `database-migrations` | Schema versioning, expand/contract | state + http + cron + custom |
+| 70 | `data-retention` | TTL, archival, compliance cleanup | state + http + cron + custom |
 
 ## The observer API (iii 0.26+)
 
@@ -203,7 +253,7 @@ rapid-fire/
 │   │           ├── main.py     # Custom worker code (observer API)
 │   │           └── requirements.txt
 │   ├── 02-crud/
-│   └── ... (45 total)
+│   └── ... (70 total)
 └── README.md           # This file
 ```
 

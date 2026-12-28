@@ -1,0 +1,25 @@
+startup_timeout: 30s
+stop_timeout: 5s
+
+engine:
+  url: ws://127.0.0.1:49134
+
+containers:
+  state:
+    worker: package://state
+    version: "0.23.1"
+    config_name: state
+  http:
+    worker: package://http
+    version: "0.19.1"
+    config_name: http
+  cron:
+    worker: package://cron
+    version: "0.22.1"
+    config_name: cron
+  retention:
+    worker: path://./workers/retention
+    start_after: [state, http, cron]
+    scripts:
+      run: .venv/bin/python workers/retention/main.py
+    working_dir: .
