@@ -1,0 +1,35 @@
+# Active profile state
+.active-profile
+
+# Runtime files at ROOT only (copied from profiles/ on switch)
+/worker-compose.yaml
+/workers/
+/config/
+/data/
+/state/
+/settings/
+/rules/
+/prompts/
+/.iii/
+
+# Environment files (contain secrets)
+.env
+.env.models
+.env.forge
+.env.models.local
+.env.forge.local
+
+# But DO commit the template
+!.env.models.template
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# iii runtime
+*.lock
+iii.config.yaml
+
+# OS
+.DS_Store

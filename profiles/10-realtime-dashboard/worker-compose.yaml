@@ -1,0 +1,26 @@
+startup_timeout: 30s
+stop_timeout: 5s
+
+engine:
+  url: ws://127.0.0.1:49134
+
+containers:
+  stream:
+    worker: package://iii-stream
+    version: "0.4.0"
+  state:
+    worker: package://state
+    version: "0.23.1"
+    config_name: state
+  http:
+    worker: package://http
+    version: "0.23.2"
+    config_override:
+      host: 127.0.0.1
+      port: 3111
+  dashboard:
+    worker: path://./workers/dashboard
+    start_after: [stream, state, http]
+    scripts:
+      run: .venv/bin/python workers/dashboard/main.py
+    working_dir: .

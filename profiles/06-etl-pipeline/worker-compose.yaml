@@ -1,0 +1,26 @@
+startup_timeout: 60s
+stop_timeout: 5s
+
+engine:
+  url: ws://127.0.0.1:49134
+
+containers:
+  state:
+    worker: package://state
+    version: "0.23.1"
+    config_name: state
+  fp:
+    worker: package://fp
+    version: "0.3.0"
+  scrapling:
+    worker: package://scrapling
+    version: "0.5.0"
+  cron:
+    worker: package://cron
+    version: "0.22.1"
+  pipeline:
+    worker: path://./workers/pipeline
+    start_after: [state, fp, scrapling, cron]
+    scripts:
+      run: .venv/bin/python workers/pipeline/main.py
+    working_dir: .

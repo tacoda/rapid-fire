@@ -1,0 +1,12 @@
+startup_timeout: 30s
+stop_timeout: 5s
+
+engine:
+  url: ws://127.0.0.1:49134
+
+containers:
+  echo:
+    worker: path://./workers/echo
+    scripts:
+      run: .venv/bin/python workers/echo/main.py
+    working_dir: .

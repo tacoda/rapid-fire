@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# setup — one-time setup for rapid-fire.
+# Creates a shared Python venv with iii-sdk and verifies iii is installed.
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT"
+
+echo "=== rapid-fire setup ==="
+echo ""
+
+# Check iii
+if ! command -v iii &>/dev/null; then
+  echo "✗ iii not found. Install it first: https://iii.dev"
+  exit 1
+fi
+III_VERSION=$(iii --version 2>&1)
+echo "✓ iii $III_VERSION"
+
+# Find Python 3.11+ — prefer mise-installed versions
+PYTHON=""
+for candidate in \
+  "/Users/tacoda/.local/share/mise/installs/python/3.12.13/bin/python3" \
+  "/Users/tacoda/.local/share/mise/installs/python/3.13.13/bin/python3" \
+  "/Users/tacoda/.local/bin/python3.11" \
+  "$(mise where python@3.12 2>/dev/null)/bin/python3" \
+  "$(mise where python@3.13 2>/dev/null)/bin/python3" \
+  "$(which python3.13 2>/dev/null)" \
+  "$(which python3.12 2>/dev/null)" \
+  "$(which python3.11 2>/dev/null)"; do
+  if [ -n "$candidate" ] && [ -x "$candidate" ] 2>/dev/null; then
+    version=$("$candidate" --version 2>&1 | awk '{print $2}')
+    major=$(echo "$version" | cut -d. -f1)
+    minor=$(echo "$version" | cut -d. -f2)
+    if [ "$major" -ge 3 ] && [ "$minor" -ge 11 ]; then
+      PYTHON="$candidate"
+      echo "✓ Python $version"
+      break
+    fi
+  fi
+done
+
+if [ -z "$PYTHON" ]; then
+  echo "✗ No Python 3.11+ found. Install one with: mise install python@3.12"
+  exit 1
+fi
+
+# Create venv
+if [ ! -d .venv ]; then
+  echo "Creating venv..."
+  "$PYTHON" -m venv .venv
+fi
+
+# Install iii-sdk
+echo "Installing iii-sdk..."
+.venv/bin/pip install -q --upgrade pip
+.venv/bin/pip install -q iii-sdk==0.28.1
+
+# Verify
+.venv/bin/python -c "import iii; print('✓ iii-sdk installed')"
+
+echo ""
+echo "=== Setup complete ==="
+echo ""
+echo "Usage:"
+echo "  ./switch list       # show all 27 profiles"
+echo "  ./switch 1          # switch to profile 1 (echo)"
+echo "  ./switch web-api    # switch by name"

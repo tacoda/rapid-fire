@@ -1,0 +1,20 @@
+startup_timeout: 30s
+stop_timeout: 5s
+
+engine:
+  url: ws://127.0.0.1:49134
+
+containers:
+  stream:
+    worker: package://iii-stream
+    version: "0.4.0"
+  state:
+    worker: package://state
+    version: "0.23.1"
+    config_name: state
+  bank:
+    worker: path://./workers/bank
+    start_after: [stream, state]
+    scripts:
+      run: .venv/bin/python workers/bank/main.py
+    working_dir: .

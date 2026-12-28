@@ -1,0 +1,17 @@
+startup_timeout: 30s
+stop_timeout: 5s
+
+engine:
+  url: ws://127.0.0.1:49134
+
+containers:
+  queue:
+    worker: package://queue
+    version: "0.22.2"
+    config_name: queue
+  processor:
+    worker: path://./workers/processor
+    start_after: [queue]
+    scripts:
+      run: .venv/bin/python workers/processor/main.py
+    working_dir: .

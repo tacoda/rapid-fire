@@ -1,0 +1,125 @@
+#!/usr/bin/env bash
+# switch — swap the active rapid-fire profile.
+# Usage: ./switch <number|name>     e.g. ./switch 3  or  ./switch web-api
+#        ./switch list              show all profiles
+#        ./switch current           show the active profile
+#
+# After switching, start the engine with: iii compose --up
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROFILES_DIR="$ROOT/profiles"
+ACTIVE_FILE="$ROOT/.active-profile"
+COMPOSE_FILE="$ROOT/worker-compose.yaml"
+
+# ── helpers ──────────────────────────────────────────────────────────────────
+
+list_profiles() {
+  echo "Available profiles:"
+  echo ""
+  for dir in "$PROFILES_DIR"/*/; do
+    name="$(basename "$dir")"
+    num="${name%%-*}"
+    label="${name#*-}"
+    desc=""
+    if [ -f "$dir/README.md" ]; then
+      desc="$(head -1 "$dir/README.md" | sed 's/^# //;s/^[0-9]*-//')"
+    fi
+    printf "  %-4s %-20s %s\n" "$num" "$label" "$desc"
+  done
+}
+
+current_profile() {
+  if [ -f "$ACTIVE_FILE" ]; then
+    cat "$ACTIVE_FILE"
+  else
+    echo "(none — run ./switch <number> to activate a profile)"
+  fi
+}
+
+resolve_profile() {
+  local input="$1"
+  if [ -d "$PROFILES_DIR/$input" ]; then
+    echo "$input"; return
+  fi
+  local normalized="${input#0}"; normalized="${normalized#0}"
+  [ -z "$normalized" ] && normalized="0"
+  for dir in "$PROFILES_DIR"/*/; do
+    name="$(basename "$dir")"
+    num="${name%%-*}"
+    num_normalized="${num#0}"; num_normalized="${num_normalized#0}"
+    [ -z "$num_normalized" ] && num_normalized="0"
+    if [ "$num" = "$input" ] || [ "$num_normalized" = "$normalized" ]; then
+      echo "$name"; return
+    fi
+    if [ "${name#*-}" = "$input" ]; then
+      echo "$name"; return
+    fi
+  done
+  echo ""
+}
+
+# ── main ─────────────────────────────────────────────────────────────────────
+
+case "${1:-}" in
+  list|"")
+    list_profiles
+    echo ""
+    echo "Current: $(current_profile)"
+    ;;
+  current)
+    current_profile
+    ;;
+  *)
+    profile="$(resolve_profile "$1")"
+    if [ -z "$profile" ]; then
+      echo "Unknown profile: $1" >&2
+      echo "" >&2
+      list_profiles >&2
+      exit 1
+    fi
+
+    profile_dir="$PROFILES_DIR/$profile"
+
+    # Stop any running engine (use kill --compose, not iii call which hangs
+    # when no engine is running)
+    timeout 3 iii kill --compose "$ROOT" >/dev/null 2>&1 || true
+    timeout 3 iii kill --orphans >/dev/null 2>&1 || true
+
+    # Copy profile files into place
+    cp "$profile_dir/worker-compose.yaml" "$COMPOSE_FILE"
+    rm -rf "$ROOT/workers"
+    [ -d "$profile_dir/workers" ] && cp -r "$profile_dir/workers" "$ROOT/workers"
+    rm -rf "$ROOT/config" "$ROOT/data" "$ROOT/state"
+    for d in config data state settings rules prompts; do
+      [ -d "$profile_dir/$d" ] && cp -r "$profile_dir/$d" "$ROOT/$d"
+    done
+    # Copy .env files — but NEVER overwrite .env.models (user-owned, root-level)
+    for env_file in .env .env.forge; do
+      [ -f "$profile_dir/$env_file" ] && cp "$profile_dir/$env_file" "$ROOT/$env_file"
+    done
+    # .env.models lives at the root and is shared across all profiles.
+    # Create it from the template if it doesn't exist.
+    if [ ! -f "$ROOT/.env.models" ]; then
+      cp "$ROOT/.env.models.template" "$ROOT/.env.models" 2>/dev/null || true
+    fi
+
+    echo "$profile" > "$ACTIVE_FILE"
+
+    # Fix run scripts: point to shared venv + correct worker path
+    if [ -d "$ROOT/workers" ]; then
+      for worker_dir in "$ROOT"/workers/*/; do
+        [ -d "$worker_dir" ] || continue
+        worker_name="$(basename "$worker_dir")"
+        [ -f "$worker_dir/main.py" ] || continue
+        sed -i '' "s|run: .*python.*main\.py|run: .venv/bin/python workers/$worker_name/main.py|g" "$COMPOSE_FILE" 2>/dev/null || true
+      done
+    fi
+
+    echo "✓ Switched to: $profile"
+    echo ""
+    echo "Start the engine:"
+    echo "  iii compose --up"
+    ;;
+esac
