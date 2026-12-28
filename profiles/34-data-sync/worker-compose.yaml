@@ -1,0 +1,15 @@
+startup_timeout: 30s
+stop_timeout: 5s
+engine:
+  url: ws://127.0.0.1:49134
+containers:
+  state:
+    worker: package://state
+    version: "0.23.1"
+    config_name: state
+  sync:
+    worker: path://./workers/data_sync
+    start_after: [state]
+    scripts:
+      run: .venv/bin/python workers/data_sync/main.py
+    working_dir: .

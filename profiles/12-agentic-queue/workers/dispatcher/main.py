@@ -43,9 +43,7 @@ def dispatch_task(payload: dict) -> dict:
 
     # Start a harness turn. Allow the agent to use shell functions.
     # Sensitive commands will be held by approval-gate.
-    result = worker.trigger(
-        function_id="harness::send",
-        payload={
+    result = worker.call({"function_id": "harness::send", "payload": {
             "session_id": session_id,
             "message": instruction,
             "options": {
@@ -54,8 +52,7 @@ def dispatch_task(payload: dict) -> dict:
                 },
                 "max_turns": 10,
             },
-        },
-    )
+        }})
 
     print(f"[dispatcher] turn started: {result}")
     return {"ok": True, "task_id": task_id, "session_id": session_id}
@@ -65,8 +62,8 @@ worker.register_function("dispatcher::handle", dispatch_task)
 
 worker.observe(
     {
-        "function_id": "durable:subscriber",
-        "args": {"queue": "tasks", "max_retries": 2, "backoff_ms": 1000},
+        "function_id": "queue::on-message",
+        "args": {"topic": "tasks"},
     },
     "dispatcher::handle",
 )

@@ -1,8 +1,12 @@
-# rapid-fire — 27 iii apps in one repo
+# rapid-fire — 40 iii apps in one repo
 
 A rapid-fire tour of what you can build on [iii](https://iii.dev) — the
-process communication engine. One repo, 27 swappable profiles, each showing
+process communication engine. One repo, 40 swappable profiles, each showing
 a different architectural shape. Switch between them with a single command.
+
+> **iii 0.28.1** · Uses the **observer API** (0.26+) — `worker.observe()`
+> replaces the deprecated trigger system. `worker.call()` replaces
+> `worker.trigger()`.
 
 ## Quick start
 
@@ -16,24 +20,16 @@ a different architectural shape. Switch between them with a single command.
 # Switch to a profile (by number or name)
 ./switch 1          # echo — the smallest possible app
 ./switch web-api    # or by name
-./switch 27         # code-migrator — the most complex
+./switch 40         # webhook-dispatcher — reliable webhook delivery
 
 # Start the engine (in your terminal, so you can see the output)
 iii compose --up
 
 # In another terminal, call functions
 iii call echo::hello --json '{"name":"world"}'
-
-# Switch to a different profile
-# (first stop the engine with Ctrl-C or: iii kill --port 49134)
-./switch 2
-iii compose --up
 ```
 
-Each switch stops the current engine, copies the new profile's files into
-place, and prints the start command. Takes about 2 seconds.
-
-## The 27 profiles
+## The 40 profiles
 
 ### Act 1 — Foundations (the primitives)
 
@@ -51,9 +47,9 @@ place, and prints the start command. Takes about 2 seconds.
 |---|---|---|---|
 | 6 | `etl-pipeline` | Fetch → transform → store | scrapling + fp + state + cron |
 | 7 | `event-sourcing` | Append-only log + projections | iii-stream + state + custom |
-| 8 | `file-watcher` | Custom trigger types (reactive FS) | state + custom |
+| 8 | `file-watcher` | Function-based events (0.26+ pattern) | state + custom |
 | 9 | `webhook-receiver` | HTTP in → queue → async process | http + queue + state + custom |
-| 10 | `realtime-dashboard` | Live updates via state triggers | stream + state + http + custom |
+| 10 | `realtime-dashboard` | Live updates via state observers | stream + state + http + custom |
 
 ### Act 3 — Agentic foundations
 
@@ -87,137 +83,65 @@ place, and prints the start command. Takes about 2 seconds.
 | 26 | `doc-processor` | AI document understanding | http + queue + document + pdf + harness |
 | 27 | `code-migrator` | Automated refactoring with PRs | worktree + shell + github + harness + approval-gate |
 
-## Video tutorial script
+### Act 6 — Infrastructure & integration patterns
 
-### Cold open (0:00–0:30)
+| # | Profile | What it proves | Workers |
+|---|---|---|---|
+| 28 | `pub-sub-broadcast` | Observers as pub/sub — one event, many subscribers | state + custom |
+| 29 | `rate-limiter` | Token bucket rate limiting backed by state | http + state + custom |
+| 30 | `cache-aside` | Cache-aside pattern with TTL | http + state + custom |
+| 31 | `circuit-breaker` | Resilience pattern with failure tracking | http + state + custom |
+| 32 | `batch-processor` | Scheduled batch jobs (cron + state) | cron + state + custom |
+| 33 | `notification-fanout` | One event → multiple notification channels | state + custom |
+| 34 | `data-sync` | Bi-directional data sync via state observers | state + custom |
+| 35 | `api-gateway` | Path-based routing to multiple backends | http + state + custom |
+| 36 | `feature-flags` | Runtime feature toggling with percentage rollouts | http + state + custom |
+| 37 | `search-indexer` | Inverted index search with fp + state + http | fp + state + http + custom |
+| 38 | `metrics-aggregator` | Counters, gauges, aggregation, /metrics endpoint | state + cron + http + custom |
+| 39 | `file-processor` | Directory watcher + queue-based file pipeline | state + queue + custom |
+| 40 | `webhook-dispatcher` | Reliable outbound webhook delivery with retries | queue + state + http + custom |
 
-> "iii is a process communication engine. Every app is a set of workers
-> talking over a bus. Let me show you 27 different apps — same engine,
-> same primitives, radically different shapes. Watch how fast I can switch
-> between them."
+## The observer API (iii 0.26+)
 
-```sh
-./switch list    # show all 27
+All profiles use the **observer API** introduced in iii 0.26.0, which
+replaced the deprecated trigger system:
+
+```python
+from iii import CallAction, InitOptions, register_worker
+
+worker = register_worker(os.environ["III_URL"], InitOptions(worker_name="my-worker"))
+
+# Register a function
+worker.register_function("my::handler", my_handler)
+
+# Observe an event source (replaces old registerTrigger)
+worker.observe(
+    {"function_id": "http::on-request", "args": {"method": "GET", "path": "/api"}},
+    "my::handler",
+)
+
+# Call a function (replaces old worker.trigger)
+result = worker.call({"function_id": "state::get", "payload": {"scope": "s", "key": "k"}})
+
+# Fire-and-forget
+worker.call({"function_id": "my::event", "payload": {...}, "action": CallAction.Void()})
 ```
 
-### Act 1: Foundations (0:30–3:00)
+### Observer source mapping (old trigger → new observer)
 
-**Profile 1 — echo**
-> "The smallest possible iii app. One Python file, one function. That's it."
+| Old trigger | New observer source |
+|---|---|
+| `{"function_id": "http", "args": {"api_path": "/x", "http_method": "GET"}}` | `{"function_id": "http::on-request", "args": {"method": "GET", "path": "/x"}}` |
+| `{"function_id": "cron", "args": {"expression": "..."}}` | `{"function_id": "cron::on-tick", "args": {"expression": "..."}}` |
+| `{"function_id": "durable:subscriber", "args": {"queue": "tasks"}}` | `{"function_id": "queue::on-message", "args": {"topic": "tasks"}}` |
+| `{"function_id": "state", "args": {"scope": "s"}}` | `{"function_id": "state::on-changed", "args": {"scope": "s"}}` |
+| `register_trigger_type(...)` | Register a function, call it to emit, observe it to react |
 
-```sh
-./switch 1
-iii call echo::hello --json '{"name":"world"}'
-iii call echo::add --json '{"a":2,"b":3}'
-```
+### Video series format
 
-**Profile 2 — crud**
-> "Add the state worker. Now we have persistent CRUD. Same engine, two workers."
-
-```sh
-./switch 2
-iii call notes::create --json '{"title":"Buy milk","body":"2% please"}'
-iii call notes::list --json '{}'
-```
-
-**Profile 3 — web-api**
-> "Add the http worker. Your functions are now HTTP endpoints."
-
-```sh
-./switch 3
-curl -X POST http://127.0.0.1:3111/notes -H 'Content-Type: application/json' -d '{"title":"Ship it"}'
-curl http://127.0.0.1:3111/notes
-```
-
-**Profile 4 — queue**
-> "Add the queue worker. Work happens async, with retries and a dead-letter queue."
-
-```sh
-./switch 4
-iii call iii::durable::publish --json '{"queue":"tasks","data":{"kind":"resize","image":"cat.png"}}'
-iii call iii::durable::publish --json '{"queue":"tasks","data":{"kind":"explode"}}'
-iii call engine::queue::dlq_messages --json '{"queue":"tasks"}'
-```
-
-**Profile 5 — cron**
-> "Add the cron worker. Now it runs on a schedule. Watch the heartbeat counter."
-
-```sh
-./switch 5
-# wait 5 seconds
-iii call state::get --json '{"scope":"cron","key":"heartbeat_count"}'
-```
-
-### Act 2: Data patterns (3:00–6:00)
-
-**Profile 6 — etl-pipeline**
-> "Chain existing workers with fp::pipe. Fetch, transform, store — no plumbing code."
-
-**Profile 7 — event-sourcing**
-> "Every change is an event. The balance is a projection, never stored directly."
-
-```sh
-./switch 7
-iii call bank::deposit --json '{"account":"alice","amount":100}'
-iii call bank::withdraw --json '{"account":"alice","amount":30}'
-iii call bank::balance --json '{"account":"alice"}'
-```
-
-**Profile 8 — file-watcher**
-> "Custom trigger types. Turn any native event source into a first-class trigger."
-
-```sh
-./switch 8
-echo "hello" > data/watched/test.txt
-# watch the state worker log the event
-```
-
-### Act 3: Agentic (6:00–10:00)
-
-**Profile 11 — harness**
-> "Now we add the harness. An LLM is on the bus. This is the foundation of
-> every agentic system."
-
-```sh
-./switch 11
-iii call harness::send --json '{"session_id":"demo","message":"What is 2+2?"}'
-```
-
-**Profile 12 — agentic-queue**
-> "Queue + harness + approval-gate. Agents do work, but sensitive actions
-> need human approval."
-
-**Profile 18 — multi-agent**
-> "This is the most powerful primitive: harness::spawn. One agent delegates
-> to sub-agents, fans out, collects results."
-
-```sh
-./switch 18
-iii call coordinator::research --json '{"topic":"iii","aspects":["architecture","use cases"]}'
-```
-
-### Act 4: Production patterns (10:00–14:00)
-
-**Profile 23 — incident-response**
-> "Cron detects an anomaly. An agent investigates. A human approves the fix.
-> Hybrid agentic/non-agentic ops."
-
-**Profile 16 — factory**
-> "The full agentic CI/CD factory. Issue to merged PR, with a human gate."
-
-**Profile 27 — code-migrator**
-> "Automated refactoring. Agent analyzes, creates a worktree, makes changes,
-> runs tests, opens a PR. You approve the merge."
-
-### Closing (14:00–15:00)
-
-> "27 apps. One engine. Four primitives — workers, functions, triggers,
-> and the bus that connects them. The shape of your app is just which
-> workers you put on the bus and how they're wired together. That's iii."
-
-```sh
-./switch list
-```
+Each profile is designed as a standalone video episode. The `script.html`
+file provides a teleprompter-style script for recording. Each profile's
+README includes setup, demo commands, and talking points.
 
 ## Requirements
 
@@ -233,48 +157,19 @@ key lives in a single root-level `.env.models` file — shared across all
 profiles, never overwritten by `switch`.
 
 ```sh
-# 1. Copy the template and fill in your key
 cp .env.models.template .env.models
 # Edit .env.models — set MISTRAL_API_KEY=your-key-here
-
-# 2. That's it. All agentic profiles use Mistral by default.
 ```
 
 ### Swapping providers
 
-To use a different provider, change **two things**:
+Change two things: (1) `III_ROUTER_DEFAULT_PROVIDER` and
+`III_ROUTER_DEFAULT_MODEL` in `.env.models`, and (2) the provider worker
+in the profile's `worker-compose.yaml`.
 
-**1. In `.env.models`** — set the default provider and model:
-```sh
-III_ROUTER_DEFAULT_PROVIDER=anthropic    # or: openai, xai, openrouter, deepseek
-III_ROUTER_DEFAULT_MODEL=claude-sonnet-4-20250514
-```
-
-**2. In the profile's `worker-compose.yaml`** — swap the provider worker:
-```yaml
-# Change this:
-  provider-mistral:
-    worker: package://provider-mistral
-    version: "0.1.0"
-    env_file: [./.env.models]
-
-# To this:
-  provider-anthropic:
-    worker: package://provider-anthropic
-    version: "1.3.2"
-    env_file: [./.env.models]
-```
-
-Available providers: `provider-mistral`, `provider-anthropic`,
-`provider-openai`, `provider-openai-codex`, `provider-xai`,
-`provider-openrouter`, `provider-deepseek`.
-
-### GitHub profiles (16, 19, 27)
-
-```sh
-cp profiles/16-factory/.env.forge .env.forge
-# Edit .env.forge and set GITHUB_TOKEN
-```
+Available: `provider-mistral`, `provider-anthropic`, `provider-openai`,
+`provider-openai-codex`, `provider-xai`, `provider-openrouter`,
+`provider-deepseek`.
 
 ## How it works
 
@@ -282,6 +177,7 @@ cp profiles/16-factory/.env.forge .env.forge
 rapid-fire/
 ├── switch              # Profile switcher (stop → copy → print start cmd)
 ├── setup               # One-time: create .venv with iii-sdk
+├── script.html         # Video teleprompter (iii.dev design system)
 ├── .env.models.template # Provider config template (committed)
 ├── .env.models         # Your API keys (gitignored, shared across profiles)
 ├── worker-compose.yaml # Active profile's compose file (overwritten on switch)
@@ -289,14 +185,14 @@ rapid-fire/
 ├── .active-profile     # Tracks which profile is running
 ├── profiles/
 │   ├── 01-echo/
-│   │   ├── README.md           # One-line description
+│   │   ├── README.md           # Full documentation
 │   │   ├── worker-compose.yaml # Worker definitions
 │   │   └── workers/
 │   │       └── echo/
-│   │           ├── main.py     # Custom worker code
+│   │           ├── main.py     # Custom worker code (observer API)
 │   │           └── requirements.txt
 │   ├── 02-crud/
-│   └── ... (27 total)
+│   └── ... (40 total)
 └── README.md           # This file
 ```
 
@@ -309,14 +205,11 @@ Each profile is self-contained. The `switch` script:
 6. Fixes run script paths to use the shared `.venv`
 7. Prints `iii compose --up` as the next step
 
-You then start the engine yourself with `iii compose --up` — this way you
-see the startup output, which is better for demos and debugging.
-
 ## Adding your own profile
 
 ```sh
-mkdir -p profiles/28-my-app/workers/my-worker
-# Write worker-compose.yaml, main.py, requirements.txt
+mkdir -p profiles/41-my-app/workers/my-worker
+# Write worker-compose.yaml, main.py (using observer API), requirements.txt
 ./switch list    # your profile appears automatically
-./switch 28      # switch to it
+./switch 41      # switch to it
 ```

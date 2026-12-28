@@ -10,7 +10,7 @@ extract content with fp::get, and synthesize a report.
 """
 import os, sys, threading, uuid
 from datetime import datetime, timezone
-from iii import InitOptions, register_worker
+from iii import CallAction, InitOptions, register_worker
 
 worker = register_worker(os.environ["III_URL"], InitOptions(worker_name="researcher"))
 
@@ -20,13 +20,13 @@ def investigate(payload: dict) -> dict:
     question = payload.get("question", "")
     research_id = str(uuid.uuid4())[:8]
     print(f"[researcher] investigating: {question}")
-    worker.trigger(function_id="state::set", payload={
+    worker.call({"function_id": "state::set", "payload": {
         "scope": "research", "key": research_id,
         "value": {"research_id": research_id, "question": question,
                    "status": "in_progress", "sources": [], "findings": "",
                    "started_at": _now()},
-    }, action="void")
-    worker.trigger(function_id="harness::send", payload={
+    }, "action": CallAction.Void()})
+    worker.call({"function_id": "harness::send", "payload": {
         "session_id": f"research_{research_id}",
         "message": (
             f"Research this question: {question}\\n\\n"
@@ -41,7 +41,7 @@ def investigate(payload: dict) -> dict:
             "functions": {"allow": ["scrapling::fetch", "fp::*", "researcher::add_source", "researcher::submit_findings"]},
             "max_turns": 20,
         },
-    }, action="void")
+    }, "action": CallAction.Void()})
     return {"ok": True, "research_id": research_id, "status": "in_progress"}
 
 def add_source(payload: dict) -> dict:
@@ -49,27 +49,27 @@ def add_source(payload: dict) -> dict:
     url = payload.get("url")
     title = payload.get("title", "")
     snippet = payload.get("snippet", "")
-    result = worker.trigger(function_id="state::get", payload={"scope": "research", "key": research_id})
+    result = worker.call({"function_id": "state::get", "payload": {"scope": "research", "key": research_id}})
     r = result.get("value") or {}
     r.setdefault("sources", []).append({"url": url, "title": title, "snippet": snippet, "at": _now()})
-    worker.trigger(function_id="state::set", payload={"scope": "research", "key": research_id, "value": r}, action="void")
+    worker.call({"function_id": "state::set", "payload": {"scope": "research", "key": research_id, "value": r}, "action": CallAction.Void()})
     return {"ok": True, "sources_count": len(r["sources"])}
 
 def submit_findings(payload: dict) -> dict:
     research_id = payload.get("research_id")
     findings = payload.get("findings", "")
-    result = worker.trigger(function_id="state::get", payload={"scope": "research", "key": research_id})
+    result = worker.call({"function_id": "state::get", "payload": {"scope": "research", "key": research_id}})
     r = result.get("value") or {}
     r["findings"] = findings
     r["status"] = "complete"
     r["completed_at"] = _now()
-    worker.trigger(function_id="state::set", payload={"scope": "research", "key": research_id, "value": r}, action="void")
+    worker.call({"function_id": "state::set", "payload": {"scope": "research", "key": research_id, "value": r}, "action": CallAction.Void()})
     print(f"[researcher] research {research_id} COMPLETE")
     return {"ok": True, "research_id": research_id, "status": "complete"}
 
 def results(payload: dict) -> dict:
     research_id = payload.get("research_id")
-    result = worker.trigger(function_id="state::get", payload={"scope": "research", "key": research_id})
+    result = worker.call({"function_id": "state::get", "payload": {"scope": "research", "key": research_id}})
     return result.get("value") or {"error": "not found"}
 
 worker.register_function("researcher::investigate", investigate)

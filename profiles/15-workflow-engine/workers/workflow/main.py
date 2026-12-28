@@ -27,7 +27,7 @@ import threading
 import time
 from datetime import datetime, timezone
 
-from iii import InitOptions, register_worker
+from iii import CallAction, InitOptions, register_worker
 
 worker = register_worker(
     os.environ["III_URL"],
@@ -40,28 +40,17 @@ def _now() -> str:
 
 
 def _get_workflow(order_id: str) -> dict:
-    result = worker.trigger(
-        function_id="state::get",
-        payload={"scope": "workflows", "key": order_id},
-    )
+    result = worker.call({"function_id": "state::get", "payload": {"scope": "workflows", "key": order_id}})
     return result.get("value") or {}
 
 
 def _set_workflow(order_id: str, wf: dict):
     wf["updated_at"] = _now()
-    worker.trigger(
-        function_id="state::set",
-        payload={"scope": "workflows", "key": order_id, "value": wf},
-        action="void",
-    )
+    worker.call({"function_id": "state::set", "payload": {"scope": "workflows", "key": order_id, "value": wf}, "action": CallAction.Void()})
 
 
 def _publish(topic: str, data: dict):
-    worker.trigger(
-        function_id="iii::durable::publish",
-        payload={"queue": topic, "data": data},
-        action="void",
-    )
+    worker.call({"function_id": "iii::durable::publish", "payload": {"queue": topic, "data": data}, "action": CallAction.Void()})
 
 
 # ── workflow definition ─────────────────────────────────────────────────────
@@ -197,8 +186,8 @@ worker.register_function("workflow::status", status)
 
 worker.observe(
     {
-        "function_id": "durable:subscriber",
-        "args": {"queue": "wf.step", "max_retries": 1, "backoff_ms": 500},
+        "function_id": "queue::on-message",
+        "args": {"topic": "wf.step"},
     },
     "workflow::execute_step",
 )

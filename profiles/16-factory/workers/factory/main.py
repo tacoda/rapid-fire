@@ -22,7 +22,7 @@ import threading
 import uuid
 from datetime import datetime, timezone
 
-from iii import InitOptions, register_worker
+from iii import CallAction, InitOptions, register_worker
 
 worker = register_worker(
     os.environ["III_URL"],
@@ -38,27 +38,16 @@ def _now() -> str:
 
 def _set_job(job_id: str, job: dict):
     job["updated_at"] = _now()
-    worker.trigger(
-        function_id="state::set",
-        payload={"scope": "factory_jobs", "key": job_id, "value": job},
-        action="void",
-    )
+    worker.call({"function_id": "state::set", "payload": {"scope": "factory_jobs", "key": job_id, "value": job}, "action": CallAction.Void()})
 
 
 def _get_job(job_id: str) -> dict:
-    r = worker.trigger(
-        function_id="state::get",
-        payload={"scope": "factory_jobs", "key": job_id},
-    )
+    r = worker.call({"function_id": "state::get", "payload": {"scope": "factory_jobs", "key": job_id}})
     return r.get("value") or {}
 
 
 def _publish(topic: str, data: dict):
-    worker.trigger(
-        function_id="iii::durable::publish",
-        payload={"queue": topic, "data": data},
-        action="void",
-    )
+    worker.call({"function_id": "iii::durable::publish", "payload": {"queue": topic, "data": data}, "action": CallAction.Void()})
 
 
 # ── entry point ─────────────────────────────────────────────────────────────
@@ -83,10 +72,7 @@ def submit(payload: dict) -> dict:
 
 
 def status(payload: dict) -> dict:
-    result = worker.trigger(
-        function_id="state::list",
-        payload={"scope": "factory_jobs"},
-    )
+    result = worker.call({"function_id": "state::list", "payload": {"scope": "factory_jobs"}})
     return {"jobs": result.get("values", [])}
 
 
@@ -105,9 +91,7 @@ def plan(payload: dict) -> dict:
     print(f"[factory:plan] {job_id} — agent planning: {job['issue']}")
 
     # Start an agent turn to create a plan
-    worker.trigger(
-        function_id="harness::send",
-        payload={
+    worker.call({"function_id": "harness::send", "payload": {
             "session_id": f"factory_{job_id}_plan",
             "message": (
                 f"Create a implementation plan for this issue: {job['issue']}\n"
@@ -115,9 +99,7 @@ def plan(payload: dict) -> dict:
                 "Output a numbered list of steps. Be concise."
             ),
             "options": {"max_turns": 5},
-        },
-        action="void",
-    )
+        }, "action": CallAction.Void()})
 
     # In a real system, we'd wait for the turn to complete and parse the plan.
     # For the demo, we simulate a plan and move to implementation.
@@ -150,21 +132,16 @@ def implement(payload: dict) -> dict:
     print(f"[factory:implement] {job_id} — creating worktree + agent coding")
 
     # Create a worktree (non-agentic)
-    wt_result = worker.trigger(
-        function_id="worktree::create",
-        payload={
+    wt_result = worker.call({"function_id": "worktree::create", "payload": {
             "repo": job["repo"],
             "branch": f"factory/{job_id}",
-        },
-    )
+        }})
     job["worktree"] = wt_result
     job["history"].append({"event": "worktree created", "at": _now()})
     _set_job(job_id, job)
 
     # Start an agent turn to implement (agentic)
-    worker.trigger(
-        function_id="harness::send",
-        payload={
+    worker.call({"function_id": "harness::send", "payload": {
             "session_id": f"factory_{job_id}_impl",
             "message": (
                 f"Implement this issue: {job['issue']}\n"
@@ -175,9 +152,7 @@ def implement(payload: dict) -> dict:
                 "functions": {"allow": ["shell::fs::*", "shell::exec"]},
                 "max_turns": 20,
             },
-        },
-        action="void",
-    )
+        }, "action": CallAction.Void()})
 
     # Simulate completion → move to test
     job["status"] = "implemented"
@@ -201,10 +176,7 @@ def test(payload: dict) -> dict:
 
     print(f"[factory:test] {job_id} — running tests")
 
-    result = worker.trigger(
-        function_id="shell::exec",
-        payload={"command": "echo 'Running tests...' && exit 0", "timeout_ms": 15000},
-    )
+    result = worker.call({"function_id": "shell::exec", "payload": {"command": "echo 'Running tests...' && exit 0", "timeout_ms": 15000}})
 
     if result.get("exit_code", 0) == 0:
         job["status"] = "tested"
@@ -243,9 +215,7 @@ def create_pr(payload: dict) -> dict:
     _set_job(job_id, job)
 
     # Request human approval for the merge
-    worker.trigger(
-        function_id="iii::durable::publish",
-        payload={
+    worker.call({"function_id": "iii::durable::publish", "payload": {
             "queue": "factory.approve",
             "data": {
                 "job_id": job_id,
@@ -253,9 +223,7 @@ def create_pr(payload: dict) -> dict:
                 "pr": job["pr"],
                 "message": f"Approve merge of PR #42: {job['issue']}",
             },
-        },
-        action="void",
-    )
+        }, "action": CallAction.Void()})
 
     return {"ok": True, "job_id": job_id, "stage": "pr"}
 
@@ -299,8 +267,8 @@ for topic, handler in [
 ]:
     worker.observe(
         {
-            "function_id": "durable:subscriber",
-            "args": {"queue": topic, "max_retries": 2, "backoff_ms": 1000},
+            "function_id": "queue::on-message",
+            "args": {"topic": topic},
         },
         handler,
     )

@@ -1,0 +1,21 @@
+startup_timeout: 30s
+stop_timeout: 5s
+engine:
+  url: ws://127.0.0.1:49134
+containers:
+  http:
+    worker: package://http
+    version: "0.23.2"
+    config_override:
+      host: 127.0.0.1
+      port: 3111
+  state:
+    worker: package://state
+    version: "0.23.1"
+    config_name: state
+  cache:
+    worker: path://./workers/cache_aside
+    start_after: [http, state]
+    scripts:
+      run: .venv/bin/python workers/cache_aside/main.py
+    working_dir: .

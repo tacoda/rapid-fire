@@ -22,7 +22,7 @@ import threading
 import uuid
 from datetime import datetime, timezone
 
-from iii import InitOptions, register_worker
+from iii import CallAction, InitOptions, register_worker
 
 worker = register_worker(
     os.environ["III_URL"],
@@ -37,9 +37,7 @@ def _now() -> str:
 
 
 def _set_status(run_id: str, stage: str, status: str, detail: str = ""):
-    worker.trigger(
-        function_id="state::set",
-        payload={
+    worker.call({"function_id": "state::set", "payload": {
             "scope": "ci",
             "key": run_id,
             "value": {
@@ -49,24 +47,15 @@ def _set_status(run_id: str, stage: str, status: str, detail: str = ""):
                 "detail": detail,
                 "updated_at": _now(),
             },
-        },
-        action="void",
-    )
+        }, "action": CallAction.Void()})
 
 
 def _publish(topic: str, data: dict):
-    worker.trigger(
-        function_id="iii::durable::publish",
-        payload={"queue": topic, "data": data},
-        action="void",
-    )
+    worker.call({"function_id": "iii::durable::publish", "payload": {"queue": topic, "data": data}, "action": CallAction.Void()})
 
 
 def _run_shell(command: str) -> dict:
-    return worker.trigger(
-        function_id="shell::exec",
-        payload={"command": command, "timeout_ms": 30000},
-    )
+    return worker.call({"function_id": "shell::exec", "payload": {"command": command, "timeout_ms": 30000}})
 
 
 # ── stage handlers ──────────────────────────────────────────────────────────
@@ -147,15 +136,15 @@ worker.register_function("pipeline::test", test)
 worker.register_function("pipeline::deploy", deploy)
 
 worker.observe(
-    {"function_id": "durable:subscriber", "args": {"queue": "ci.build", "max_retries": 2}},
+    {"function_id": "queue::on-message", "args": {"topic": "ci.build"}},
     "pipeline::build",
 )
 worker.observe(
-    {"function_id": "durable:subscriber", "args": {"queue": "ci.test", "max_retries": 2}},
+    {"function_id": "queue::on-message", "args": {"topic": "ci.test"}},
     "pipeline::test",
 )
 worker.observe(
-    {"function_id": "durable:subscriber", "args": {"queue": "ci.deploy", "max_retries": 2}},
+    {"function_id": "queue::on-message", "args": {"topic": "ci.deploy"}},
     "pipeline::deploy",
 )
 

@@ -31,9 +31,7 @@ def run_pipeline(payload: dict) -> dict:
     url = payload.get("url", "https://example.com")
     key = payload.get("key", "last_fetch")
 
-    result = worker.trigger(
-        function_id="fp::pipe",
-        payload={
+    result = worker.call({"function_id": "fp::pipe", "payload": {
             "steps": [
                 {
                     "function_id": "scrapling::fetch",
@@ -53,8 +51,7 @@ def run_pipeline(payload: dict) -> dict:
                     "into": "/value",
                 },
             ],
-        },
-    )
+        }})
     return {"url": url, "key": key, "pipe_result": result}
 
 
@@ -71,7 +68,7 @@ worker.register_function("pipeline::scheduled", scheduled_fetch)
 
 # Fetch HN front page every 30 seconds
 worker.observe(
-    {"function_id": "cron", "args": {"expression": "*/30 * * * * *"}},
+    {"function_id": "cron::on-tick", "args": {"expression": "*/30 * * * * *"}},
     "pipeline::scheduled",
 )
 

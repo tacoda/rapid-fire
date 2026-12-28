@@ -28,7 +28,7 @@ import sys
 import threading
 from pathlib import Path
 
-from iii import InitOptions, register_worker
+from iii import CallAction, InitOptions, register_worker
 
 worker = register_worker(
     os.environ["III_URL"],
@@ -62,9 +62,7 @@ def index(payload: dict) -> dict:
 
         for i, chunk in enumerate(chunks):
             key = f"{filepath.stem}_{i}"
-            worker.trigger(
-                function_id="state::set",
-                payload={
+            worker.call({"function_id": "state::set", "payload": {
                     "scope": "rag_chunks",
                     "key": key,
                     "value": {
@@ -72,9 +70,7 @@ def index(payload: dict) -> dict:
                         "chunk_index": i,
                         "text": chunk,
                     },
-                },
-                action="void",
-            )
+                }, "action": CallAction.Void()})
             indexed += 1
 
     return {"ok": True, "chunks_indexed": indexed, "dir": directory}
@@ -89,10 +85,7 @@ def search(payload: dict) -> dict:
     if not query:
         return {"error": "query required"}
 
-    result = worker.trigger(
-        function_id="state::list",
-        payload={"scope": "rag_chunks"},
-    )
+    result = worker.call({"function_id": "state::list", "payload": {"scope": "rag_chunks"}})
     chunks = result.get("values", [])
 
     # Simple substring matching (a real system would use embeddings)

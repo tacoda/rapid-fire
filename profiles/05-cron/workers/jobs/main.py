@@ -25,7 +25,7 @@ worker = register_worker(
 
 
 def _state(function_id: str, payload: dict) -> dict:
-    return worker.trigger(function_id=function_id, payload=payload)
+    return worker.call({"function_id": function_id, "payload": payload})
 
 
 def _increment(key: str) -> int:
@@ -61,15 +61,15 @@ worker.register_function("jobs::cleanup", cleanup)
 
 # Bind cron triggers. Format: second minute hour day-of-month month day-of-week
 worker.observe(
-    {"function_id": "cron", "args": {"expression": "*/5 * * * * *"}},
+    {"function_id": "cron::on-tick", "args": {"expression": "*/5 * * * * *"}},
     "jobs::heartbeat",
 )
 worker.observe(
-    {"function_id": "cron", "args": {"expression": "0 * * * * *"}},
+    {"function_id": "cron::on-tick", "args": {"expression": "0 * * * * *"}},
     "jobs::stats_report",
 )
 worker.observe(
-    {"function_id": "cron", "args": {"expression": "0 */2 * * * *"}},
+    {"function_id": "cron::on-tick", "args": {"expression": "0 */2 * * * *"}},
     "jobs::cleanup",
 )
 

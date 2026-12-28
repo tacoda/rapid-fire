@@ -21,7 +21,7 @@ SCOPE = "notes"
 
 def _state_call(function_id: str, payload: dict) -> dict:
     """Call a state:: function through the bus."""
-    return worker.trigger(function_id=function_id, payload=payload)
+    return worker.call({"function_id": function_id, "payload": payload})
 
 
 def create(payload: dict) -> dict:

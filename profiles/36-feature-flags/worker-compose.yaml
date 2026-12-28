@@ -1,0 +1,21 @@
+startup_timeout: 30s
+stop_timeout: 5s
+engine:
+  url: ws://127.0.0.1:49134
+containers:
+  state:
+    worker: package://state
+    version: "0.23.1"
+    config_name: state
+  http:
+    worker: package://http
+    version: "0.23.2"
+    config_override:
+      host: 127.0.0.1
+      port: 3111
+  flags:
+    worker: path://./workers/feature_flags
+    start_after: [state]
+    scripts:
+      run: .venv/bin/python workers/feature_flags/main.py
+    working_dir: .

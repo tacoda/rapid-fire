@@ -10,7 +10,7 @@ Try:
 """
 import os, sys, threading, uuid, random
 from datetime import datetime, timezone
-from iii import InitOptions, register_worker
+from iii import CallAction, InitOptions, register_worker
 
 worker = register_worker(os.environ["III_URL"], InitOptions(worker_name="responder"))
 
@@ -32,13 +32,13 @@ def alert(payload: dict) -> dict:
     value = payload.get("value", 0)
     threshold = payload.get("threshold", 0)
     print(f"[responder:ALERT] {service} {metric}={value} (threshold={threshold})")
-    worker.trigger(function_id="state::set", payload={
+    worker.call({"function_id": "state::set", "payload": {
         "scope": "incidents", "key": incident_id,
         "value": {"incident_id": incident_id, "service": service, "metric": metric,
                    "value": value, "threshold": threshold, "status": "investigating",
                    "created_at": _now(), "history": [{"event": "alert_triggered", "at": _now()}]},
-    }, action="void")
-    worker.trigger(function_id="harness::send", payload={
+    }, "action": CallAction.Void()})
+    worker.call({"function_id": "harness::send", "payload": {
         "session_id": f"incident_{incident_id}",
         "message": (
             f"INCIDENT: {service} has {metric}={value} (threshold={threshold}). "
@@ -50,7 +50,7 @@ def alert(payload: dict) -> dict:
             "functions": {"allow": ["shell::exec", "shell::fs::*", "responder::propose_fix", "state::*"]},
             "max_turns": 15,
         },
-    }, action="void")
+    }, "action": CallAction.Void()})
     return {"ok": True, "incident_id": incident_id, "status": "investigating"}
 
 def propose_fix(payload: dict) -> dict:
@@ -59,23 +59,23 @@ def propose_fix(payload: dict) -> dict:
     command = payload.get("command")
     reason = payload.get("reason", "")
     print(f"[responder] fix proposed for {incident_id}: {command}")
-    result = worker.trigger(function_id="state::get", payload={"scope": "incidents", "key": incident_id})
+    result = worker.call({"function_id": "state::get", "payload": {"scope": "incidents", "key": incident_id}})
     incident = result.get("value") or {}
     incident["proposed_fix"] = {"command": command, "reason": reason, "at": _now()}
     incident["status"] = "awaiting_approval"
     incident.setdefault("history", []).append({"event": "fix_proposed", "command": command, "at": _now()})
-    worker.trigger(function_id="state::set", payload={"scope": "incidents", "key": incident_id, "value": incident}, action="void")
+    worker.call({"function_id": "state::set", "payload": {"scope": "incidents", "key": incident_id, "value": incident}, "action": CallAction.Void()})
     return {"ok": True, "incident_id": incident_id, "status": "awaiting_approval"}
 
 def status(payload: dict) -> dict:
-    result = worker.trigger(function_id="state::list", payload={"scope": "incidents"})
+    result = worker.call({"function_id": "state::list", "payload": {"scope": "incidents"}})
     return {"incidents": result.get("values", [])}
 
 worker.register_function("responder::alert", alert)
 worker.register_function("responder::propose_fix", propose_fix)
 worker.register_function("responder::status", status)
 worker.register_function("responder::check_health", check_health)
-worker.observe({"function_id": "cron", "args": {"expression": "*/30 * * * * *"}}, "responder::check_health")
+worker.observe({"function_id": "cron::on-tick", "args": {"expression": "*/30 * * * * *"}}, "responder::check_health")
 
 if __name__ == "__main__":
     sys.excepthook = lambda *exc: (sys.__excepthook__(*exc), os._exit(1))

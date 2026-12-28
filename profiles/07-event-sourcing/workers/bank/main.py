@@ -37,18 +37,12 @@ def _append_event(account: str, event_type: str, data: dict) -> dict:
         "data": data,
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }
-    worker.trigger(
-        function_id="stream::append",
-        payload={"stream": STREAM, "item": event},
-    )
+    worker.call({"function_id": "stream::append", "payload": {"stream": STREAM, "item": event}})
     return event
 
 
 def _replay(account: str) -> list[dict]:
-    result = worker.trigger(
-        function_id="stream::list",
-        payload={"stream": STREAM},
-    )
+    result = worker.call({"function_id": "stream::list", "payload": {"stream": STREAM}})
     items = result.get("items", [])
     return [i for i in items if i.get("account") == account]
 

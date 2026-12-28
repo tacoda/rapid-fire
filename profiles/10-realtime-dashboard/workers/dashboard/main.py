@@ -21,7 +21,7 @@ import sys
 import threading
 from datetime import datetime, timezone
 
-from iii import InitOptions, register_worker
+from iii import CallAction, InitOptions, register_worker
 
 worker = register_worker(
     os.environ["III_URL"],
@@ -41,10 +41,7 @@ def set_metric(payload: dict) -> dict:
         return {"error": "name required"}
 
     # Write to state — this fires the state trigger below
-    worker.trigger(
-        function_id="state::set",
-        payload={"scope": "metrics", "key": name, "value": value},
-    )
+    worker.call({"function_id": "state::set", "payload": {"scope": "metrics", "key": name, "value": value}})
     return {"ok": True, "name": name, "value": value}
 
 
@@ -60,9 +57,7 @@ def on_metric_change(payload: dict) -> dict:
     print(f"[reactive] metric '{key}' {event_type}: {new_value}")
 
     # Append to the event stream
-    worker.trigger(
-        function_id="stream::append",
-        payload={
+    worker.call({"function_id": "stream::append", "payload": {
             "stream": STREAM,
             "item": {
                 "metric": key,
@@ -70,9 +65,7 @@ def on_metric_change(payload: dict) -> dict:
                 "event": event_type,
                 "at": datetime.now(timezone.utc).isoformat(),
             },
-        },
-        action="void",
-    )
+        }, "action": CallAction.Void()})
     return {"ok": True}
 
 
@@ -80,14 +73,8 @@ def on_metric_change(payload: dict) -> dict:
 
 
 def get_dashboard(payload: dict) -> dict:
-    metrics = worker.trigger(
-        function_id="state::list",
-        payload={"scope": "metrics"},
-    )
-    events = worker.trigger(
-        function_id="stream::list",
-        payload={"stream": STREAM},
-    )
+    metrics = worker.call({"function_id": "state::list", "payload": {"scope": "metrics"}})
+    events = worker.call({"function_id": "stream::list", "payload": {"stream": STREAM}})
     return {
         "status_code": 200,
         "body": {
@@ -106,7 +93,7 @@ worker.register_function("dashboard::view", get_dashboard)
 # React to every write in the 'metrics' scope
 worker.observe(
     {
-        "function_id": "state",
+        "function_id": "state::on-changed",
         "args": {"scope": "metrics"},
     },
     "dashboard::on_change",
@@ -115,8 +102,8 @@ worker.observe(
 # HTTP endpoint
 worker.observe(
     {
-        "function_id": "http",
-        "args": {"api_path": "/dashboard", "http_method": "GET"},
+        "function_id": "http::on-request",
+        "args": {"path": "/dashboard", "method": "GET"},
     },
     "dashboard::view",
 )

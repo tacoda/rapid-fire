@@ -19,7 +19,7 @@ import sys
 import threading
 import uuid
 
-from iii import InitOptions, register_worker
+from iii import CallAction, InitOptions, register_worker
 
 worker = register_worker(
     os.environ["III_URL"],
@@ -36,9 +36,7 @@ def research(payload: dict) -> dict:
     print(f"[coordinator] research '{topic}' — spawning {len(aspects)} sub-agents")
 
     # Store the research job
-    worker.trigger(
-        function_id="state::set",
-        payload={
+    worker.call({"function_id": "state::set", "payload": {
             "scope": "research",
             "key": research_id,
             "value": {
@@ -47,18 +45,14 @@ def research(payload: dict) -> dict:
                 "status": "in_progress",
                 "results": {},
             },
-        },
-        action="void",
-    )
+        }, "action": CallAction.Void()})
 
     # Spawn a sub-agent for each aspect
     for aspect in aspects:
         child_session = f"research_{research_id}_{aspect.replace(' ', '_')}"
         print(f"[coordinator] spawning sub-agent for: {aspect}")
 
-        worker.trigger(
-            function_id="harness::send",
-            payload={
+        worker.call({"function_id": "harness::send", "payload": {
                 "session_id": child_session,
                 "message": (
                     f"Research the following aspect of '{topic}': {aspect}\n"
@@ -70,9 +64,7 @@ def research(payload: dict) -> dict:
                     "functions": {"allow": ["coordinator::report", "shell::fs::*"]},
                     "max_turns": 10,
                 },
-            },
-            action="void",
-        )
+            }, "action": CallAction.Void()})
 
     return {
         "ok": True,
@@ -91,10 +83,7 @@ def report(payload: dict) -> dict:
     print(f"[coordinator] received report for '{aspect}' (research {research_id})")
 
     # Store the sub-agent's findings
-    result = worker.trigger(
-        function_id="state::get",
-        payload={"scope": "research", "key": research_id},
-    )
+    result = worker.call({"function_id": "state::get", "payload": {"scope": "research", "key": research_id}})
     job = result.get("value") or {}
     job.setdefault("results", {})[aspect] = findings
 
@@ -105,11 +94,7 @@ def report(payload: dict) -> dict:
         job["status"] = "complete"
         print(f"[coordinator] research {research_id} COMPLETE")
 
-    worker.trigger(
-        function_id="state::set",
-        payload={"scope": "research", "key": research_id, "value": job},
-        action="void",
-    )
+    worker.call({"function_id": "state::set", "payload": {"scope": "research", "key": research_id, "value": job}, "action": CallAction.Void()})
 
     return {"ok": True, "aspect": aspect}
 
@@ -117,10 +102,7 @@ def report(payload: dict) -> dict:
 def results(payload: dict) -> dict:
     """Get the results of a research job."""
     research_id = payload.get("research_id")
-    result = worker.trigger(
-        function_id="state::get",
-        payload={"scope": "research", "key": research_id},
-    )
+    result = worker.call({"function_id": "state::get", "payload": {"scope": "research", "key": research_id}})
     return result.get("value") or {"error": "not found"}
 
 

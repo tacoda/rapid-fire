@@ -18,7 +18,7 @@ import threading
 import uuid
 from datetime import datetime, timezone
 
-from iii import InitOptions, register_worker
+from iii import CallAction, InitOptions, register_worker
 
 worker = register_worker(
     os.environ["III_URL"],
@@ -47,11 +47,7 @@ def receive_webhook(payload: dict) -> dict:
     }
 
     # Push to queue for async processing — return immediately
-    worker.trigger(
-        function_id="iii::durable::publish",
-        payload={"queue": "webhooks", "data": event},
-        action="void",
-    )
+    worker.call({"function_id": "iii::durable::publish", "payload": {"queue": "webhooks", "data": event}, "action": CallAction.Void()})
 
     return {
         "status_code": 202,
@@ -71,9 +67,7 @@ def process_webhook(payload: dict) -> dict:
     print(f"[processor] handling webhook {event.get('event_id')}: order={order_id}")
 
     # Simulate processing: store the order in state
-    worker.trigger(
-        function_id="state::set",
-        payload={
+    worker.call({"function_id": "state::set", "payload": {
             "scope": "orders",
             "key": order_id,
             "value": {
@@ -82,9 +76,7 @@ def process_webhook(payload: dict) -> dict:
                 "source": event.get("source"),
                 "processed_at": datetime.now(timezone.utc).isoformat(),
             },
-        },
-        action="void",
-    )
+        }, "action": CallAction.Void()})
 
     return {"ok": True, "order_id": order_id}
 
@@ -97,8 +89,8 @@ worker.register_function("receiver::process", process_webhook)
 # HTTP route
 worker.observe(
     {
-        "function_id": "http",
-        "args": {"api_path": "/webhooks/orders", "http_method": "POST"},
+        "function_id": "http::on-request",
+        "args": {"path": "/webhooks/orders", "method": "POST"},
     },
     "receiver::webhook",
 )
@@ -106,8 +98,8 @@ worker.observe(
 # Queue consumer
 worker.observe(
     {
-        "function_id": "durable:subscriber",
-        "args": {"queue": "webhooks", "max_retries": 3, "backoff_ms": 500},
+        "function_id": "queue::on-message",
+        "args": {"topic": "webhooks"},
     },
     "receiver::process",
 )

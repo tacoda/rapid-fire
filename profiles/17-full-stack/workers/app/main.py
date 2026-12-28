@@ -37,7 +37,7 @@ import threading
 import uuid
 from datetime import datetime, timezone
 
-from iii import InitOptions, register_worker
+from iii import CallAction, InitOptions, register_worker
 
 worker = register_worker(
     os.environ["III_URL"],
@@ -50,23 +50,15 @@ def _now() -> str:
 
 
 def _state(fn: str, payload: dict) -> dict:
-    return worker.trigger(function_id=fn, payload=payload)
+    return worker.call({"function_id": fn, "payload": payload})
 
 
 def _publish(topic: str, data: dict):
-    worker.trigger(
-        function_id="iii::durable::publish",
-        payload={"queue": topic, "data": data},
-        action="void",
-    )
+    worker.call({"function_id": "iii::durable::publish", "payload": {"queue": topic, "data": data}, "action": CallAction.Void()})
 
 
 def _stream(item: dict):
-    worker.trigger(
-        function_id="stream::append",
-        payload={"stream": "app-events", "item": {**item, "at": _now()}},
-        action="void",
-    )
+    worker.call({"function_id": "stream::append", "payload": {"stream": "app-events", "item": {**item, "at": _now()}}, "action": CallAction.Void()})
 
 
 # ── HTTP handlers ───────────────────────────────────────────────────────────
@@ -97,10 +89,7 @@ def list_tasks(payload: dict) -> dict:
 
 def get_dashboard(payload: dict) -> dict:
     tasks = _state("state::list", {"scope": "tasks"})
-    events = worker.trigger(
-        function_id="stream::list",
-        payload={"stream": "app-events"},
-    )
+    events = worker.call({"function_id": "stream::list", "payload": {"stream": "app-events"}})
     return {
         "status_code": 200,
         "body": {
@@ -172,37 +161,37 @@ worker.register_function("app::hourly_summary", hourly_summary)
 
 # HTTP routes
 worker.observe(
-    {"function_id": "http", "args": {"api_path": "/health", "http_method": "GET"}},
+    {"function_id": "http::on-request", "args": {"path": "/health", "method": "GET"}},
     "app::health",
 )
 worker.observe(
-    {"function_id": "http", "args": {"api_path": "/tasks", "http_method": "POST"}},
+    {"function_id": "http::on-request", "args": {"path": "/tasks", "method": "POST"}},
     "app::create_task",
 )
 worker.observe(
-    {"function_id": "http", "args": {"api_path": "/tasks", "http_method": "GET"}},
+    {"function_id": "http::on-request", "args": {"path": "/tasks", "method": "GET"}},
     "app::list_tasks",
 )
 worker.observe(
-    {"function_id": "http", "args": {"api_path": "/dashboard", "http_method": "GET"}},
+    {"function_id": "http::on-request", "args": {"path": "/dashboard", "method": "GET"}},
     "app::dashboard",
 )
 
 # Queue consumer
 worker.observe(
-    {"function_id": "durable:subscriber", "args": {"queue": "tasks", "max_retries": 3}},
+    {"function_id": "queue::on-message", "args": {"topic": "tasks"}},
     "app::process_task",
 )
 
 # State trigger: react to task changes
 worker.observe(
-    {"function_id": "state", "args": {"scope": "tasks"}},
+    {"function_id": "state::on-changed", "args": {"scope": "tasks"}},
     "app::on_task_change",
 )
 
 # Cron: hourly summary
 worker.observe(
-    {"function_id": "cron", "args": {"expression": "0 0 * * * *"}},
+    {"function_id": "cron::on-tick", "args": {"expression": "0 0 * * * *"}},
     "app::hourly_summary",
 )
 

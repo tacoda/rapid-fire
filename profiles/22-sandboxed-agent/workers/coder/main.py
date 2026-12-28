@@ -10,7 +10,7 @@ target: { kind: "sandbox" } — the code runs in an ephemeral microVM,
 not on your host machine.
 """
 import os, sys, threading, uuid
-from iii import InitOptions, register_worker
+from iii import CallAction, InitOptions, register_worker
 
 worker = register_worker(os.environ["III_URL"], InitOptions(worker_name="coder"))
 
@@ -18,7 +18,7 @@ def run_task(payload: dict) -> dict:
     task = payload.get("task", "")
     session_id = f"coder_{uuid.uuid4().hex[:8]}"
     print(f"[coder] task: {task}")
-    worker.trigger(function_id="harness::send", payload={
+    worker.call({"function_id": "harness::send", "payload": {
         "session_id": session_id,
         "message": (
             f"{task}\\n\\n"
@@ -30,7 +30,7 @@ def run_task(payload: dict) -> dict:
             "functions": {"allow": ["shell::exec", "shell::fs::*"]},
             "max_turns": 15,
         },
-    }, action="void")
+    }, "action": CallAction.Void()})
     return {"ok": True, "session_id": session_id}
 
 worker.register_function("coder::run", run_task)

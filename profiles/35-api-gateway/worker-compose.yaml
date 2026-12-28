@@ -1,0 +1,21 @@
+startup_timeout: 30s
+stop_timeout: 5s
+engine:
+  url: ws://127.0.0.1:49134
+containers:
+  state:
+    worker: package://state
+    version: "0.23.1"
+    config_name: state
+  http:
+    worker: package://http
+    version: "0.23.2"
+    config_override:
+      host: 127.0.0.1
+      port: 3111
+  gateway:
+    worker: path://./workers/api_gateway
+    start_after: [state]
+    scripts:
+      run: .venv/bin/python workers/api_gateway/main.py
+    working_dir: .

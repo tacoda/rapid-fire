@@ -55,11 +55,9 @@ worker.register_function("processor::handle", process_task)
 # Bind a durable subscriber: consume from 'tasks' with retries + DLQ.
 worker.observe(
     {
-        "function_id": "durable:subscriber",
+        "function_id": "queue::on-message",
         "args": {
-            "queue": "tasks",
-            "max_retries": 3,
-            "backoff_ms": 500,
+            "topic": "tasks",
         },
     },
     "processor::handle",

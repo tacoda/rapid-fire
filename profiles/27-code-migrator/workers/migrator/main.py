@@ -10,7 +10,7 @@ Try:
 """
 import os, sys, threading, uuid
 from datetime import datetime, timezone
-from iii import InitOptions, register_worker
+from iii import CallAction, InitOptions, register_worker
 
 worker = register_worker(os.environ["III_URL"], InitOptions(worker_name="migrator"))
 REPO_PATH = os.environ.get("REPO_PATH", "./data/repo")
@@ -19,14 +19,14 @@ def _now(): return datetime.now(timezone.utc).isoformat()
 
 def _set_job(job_id, job):
     job["updated_at"] = _now()
-    worker.trigger(function_id="state::set", payload={"scope": "migrations", "key": job_id, "value": job}, action="void")
+    worker.call({"function_id": "state::set", "payload": {"scope": "migrations", "key": job_id, "value": job}, "action": CallAction.Void()})
 
 def _get_job(job_id):
-    r = worker.trigger(function_id="state::get", payload={"scope": "migrations", "key": job_id})
+    r = worker.call({"function_id": "state::get", "payload": {"scope": "migrations", "key": job_id}})
     return r.get("value") or {}
 
 def _publish(topic, data):
-    worker.trigger(function_id="iii::durable::publish", payload={"queue": topic, "data": data}, action="void")
+    worker.call({"function_id": "iii::durable::publish", "payload": {"queue": topic, "data": data}, "action": CallAction.Void()})
 
 def start(payload: dict) -> dict:
     job_id = str(uuid.uuid4())[:8]
@@ -46,12 +46,12 @@ def analyze(payload: dict) -> dict:
     job["stage"] = "analyze"
     _set_job(job_id, job)
     print(f"[migrator:analyze] {job_id} — agent analyzing codebase")
-    worker.trigger(function_id="harness::send", payload={
+    worker.call({"function_id": "harness::send", "payload": {
         "session_id": f"migrate_{job_id}_analyze",
         "message": (f"Analyze the codebase at {job['repo']} for this migration task: {job['task']}\\n"
                      "List the files that need changes and describe the changes needed."),
         "options": {"functions": {"allow": ["shell::fs::*", "shell::exec"]}, "max_turns": 10},
-    }, action="void")
+    }, "action": CallAction.Void()})
     job["status"] = "analyzed"
     job["stage"] = "worktree"
     job["history"].append({"event": "analysis complete", "at": _now()})
@@ -67,9 +67,9 @@ def create_worktree(payload: dict) -> dict:
     job["stage"] = "worktree"
     _set_job(job_id, job)
     print(f"[migrator:worktree] {job_id} — creating isolated worktree")
-    wt = worker.trigger(function_id="worktree::create", payload={
+    wt = worker.call({"function_id": "worktree::create", "payload": {
         "repo": job["repo"], "branch": f"migrate/{job_id}",
-    })
+    }})
     job["worktree"] = wt
     job["status"] = "ready"
     job["stage"] = "refactor"
@@ -86,12 +86,12 @@ def refactor(payload: dict) -> dict:
     job["stage"] = "refactor"
     _set_job(job_id, job)
     print(f"[migrator:refactor] {job_id} — agent making changes")
-    worker.trigger(function_id="harness::send", payload={
+    worker.call({"function_id": "harness::send", "payload": {
         "session_id": f"migrate_{job_id}_refactor",
         "message": (f"Perform this migration: {job['task']}\\n"
                      f"Work in the worktree. Use shell::fs::* to read/write files and shell::exec to run commands."),
         "options": {"functions": {"allow": ["shell::fs::*", "shell::exec"]}, "max_turns": 30},
-    }, action="void")
+    }, "action": CallAction.Void()})
     job["status"] = "refactored"
     job["stage"] = "test"
     job["history"].append({"event": "refactoring done", "at": _now()})
@@ -107,7 +107,7 @@ def test(payload: dict) -> dict:
     job["stage"] = "test"
     _set_job(job_id, job)
     print(f"[migrator:test] {job_id} — running tests")
-    result = worker.trigger(function_id="shell::exec", payload={"command": "echo 'tests passed' && exit 0", "timeout_ms": 15000})
+    result = worker.call({"function_id": "shell::exec", "payload": {"command": "echo 'tests passed' && exit 0", "timeout_ms": 15000}})
     if result.get("exit_code", 0) == 0:
         job["status"] = "tested"
         job["stage"] = "pr"
@@ -136,7 +136,7 @@ def create_pr(payload: dict) -> dict:
     return {"ok": True, "job_id": job_id}
 
 def status(payload: dict) -> dict:
-    result = worker.trigger(function_id="state::list", payload={"scope": "migrations"})
+    result = worker.call({"function_id": "state::list", "payload": {"scope": "migrations"}})
     return {"jobs": result.get("values", [])}
 
 worker.register_function("migrator::start", start)
@@ -150,7 +150,7 @@ worker.register_function("migrator::status", status)
 for topic, handler in [("migrate.analyze", "migrator::analyze"), ("migrate.worktree", "migrator::create_worktree"),
                         ("migrate.refactor", "migrator::refactor"), ("migrate.test", "migrator::test"),
                         ("migrate.pr", "migrator::create_pr")]:
-    worker.observe({"function_id": "durable:subscriber", "args": {"queue": topic, "max_retries": 2}}, handler)
+    worker.observe({"function_id": "queue::on-message", "args": {"topic": topic}}, handler)
 
 if __name__ == "__main__":
     sys.excepthook = lambda *exc: (sys.__excepthook__(*exc), os._exit(1))

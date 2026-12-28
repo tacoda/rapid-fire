@@ -1,21 +1,17 @@
-"""Custom fs::watch trigger type + a reactive handler.
+"""File watcher using function-based events (iii 0.26+ observers).
 
-Demonstrates: registerTriggerType — turning a native event source
-(filesystem changes) into a first-class iii trigger that any worker
-can bind to.
+Instead of a custom trigger type, the watcher registers a regular function
+'fs::changed' and calls it when a file changes. Other workers observe it:
 
-The watcher:
-  1. Publishes a new trigger type 'fs::watch'
-  2. Watches a directory for file changes (using watchdog)
-  3. When a file changes, fires all bound functions
+    worker.observe({"function_id": "fs::changed"}, "my_handler")
 
-The handler:
-  - Binds to 'fs::watch' and logs each change to the state worker
+This is the 0.26+ pattern: event sources are functions, not trigger types.
+Any worker can publish events by calling a function; any worker can react
+by observing that function.
 
 Try:
   mkdir -p data/watched
   echo "hello" > data/watched/test.txt
-  # Watch the state worker for the logged event:
   iii call state::list --json '{"scope":"fs-events"}'
 """
 
@@ -25,7 +21,7 @@ import threading
 import time
 from pathlib import Path
 
-from iii import InitOptions, register_worker
+from iii import CallAction, InitOptions, register_worker
 
 worker = register_worker(
     os.environ["III_URL"],
@@ -34,49 +30,43 @@ worker = register_worker(
 
 WATCH_DIR = os.environ.get("WATCH_DIR", "./data/watched")
 
-# In-memory registry of trigger bindings: trigger_id → {function_id, config}
-bindings: dict[str, dict] = {}
+# ── the event function: others observe this ──────────────────────────────
 
+def fs_changed(payload: dict) -> dict:
+    """Published when a file changes. Observe this function to react."""
+    return payload  # echo back; observers receive this as input
 
-# ── custom trigger type: fs::watch ──────────────────────────────────────────
+worker.register_function("fs::changed", fs_changed,
+    description="Fires when a file under WATCH_DIR changes. Observe it.")
 
+# ── a handler that observes fs::changed ──────────────────────────────────
 
-def register_fs_trigger(params: dict) -> dict:
-    trigger_id = params["id"]
-    bindings[trigger_id] = {
-        "function_id": params["function_id"],
-        "config": params.get("config", {}),
-    }
-    print(f"[fs::watch] bound {trigger_id} → {params['function_id']}")
+def on_file_change(payload: dict) -> dict:
+    """Observer handler: receives the fs::changed payload as input."""
+    # The observer envelope wraps the data; extract input
+    data = payload.get("input", payload)
+    event = data.get("event", "unknown")
+    path = data.get("path", "unknown")
+    print(f"[handler] file {event}: {path}")
+    worker.call({"function_id": "state::set", "payload": {
+            "scope": "fs-events",
+            "key": path.replace("/", "_"),
+            "value": {"event": event, "path": path, "at": time.time()},
+        }, "action": CallAction.Void()})
     return {"ok": True}
 
+worker.register_function("watcher::on-change", on_file_change)
 
-def unregister_fs_trigger(params: dict) -> dict:
-    trigger_id = params["id"]
-    bindings.pop(trigger_id, None)
-    print(f"[fs::watch] unbound {trigger_id}")
-    return {"ok": True}
+# Observe our own event function
+worker.observe({"function_id": "fs::changed"}, "watcher::on-change")
 
+# ── the file watching loop ───────────────────────────────────────────────
 
-worker.register_trigger_type(
-    {"id": "fs::watch", "description": "Fires when a file under `path` changes."},
-    {
-        "registerTrigger": register_fs_trigger,
-        "unregisterTrigger": unregister_fs_trigger,
-    },
-)
-
-
-# ── the file watching loop ──────────────────────────────────────────────────
-
-# Simple polling-based watcher (watchdog would be better but adds a dep).
-# In production you'd use watchdog/notify/fsevents here.
 _last_mtimes: dict[str, float] = {}
-
 
 def watch_loop():
     Path(WATCH_DIR).mkdir(parents=True, exist_ok=True)
-    print(f"[fs::watch] watching {WATCH_DIR}")
+    print(f"[watcher] watching {WATCH_DIR}")
     while True:
         try:
             for filepath in Path(WATCH_DIR).rglob("*"):
@@ -91,61 +81,17 @@ def watch_loop():
                     _last_mtimes[key] = mtime
                     _fire("modified", key)
         except Exception as e:
-            print(f"[fs::watch] error: {e}")
+            print(f"[watcher] error: {e}")
         time.sleep(1)
 
-
 def _fire(event_type: str, path: str):
-    for trigger_id, binding in bindings.items():
-        config = binding["config"]
-        # Check if this binding cares about this path
-        watch_path = config.get("path", WATCH_DIR)
-        if not path.startswith(watch_path):
-            continue
-        print(f"[fs::watch] firing {trigger_id}: {event_type} {path}")
-        worker.trigger(
-            function_id=binding["function_id"],
-            payload={"event": event_type, "path": path},
-            action="void",
-        )
-
-
-# ── a handler that binds to fs::watch ───────────────────────────────────────
-
-
-def on_file_change(payload: dict) -> dict:
-    event = payload.get("event")
-    path = payload.get("path")
-    print(f"[handler] file {event}: {path}")
-    # Log to state worker
-    worker.trigger(
-        function_id="state::set",
-        payload={
-            "scope": "fs-events",
-            "key": path.replace("/", "_"),
-            "value": {"event": event, "path": path, "at": time.time()},
-        },
-        action="void",
-    )
-    return {"ok": True}
-
-
-worker.register_function("watcher::on-change", on_file_change)
-
-# Bind our own handler to our own trigger type
-worker.observe(
-    {
-        "function_id": "fs::watch",
-        "args": {"path": WATCH_DIR},
-    },
-    "watcher::on-change",
-)
-
+    """Call the fs::changed function to notify all observers."""
+    print(f"[watcher] firing: {event_type} {path}")
+    worker.call({"function_id": "fs::changed", "payload": {"event": event_type, "path": path}, "action": CallAction.Void()})
 
 if __name__ == "__main__":
     sys.excepthook = lambda *exc: (sys.__excepthook__(*exc), os._exit(1))
-    # Start the watch loop in a daemon thread
     t = threading.Thread(target=watch_loop, daemon=True)
     t.start()
-    print("watcher worker: fs::watch trigger type published")
+    print("watcher worker: fs::changed function published (observe it!)")
     threading.Event().wait()

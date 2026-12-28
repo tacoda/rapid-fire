@@ -1,15 +1,22 @@
-# 08 — Custom trigger types
+# 08 — File watcher (function-based events)
 
-Register a custom `fs::watch` trigger type. When a file changes, the engine fires bound functions. No polling — the worker pushes events onto the bus.
+Register a regular function `fs::changed` and call it when files change.
+Other workers observe it with `worker.observe({"function_id": "fs::changed"}, "handler")`.
+
+This is the 0.26+ pattern: **event sources are functions, not trigger types.**
+Any worker can publish events by calling a function; any worker can react
+by observing that function. No polling, no custom trigger types.
 
 ## What this proves
 
-registerTriggerType is the deepest leverage in iii. Turn any native event source (files, webhooks, DB changes) into a first-class trigger that any worker can bind to.
+That the observer pattern replaces trigger types. A function IS an event
+source. Call it to emit; observe it to react. This is simpler and more
+flexible than the old trigger type system.
 
 ## Workers
 
 - `state` (package://) — event logging
-- `watcher` (custom, path://) — publishes fs::watch trigger type + handler
+- `watcher` (custom, path://) — publishes `fs::changed` + observer handler
 
 ## Setup
 
@@ -21,7 +28,7 @@ None. Just `./setup` once.
 ./switch 8
 iii compose --up
 
-# In another terminal, create/modify files:
+# In another terminal:
 mkdir -p data/watched
 echo "hello" > data/watched/test.txt
 echo "world" >> data/watched/test.txt
@@ -33,6 +40,6 @@ iii call state::list --json '{"scope":"fs-events"}'
 ## Switch
 
 ```sh
-./switch 08
+./switch 8
 iii compose --up
 ```

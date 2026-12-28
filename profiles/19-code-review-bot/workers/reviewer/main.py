@@ -10,7 +10,7 @@ Try:
 """
 import os, sys, threading, uuid
 from datetime import datetime, timezone
-from iii import InitOptions, register_worker
+from iii import CallAction, InitOptions, register_worker
 
 worker = register_worker(os.environ["III_URL"], InitOptions(worker_name="reviewer"))
 
@@ -23,7 +23,7 @@ def receive_webhook(payload: dict) -> dict:
     if action not in ("opened", "synchronize"):
         return {"status_code": 200, "body": {"ignored": action}}
     event = {"event_id": str(uuid.uuid4())[:8], "action": action, "pr": pr, "received_at": _now()}
-    worker.trigger(function_id="iii::durable::publish", payload={"queue": "pr_reviews", "data": event}, action="void")
+    worker.call({"function_id": "iii::durable::publish", "payload": {"queue": "pr_reviews", "data": event}, "action": CallAction.Void()})
     return {"status_code": 202, "body": {"accepted": True, "event_id": event["event_id"]}}
 
 def review_pr(payload: dict) -> dict:
@@ -31,17 +31,17 @@ def review_pr(payload: dict) -> dict:
     pr = event.get("pr", {})
     pr_number = pr.get("number")
     print(f"[reviewer] reviewing PR #{pr_number}: {pr.get('title')}")
-    worker.trigger(function_id="harness::send", payload={
+    worker.call({"function_id": "harness::send", "payload": {
         "session_id": f"review_{pr_number}",
         "message": f"Review PR #{pr_number}: {pr.get('title')}\\n{pr.get('body', '')}\\nProvide concise review comments.",
         "options": {"functions": {"allow": ["github::*", "shell::fs::*"]}, "max_turns": 15},
-    }, action="void")
+    }, "action": CallAction.Void()})
     return {"ok": True, "pr": pr_number}
 
 worker.register_function("reviewer::webhook", receive_webhook)
 worker.register_function("reviewer::review", review_pr)
-worker.observe({"function_id": "http", "args": {"api_path": "/webhooks/pull_request", "http_method": "POST"}}, "reviewer::webhook")
-worker.observe({"function_id": "durable:subscriber", "args": {"queue": "pr_reviews", "max_retries": 2}}, "reviewer::review")
+worker.observe({"function_id": "http::on-request", "args": {"path": "/webhooks/pull_request", "method": "POST"}}, "reviewer::webhook")
+worker.observe({"function_id": "queue::on-message", "args": {"topic": "pr_reviews"}}, "reviewer::review")
 
 if __name__ == "__main__":
     sys.excepthook = lambda *exc: (sys.__excepthook__(*exc), os._exit(1))

@@ -12,7 +12,7 @@ Try:
 """
 import os, sys, threading, uuid, json
 from datetime import datetime, timezone
-from iii import InitOptions, register_worker
+from iii import CallAction, InitOptions, register_worker
 
 worker = register_worker(os.environ["III_URL"], InitOptions(worker_name="evaluator"))
 
@@ -28,15 +28,15 @@ def run_eval(payload: dict) -> dict:
     results = []
     for i in range(runs):
         session_id = f"eval_{eval_id}_run_{i}"
-        worker.trigger(function_id="harness::send", payload={
+        worker.call({"function_id": "harness::send", "payload": {
             "session_id": session_id, "message": prompt, "options": {"max_turns": 3},
-        }, action="void")
+        }, "action": CallAction.Void()})
         results.append({"run": i, "session_id": session_id, "status": "pending"})
-    worker.trigger(function_id="state::set", payload={
+    worker.call({"function_id": "state::set", "payload": {
         "scope": "evals", "key": f"{name}_{eval_id}",
         "value": {"eval_id": eval_id, "name": name, "prompt": prompt, "expected": expected,
                    "runs": runs, "results": results, "status": "running", "started_at": _now()},
-    }, action="void")
+    }, "action": CallAction.Void()})
     return {"ok": True, "eval_id": eval_id, "name": name, "runs": runs}
 
 def score(payload: dict) -> dict:
@@ -44,7 +44,7 @@ def score(payload: dict) -> dict:
     run_idx = payload.get("run")
     score_val = payload.get("score")
     notes = payload.get("notes", "")
-    result = worker.trigger(function_id="state::get", payload={"scope": "evals", "key": eval_key})
+    result = worker.call({"function_id": "state::get", "payload": {"scope": "evals", "key": eval_key}})
     ev = result.get("value") or {}
     if "results" in ev and run_idx < len(ev["results"]):
         ev["results"][run_idx]["score"] = score_val
@@ -55,12 +55,12 @@ def score(payload: dict) -> dict:
         ev["status"] = "complete"
         scores = [r["score"] for r in scored if "score" in r]
         ev["avg_score"] = sum(scores) / len(scores) if scores else 0
-    worker.trigger(function_id="state::set", payload={"scope": "evals", "key": eval_key, "value": ev}, action="void")
+    worker.call({"function_id": "state::set", "payload": {"scope": "evals", "key": eval_key, "value": ev}, "action": CallAction.Void()})
     return {"ok": True}
 
 def results(payload: dict) -> dict:
     name = payload.get("name")
-    all_evals = worker.trigger(function_id="state::list", payload={"scope": "evals"})
+    all_evals = worker.call({"function_id": "state::list", "payload": {"scope": "evals"}})
     matching = [v for k, v in (all_evals.get("values") or {}).items() if name in k] if isinstance(all_evals.get("values"), dict) else []
     return {"name": name, "evals": matching}
 

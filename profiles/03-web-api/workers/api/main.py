@@ -28,7 +28,7 @@ SCOPE = "notes"
 
 
 def _state(function_id: str, payload: dict) -> dict:
-    return worker.trigger(function_id=function_id, payload=payload)
+    return worker.call({"function_id": function_id, "payload": payload})
 
 
 # ── handlers ────────────────────────────────────────────────────────────────
@@ -98,27 +98,27 @@ worker.register_function("api::update", update_note)
 worker.register_function("api::delete", delete_note)
 
 worker.observe(
-    {"function_id": "http", "args": {"api_path": "/health", "http_method": "GET"}},
+    {"function_id": "http::on-request", "args": {"path": "/health", "method": "GET"}},
     "api::health",
 )
 worker.observe(
-    {"function_id": "http", "args": {"api_path": "/notes", "http_method": "GET"}},
+    {"function_id": "http::on-request", "args": {"path": "/notes", "method": "GET"}},
     "api::list",
 )
 worker.observe(
-    {"function_id": "http", "args": {"api_path": "/notes", "http_method": "POST"}},
+    {"function_id": "http::on-request", "args": {"path": "/notes", "method": "POST"}},
     "api::create",
 )
 worker.observe(
-    {"function_id": "http", "args": {"api_path": "/notes/:id", "http_method": "GET"}},
+    {"function_id": "http::on-request", "args": {"path": "/notes/:id", "method": "GET"}},
     "api::read",
 )
 worker.observe(
-    {"function_id": "http", "args": {"api_path": "/notes/:id", "http_method": "PUT"}},
+    {"function_id": "http::on-request", "args": {"path": "/notes/:id", "method": "PUT"}},
     "api::update",
 )
 worker.observe(
-    {"function_id": "http", "args": {"api_path": "/notes/:id", "http_method": "DELETE"}},
+    {"function_id": "http::on-request", "args": {"path": "/notes/:id", "method": "DELETE"}},
     "api::delete",
 )
 
