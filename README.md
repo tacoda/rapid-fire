@@ -1,7 +1,7 @@
-# rapid-fire — 127 iii apps in one repo
+# rapid-fire — 129 iii apps in one repo
 
 A rapid-fire tour of what you can build on [iii](https://iii.dev) — the
-process communication engine. One repo, 127 swappable profiles, each showing
+process communication engine. One repo, 129 swappable profiles, each showing
 a different architectural shape. Switch between them with a single command.
 
 > **iii 0.28.1** · Uses the **observer API** (0.26+) — `worker.observe()`
@@ -10,10 +10,38 @@ a different architectural shape. Switch between them with a single command.
 
 ## Content structure
 
-- **Course 1 — How to use iii** (profiles 1–60): building apps with iii workers — foundations, data, agentic, automation, infrastructure, **the iii console app (42)**, IDE, distributed, protocols, architecture, security.
-- **Course 2 — How to build on iii** (profiles 61–120): production agentic services, data platform, every language, your own SDK, custom workers/kits/executables, deploy targets — self-host on a VPS (117) vs iii cloud — and deployment strategies. (Kept long on purpose — this is the bulk of the book.)
-- **Course 3 — iii cloud & the iii platform** (profiles 121–127): deep dive on iii cloud — auth (login / `III_TOKEN` / OIDC), deploy (folder or commit), rollback, multi-environment management — plus the remaining iii products: browser SDK (125), agent kits (126), and the registry (127).
-- **Book** (hands-on-iii): parts 1 + 2 + 3 together — all 127 profiles, nothing additional.
+The spine of the whole repo — four lines plus cross-cutting practices, each mapped to a part:
+
+| Line | What it covers | Profiles | Part |
+|---|---|---|---|
+| **Use** | Run any app on iii — primitives, data, agentic, automation, infra patterns, console app, IDE, protocols, architecture, distributed | 1–60 | 1 |
+| **Build on top** | Security, integrations, production agentic services, data platform, every language, your own SDK | 61–111 | 2 |
+| **Share** | Publish workers/kits/executables to the registry; contribute to iii open source | 112, 119, 120, 127 + contributing section | 3 |
+| **Host & deliver** | Self-host on a VPS, deploy strategies, iii cloud (auth / deploy / rollback / envs), CI delivery pipeline | 44 (intro), 116, 117, 121–124 | 1 & 3 |
+| **Observation & learnings** | Any data that can change a future decision about the product or platform — logs, traces, metrics, events, evals, agent logs, audit trails — plus the feedback loops that act on it | 20, 38, 41–43, 85, 112, 118, 119, 129, 81, 88–90, 108 | 1–3 |
+| **Practices** | Cross-cutting practices woven through every part — see the practices table below | 14, 23, 29–31, 36, 54, 58–64, 70, 112–113, 128, 129 | 1–3 |
+
+
+### Cross-cutting practices (woven through every part, not a single section)
+
+| Practice | What it means on iii | Profiles | Parts |
+|---|---|---|---|
+| **Observation / data-gathering** | Rule of thumb: *if a datum can inform a future decision about the product or platform, capture it* — logs, traces, metrics, events, evals, agent logs, audit trails, live console | 20, 38, 41–43, 85, 112, 118, 119, 129 | 1–3 |
+| **Analytics & learnings** | events → metrics → evals → promote the best config (feedback loop that acts on observed data) | 20, 38, 81, 88–90, 108, 129 | 1–3 |
+| **Testing & verification** | assert on functions, state, HTTP routes; suites in CI | 128, 14 | woven from 1 |
+| **Security & access** | authn, RBAC, secrets, input validation, sandboxing | 61–64, 23, 83 | 2 |
+| **Resilience & reliability** | rate limit, cache, circuit breaker, bulkhead, health, graceful shutdown, timeouts, idempotency | 29–31, 54, 58–60, 115 | 1–2 |
+| **Compliance & audit** | immutable audit log, retention, multi-tenancy | 112, 70, 113 | 3 |
+| **Cost management** | track and budget LLM/agent spend | 81 | 2 |
+| **Configuration & flags** | feature flags, env-based config per environment | 36, 124 | 1, 3 |
+| **Incident response** | detect → alert → remediate → postmortem | 23, 118 | 1–2 |
+| **Release & deployment** | rolling/blue-green/canary/A-B, targets local/VPS/cloud, CI delivery | 116, 117, 121–124 | 3 |
+| **Documentation** | every profile is a README; docs are a first-class artifact | all 129 | 1–3 |
+
+- **Part 1 — Use iii** (profiles 1–60): foundations, data, agentic, automation, infrastructure patterns, **the iii console app (42)**, IDE, distributed (44), protocols, architecture, security.
+- **Part 2 — Build on iii** (profiles 61–111): security (61–64), production integrations (71–75), production agentic services (76–85), data platform (86–90), **every language** (91–111 incl. the Ruby SDK), business workflows (106–108). (Kept long on purpose — this is the bulk of the book.)
+- **Part 3 — Share, host & deliver** (profiles 112–129): SaaS/compliance patterns (112–115), deploy strategies (116) and deploy targets — self-host on a VPS vs iii cloud (117), alerting & monitoring kit (118–119), publishing artifacts + contributing (112/119/120/127), **iii cloud deep dive** (121 auth, 122 deploy & CI delivery, 123 rollback, 124 environments), iii products — browser SDK (125), agent kits (126), registry (127) — and the cross-cutting practices capstone: testing (128), observation/analytics & learnings (129).
+- **Book** (hands-on-iii): parts 1 + 2 + 3 together — all 129 profiles, nothing additional.
 
 
 ## Why iii is a platform engine
@@ -29,7 +57,7 @@ your business platform can be a iii worker:
 - **Agents** — harness, multi-agent, RAG, evals, guardrails, orchestration (11–27, 65–68, 76–85)
 - **Integrations** — Slack, Stripe, Twilio, GitHub, Shopify, WhatsApp, Jira (71–75)
 - **Observability** — logs, metrics, traces, console app (38, 41–42, 85)
-- **Deployment** — blue-green, canary, rolling, A/B (85–88, 116)
+- **Deployment** — rolling, blue-green, canary, A/B (116); local / VPS / cloud targets (44, 117, 121–124)
 - **Deployment** — local engine, self-hosted VPS (44, 117), or iii cloud (117, 121–124)
 - **Any language** — Python, TS, Rust, Go, JVM, BEAM, .NET, C, Ruby, COBOL, EVM… via SDK or Docker (91–111)
 
@@ -60,7 +88,7 @@ iii compose --up
 iii call echo::hello --json '{"name":"world"}'
 ```
 
-## The 127 profiles
+## The 129 profiles
 
 ### Act 1 — Foundations (the primitives)
 
@@ -299,6 +327,34 @@ Consumers: `iii compose build` downloads private packages using the saved regist
 | 119 | `monitoring-kit` | Publish a KIT: bundle of workers as one package:// unit | state + queue + http + 3 custom |
 | 120 | `standalone-executable` | Publish an EXECUTABLE: compiled binary, standalone or engine mode | rust binary |
 
+### Contributing & sharing with iii (end of part 2)
+
+There are two ways to share your work with iii — both covered in part 2:
+
+**1. Publish your artifacts to the registry** (workers.iii.dev) — profiles 112, 119, 120, 127
+
+```bash
+# Sign in with GitHub at iii.dev/registry/sign-in, create an org, generate an API key
+iii registry login            # saves REGISTRY_API_KEY / III_TOKEN
+iii build --publish           # -> package://your-org/your-worker:0.1.0
+```
+
+- Published artifacts are **immutable**: the registry records SHA-256 digests and serves files from its CDN
+- Three artifact types: **worker** (112 `audit-log`), **kit** (119 `monitoring-kit`), **executable** (120 `standalone-executable`)
+- Consumers find and install them on workers.iii.dev or via the CLI (profile 127 `registry-browser`)
+- Works for private team registries too — same flow, org-scoped `package://`
+
+**2. Contribute to iii itself — it's open source**
+
+| Repo | What lives there | How to contribute |
+|---|---|---|
+| `github.com/iii-hq/iii` | The engine core (Rust) | Issues, PRs, engine design discussions |
+| `github.com/iii-hq/workers` | Official workers (http, state, queue…) + harness templates | PR new workers or improve existing ones — they ship on workers.iii.dev |
+| iii.dev/docs + SDKs (Python/Node/Rust/Browser) | Docs and language SDKs | Doc PRs, SDK improvements, examples |
+
+- Workflow: fork → branch → PR. The registry also lists community workers, so a merged worker or a published `package://` both end up discoverable on workers.iii.dev
+- Publishing (channel 1) is for *your* apps; contributing (channel 2) is for improving *the platform* — this repo's 129 profiles are designed to generate exactly the feedback and examples that feed both
+
 ### Act 20 — iii cloud deep dive
 
 | # | Profile | What it proves |
@@ -315,6 +371,13 @@ Consumers: `iii compose build` downloads private packages using the saved regist
 | 125 | `browser-sdk` | Browser worker (shared Chromium) + browser JS SDK |
 | 126 | `agent-kits` | Agent kits from workers.iii.dev/registry/kits |
 | 127 | `registry-browser` | Registry: workers.iii.dev — find/install/update workers, kits, executables |
+
+### Act 22 — Cross-cutting practices (capstone)
+
+| # | Profile | Practice proved |
+|---|---|---|
+| 128 | `testing` | Test functions, state, and HTTP routes; run suites (in CI: 14) |
+| 129 | `analytics-learnings` | Observation/data-gathering + the eval → improve learnings loop |
 
 ## The observer API (iii 0.26+)
 
@@ -407,7 +470,7 @@ rapid-fire/
 │   │           ├── main.py     # Custom worker code (observer API)
 │   │           └── requirements.txt
 │   ├── 02-crud/
-│   └── ... (127 total)
+│   └── ... (129 total)
 └── README.md           # This file
 ```
 

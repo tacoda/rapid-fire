@@ -45,6 +45,8 @@ pre.code { background: var(--code); color: var(--code-foreground); border-radius
 .cue-text code { font-family: var(--font-mono); background: var(--muted); padding: 0.1rem 0.3rem; border-radius: 3px; font-size: 0.8rem; }
 .course-break { margin: 3rem 0; padding: 2rem; text-align: center; background: var(--muted); border-radius: var(--radius); border: 2px dashed var(--brand); }
 .course-break h2 { color: var(--brand); font-size: 1.3rem; }
+.section-note { margin: 2rem 0; padding: 1.5rem; background: var(--muted); border-radius: var(--radius); border: 1px solid var(--mint); }
+.section-note h2 { color: var(--mint); font-size: 1.1rem; }
 .course-end-note { text-align: center; padding: 1rem; color: var(--mint); font-family: var(--font-mono); font-size: 0.85rem; border: 1px dashed var(--mint); border-radius: var(--radius); margin-bottom: 1rem; }
 footer { text-align: center; padding: 2rem; color: var(--muted-foreground); font-size: 0.8rem; border-top: 1px solid var(--line); margin-top: 3rem; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
@@ -54,7 +56,7 @@ footer { text-align: center; padding: 2rem; color: var(--muted-foreground); font
 <header>
   <div>
     <h1>rapid-fire</h1>
-    <div class="eyebrow">Video script · Course 1 "How to use iii": 1–60 · Course 2 "How to build on iii + cloud": 61–127 · 127 profiles</div>
+    <div class="eyebrow">Video script · Part 1 "Use iii": 1–60 · Part 2 "Build on iii": 61–111 · Part 3 "Share, host & deliver": 112–129 · 129 profiles</div>
   </div>
   <button class="theme-toggle">☾ dark</button>
 </header>
@@ -485,7 +487,7 @@ footer { text-align: center; padding: 2rem; color: var(--muted-foreground); font
 <span class="prompt">$ </span>iii compose --up</pre>
   <p class="cue-text">Switch to <code>graceful-shutdown</code> and start the engine. Call functions from the profile README.</p>
 </section>
-<div class="course-end-note">◉ Course 1 ends — How to use iii (1–60)</div>
+<div class="course-end-note">◉ Part 1 ends — Use iii (1–60)</div>
 <section class="scene" id="scene-60">
   <div class="scene-index"><span class="num">60</span><span class="profile-name">bulkhead</span></div>
   <h3>Bulkhead</h3>
@@ -494,7 +496,7 @@ footer { text-align: center; padding: 2rem; color: var(--muted-foreground); font
   <p class="cue-text">Switch to <code>bulkhead</code> and start the engine. Call functions from the profile README.</p>
 </section>
 <section class="act-header"><h2>Act 10 — Security</h2><p>Auth, RBAC, secrets, validation.</p></section>
-<section class="course-break"><h2>Course 2 — How to build on iii (61–120)</h2><p>Production agentic services, data platform, every language, your own SDK, custom workers/kits/executables, publishing to the registry, deployment strategies.</p></section>
+<section class="course-break"><h2>Part 2 — Build on iii (61–111)</h2><p>Security, production integrations, production agentic services, data platform, every language, your own SDK, business workflows.</p></section>
 <section class="scene" id="scene-61">
   <div class="scene-index"><span class="num">61</span><span class="profile-name">authentication</span></div>
   <h3>Authentication</h3>
@@ -854,6 +856,7 @@ footer { text-align: center; padding: 2rem; color: var(--muted-foreground); font
 <span class="prompt">$ </span>iii compose --up</pre>
   <p class="cue-text">Switch to <code>ruby-worker</code> and start the engine. Call functions from the profile README.</p>
 </section>
+<div class="course-end-note">◉ Part 2 ends — Build on iii (61–111)</div>
 <section class="scene" id="scene-111">
   <div class="scene-index"><span class="num">111</span><span class="profile-name">ruby-sdk</span></div>
   <h3>Build Your Own SDK: Idiomatic Ruby SDK for iii</h3>
@@ -861,6 +864,7 @@ footer { text-align: center; padding: 2rem; color: var(--muted-foreground); font
 <span class="prompt">$ </span>iii compose --up</pre>
   <p class="cue-text">Switch to <code>ruby-sdk</code> and start the engine. Call functions from the profile README.</p>
 </section>
+<section class="course-break"><h2>Part 3 — Share, host &amp; deliver (112–129)</h2><p>Publish to the registry &amp; contribute to iii open source (112/119/120/127) · deploy strategies &amp; targets — VPS self-host vs iii cloud (116–117) · iii cloud deep dive: auth, CI delivery, rollback, environments (121–124) · browser SDK, agent kits, registry (125–127), practices capstone: testing (128), observation &amp; learnings (129). The book is exactly these three parts together.</p></section>
 <section class="scene" id="scene-112">
   <div class="scene-index"><span class="num">112</span><span class="profile-name">audit-log</span></div>
   <h3>audit-log: Publish Your Custom Worker</h3>
@@ -868,6 +872,7 @@ footer { text-align: center; padding: 2rem; color: var(--muted-foreground); font
 <span class="prompt">$ </span>iii compose --up</pre>
   <p class="cue-text">Switch to <code>audit-log</code> and start the engine. Call functions from the profile README.</p>
 </section>
+<section class="section-note"><h2>Contributing &amp; sharing with iii (part 3 — share)</h2><p><b>Publish your artifacts</b> to the registry (workers.iii.dev): <code>iii registry login</code> (GitHub sign-in) → <code>iii build --publish</code> → <code>package://org/name:version</code> — immutable, SHA-256 verified, CDN-hosted. Profiles 112 (worker), 119 (kit), 120 (executable), 127 (browse/install).<br><b>Contribute to iii itself</b> — open source: engine at <code>github.com/iii-hq/iii</code> (Rust), official workers + harness at <code>github.com/iii-hq/workers</code>, docs + SDKs on iii.dev. Fork → PR.</p></section>
 <section class="scene" id="scene-113">
   <div class="scene-index"><span class="num">113</span><span class="profile-name">multi-tenancy</span></div>
   <h3>Multi-Tenancy</h3>
@@ -917,7 +922,6 @@ footer { text-align: center; padding: 2rem; color: var(--muted-foreground); font
 <span class="prompt">$ </span>iii compose --up</pre>
   <p class="cue-text">Switch to <code>monitoring-kit</code> and start the engine. Call functions from the profile README.</p>
 </section>
-<div class="course-end-note">◉ Course 2 ends — How to build on iii (61–120)</div>
 <section class="scene" id="scene-120">
   <div class="scene-index"><span class="num">120</span><span class="profile-name">standalone-executable</span></div>
   <h3>Executable: Standalone Binary from a Worker</h3>
@@ -925,7 +929,6 @@ footer { text-align: center; padding: 2rem; color: var(--muted-foreground); font
 <span class="prompt">$ </span>iii compose --up</pre>
   <p class="cue-text">Switch to <code>standalone-executable</code> and start the engine. Call functions from the profile README.</p>
 </section>
-<section class="course-break"><h2>Course 3 — iii cloud &amp; the iii platform (121–127)</h2><p>Deep dive on iii cloud: auth (login / III_TOKEN / OIDC), deploy (folder or commit), rollback, multi-environment management — plus the remaining iii products: browser SDK, agent kits, the registry. The book is exactly these three parts together.</p></section>
 <section class="scene" id="scene-121">
   <div class="scene-index"><span class="num">121</span><span class="profile-name">cloud-auth</span></div>
   <h3>iii Cloud Auth</h3>
@@ -935,7 +938,7 @@ footer { text-align: center; padding: 2rem; color: var(--muted-foreground); font
 </section>
 <section class="scene" id="scene-122">
   <div class="scene-index"><span class="num">122</span><span class="profile-name">cloud-deploy</span></div>
-  <h3>iii Cloud Deploy</h3>
+  <h3>iii Cloud Deploy & Delivery (CI/CD to iii)</h3>
   <pre class="code"><span class="prompt">$ </span>./switch 122
 <span class="prompt">$ </span>iii compose --up</pre>
   <p class="cue-text">Switch to <code>cloud-deploy</code> and start the engine. Call functions from the profile README.</p>
@@ -949,7 +952,7 @@ footer { text-align: center; padding: 2rem; color: var(--muted-foreground); font
 </section>
 <section class="scene" id="scene-124">
   <div class="scene-index"><span class="num">124</span><span class="profile-name">cloud-environments</span></div>
-  <h3>Cloud Environments</h3>
+  <h3>iii Cloud Environments</h3>
   <pre class="code"><span class="prompt">$ </span>./switch 124
 <span class="prompt">$ </span>iii compose --up</pre>
   <p class="cue-text">Switch to <code>cloud-environments</code> and start the engine. Call functions from the profile README.</p>
@@ -968,7 +971,6 @@ footer { text-align: center; padding: 2rem; color: var(--muted-foreground); font
 <span class="prompt">$ </span>iii compose --up</pre>
   <p class="cue-text">Switch to <code>agent-kits</code> and start the engine. Call functions from the profile README.</p>
 </section>
-<div class="course-end-note">◉ Course 3 ends — all 127 profiles complete. Book: hands-on-iii = parts 1 + 2 + 3, nothing additional.</div>
 <section class="scene" id="scene-127">
   <div class="scene-index"><span class="num">127</span><span class="profile-name">registry-browser</span></div>
   <h3>Registry Browser</h3>
@@ -976,6 +978,23 @@ footer { text-align: center; padding: 2rem; color: var(--muted-foreground); font
 <span class="prompt">$ </span>iii compose --up</pre>
   <p class="cue-text">Switch to <code>registry-browser</code> and start the engine. Call functions from the profile README.</p>
 </section>
+<section class="act-header"><h2>Act 22 — Cross-cutting practices (capstone)</h2><p>Testing and observation/learnings, woven through every part.</p></section>
+<section class="scene" id="scene-128">
+  <div class="scene-index"><span class="num">128</span><span class="profile-name">testing</span></div>
+  <h3>Testing your workers (practice)</h3>
+  <pre class="code"><span class="prompt">$ </span>./switch 128
+<span class="prompt">$ </span>iii compose --up</pre>
+  <p class="cue-text">Switch to <code>testing</code> and start the engine. Call functions from the profile README.</p>
+</section>
+<div class="course-end-note">◉ Part 3 ends — all 129 profiles complete. Book: hands-on-iii = parts 1 + 2 + 3, nothing additional.</div>
+<section class="scene" id="scene-129">
+  <div class="scene-index"><span class="num">129</span><span class="profile-name">analytics-learnings</span></div>
+  <h3>Analytics & learnings (practice)</h3>
+  <pre class="code"><span class="prompt">$ </span>./switch 129
+<span class="prompt">$ </span>iii compose --up</pre>
+  <p class="cue-text">Switch to <code>analytics-learnings</code> and start the engine. Call functions from the profile README.</p>
+</section>
+<section class="section-note"><h2>Cross-cutting practices — woven through every part</h2><p><b>Observation / data-gathering:</b> any data that can inform a future decision about the product or platform — logs, traces, metrics, events, evals, agent logs, audit trails (20, 38, 41–43, 85, 112, 118, 119, 129). <b>Analytics &amp; learnings:</b> act on that data — events → metrics → evals → promote the best config (129). Also: testing (128, 14), security (61–64, 83), resilience (29–31, 54, 58–60, 115), compliance (112, 70, 113), cost (81), config &amp; flags (36, 124), incident response (23, 118), release &amp; deployment (116, 117, 121–124), documentation (every README).</p></section>
 </main>
 <footer>rapid-fire · iii 0.28.1 · observer API · <a href="https://iii.dev">iii.dev</a></footer>
 <script>

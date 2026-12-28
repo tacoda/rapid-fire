@@ -1,26 +1,67 @@
-# 122 — iii Cloud Deploy
+# 122 — iii Cloud Deploy & Delivery (CI/CD to iii)
 
-deploy folder or commit, .iiicloudignore, CI-built envs
+Deploy to iii cloud from a folder or a git commit — and the full CI delivery pipeline that ships every merge.
 
-## iii cloud commands
+## Deploy
 
 ```bash
-iii cloud login       # code approval in console
-iii cloud whoami      # who am I / what is III_TOKEN for
-iii cloud deploy      # deploy folder or --commit <sha>
-iii cloud rollback    # roll back to previous deployment
-iii cloud logout
+iii cloud login
+iii cloud deploy .                 # deploy this folder
+iii cloud deploy --commit <sha>    # deploy a git commit (CI path)
+iii cloud rollback                 # back to last Ready deployment (profile 123)
+iii cloud whoami
 ```
 
-## Auth methods (in order)
+- `.iiicloudignore` — same idea as `.gitignore`: keep `.venv`, `.env.*`, secrets out of the deployed bundle
+- **CI prebuilt environments**: run `iii build --publish` in CI first; the deploy then reuses the built environment instead of rebuilding on the cloud machine
 
-1. `III_TOKEN=iii_... iii cloud deploy --env prod`
-2. GitHub Actions OIDC (`permissions: id-token: write`)
-3. `iii cloud login` session
+## Delivery pipeline (GitHub Actions example)
+
+```yaml
+# .github/workflows/deliver.yml — every push to main delivers to iii cloud
+name: deliver
+on:
+  push:
+    branches: [main]
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write        # OIDC — no long-lived secret needed (profile 121)
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install iii
+        run: curl -fsSL https://iii.dev/install.sh | sh
+      - name: Prebuild the environment
+        run: iii build --publish .        # cacheable build artifact
+      - name: Deploy the commit
+        run: iii cloud deploy --commit ${{ github.sha }} --env prod
+      - name: Rollback on failure
+        if: failure()
+        run: iii cloud rollback
+```
+
+Fallback with a token instead of OIDC: `env: III_TOKEN: ${{ secrets.III_TOKEN }}`.
+
+## Delivering to your own VPS instead
+
+Same pipeline, different target — build the package and push it to the VPS over SSH:
+
+```yaml
+      - name: Ship to VPS
+        run: |
+          iii build --publish .
+          rsync -az . user@vps.example.com:/srv/app/
+          ssh user@vps.example.com 'cd /srv/app && iii compose --up --env MISTRAL_API_KEY=$MISTRAL_API_KEY'
+```
+
+(see profile 117 for self-hosting; 116 for deploy strategies; 44 for multi-server)
 
 ## Try locally
 
 ```bash
 ./switch 122
 iii compose --up
+iii call clouddeploy::run --json '{"body":{"command":"iii cloud whoami"}}'
+iii call delivery::pipeline --json '{}'   # returns the workflow YAML above
 ```
