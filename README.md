@@ -248,7 +248,7 @@ iii call echo::hello --json '{"name":"world"}'
 
 | # | Profile | What it proves | Workers |
 |---|---|---|---|
-| 112 | `audit-trail` | Immutable action log for SOX/GDPR/HIPAA | state + queue + http + custom |
+| 112 | `audit-log` | Immutable action log for SOX/GDPR/HIPAA | state + queue + http + custom |
 | 113 | `multi-tenancy` | Tenant isolation for SaaS platforms | state + queue + http + custom |
 | 114 | `structured-output` | LLM JSON mode with schema validation | state + queue + http + custom |
 | 115 | `timeout-fallback` | Degrade gracefully when deps are slow | state + queue + http + custom |

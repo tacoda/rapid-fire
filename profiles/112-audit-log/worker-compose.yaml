@@ -17,9 +17,10 @@ containers:
     worker: package://queue
     version: "0.22.2"
     config_name: queue
-  audit:
-    worker: path://./workers/audit
+  audit_log:
+    worker: path://./workers/audit_log
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/audit/main.py
+      build: .venv/bin/python -m py_compile workers/audit_log/main.py
+      run: .venv/bin/python workers/audit_log/main.py
     working_dir: .
