@@ -5,7 +5,8 @@
 </section>
 {{ $part := .Section }}
 <ul class="scene-list">
-{{ range where .Site.RegularPages "Section" "scenes" }}
+{{ $all := sort (where .Site.RegularPages "Section" "scenes") ".Params.num" }}
+{{ range $all }}
   {{ if eq (printf "part-%d" .Params.part) $part }}
 <li>
   <span class="num">{{ printf "%02d" .Params.num }}</span>

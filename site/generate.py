@@ -90,7 +90,7 @@ def main():
                         break
         part = part_of(num)
         fm = (f"---\ntitle: \"{desc}\"\nnum: {num}\nprofile: \"{p}\"\n"
-              f"part: {part}\nact: \"{act_of(num)}\"\n---\n\n")
+              f"part: {part}\nact: \"{act_of(num)}\"\nweight: {num}\n---\n\n")
         body = fm
         if num in NOTES:
             body += NOTES[num] + "\n\n"

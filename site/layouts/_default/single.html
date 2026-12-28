@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ $scenes := where .Site.RegularPages "Section" "scenes" }}
+{{ $scenes := sort (where .Site.RegularPages "Section" "scenes") ".Params.num" }}
 {{ $idx := -1 }}
 {{ range $i, $p := $scenes }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $idx = $i }}{{ end }}{{ end }}
 <section class="scene">
