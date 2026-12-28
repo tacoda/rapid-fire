@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rapid-fire — video script</title>
+<style>
+/* ══════════════════════════════════════════════════════════════
+   iii.dev design system — workers.iii.dev
+   Inter + Geist Mono · orange brand · mint accent · card-based
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  --background: #fff;
+  --foreground: #0a0a0a;
+  --card: #fff;
+  --card-foreground: #0a0a0a;
+  --muted: #f5f5f5;
+  --muted-foreground: #6b6b6b;
+  --line: #e6e6e6;
+  --brand: #c2410c;
+  --brand-hover: #9a3412;
+  --mint: #0f8f6a;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --code: #f1f1f1;
+  --code-foreground: #0a0a0a;
+  --ring: #737373;
+  --radius: 0.5rem;
+  --ink-ghost: #6b6b6b;
+  --type-worker: #5cb8a6;
+  --type-kit: #ad8fe0;
+  --type-executable: #a8c060;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+:root[data-theme="dark"] {
+  --background: #070707;
+  --foreground: #fafafa;
+  --card: #171717;
+  --card-foreground: #fafafa;
+  --muted: #262626;
+  --muted-foreground: #a0a0a0;
+  --line: #242424;
+  --brand: #ffc799;
+  --brand-hover: #ffe0c2;
+  --mint: #99ffe4;
+  --primary: #fafafa;
+  --primary-foreground: #171717;
+  --code: #161616;
+  --code-foreground: #fafafa;
+  --ring: #a1a1a1;
+  --ink-ghost: #9a9a9a;
+  --type-worker: #5cb8a6;
+  --type-kit: #ad8fe0;
+  --type-executable: #a8c060;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --background: #fff; --foreground: #0a0a0a; --card: #fff; --card-foreground: #0a0a0a;
+    --muted: #f5f5f5; --muted-foreground: #6b6b6b; --line: #e6e6e6;
+    --brand: #c2410c; --brand-hover: #9a3412; --mint: #0f8f6a;
+    --primary: #171717; --primary-foreground: #fafafa;
+    --code: #f1f1f1; --code-foreground: #0a0a0a; --ring: #737373; --ink-ghost: #6b6b6b;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.625;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.shell { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem 6rem; }
+
+/* ── Masthead ─────────────────────────────────────────────── */
+
+.masthead { padding: 5rem 0 3rem; border-bottom: 1px solid var(--line); margin-bottom: 2rem; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.eyebrow::before {
+  content: "";
+  width: 6px; height: 6px;
+  background: var(--brand);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+h1 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+}
+h1 em { font-style: normal; color: var(--brand); }
+
+.standfirst {
+  font-size: 1.125rem;
+  color: var(--muted-foreground);
+  max-width: 56ch;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.byline {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted-foreground);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.byline .name { color: var(--foreground); font-weight: 500; }
+.byline .sep { color: var(--line); }
+
+.provenance {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-ghost);
+  margin-top: 0.75rem;
+}
+
+/* ── Theme toggle ─────────────────────────────────────────── */
+
+.theme-toggle {
+  position: fixed;
+  top: 1rem; right: 1rem;
+  z-index: 100;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  background: var(--card);
+  color: var(--muted-foreground);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 2px);
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.theme-toggle:hover { border-color: var(--brand); color: var(--brand); }
+.theme-toggle:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* ── Rail nav ─────────────────────────────────────────────── */
+
+.railnav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--background) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 0;
+  margin-bottom: 3rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+.railnav::-webkit-scrollbar { display: none; }
+
+.railnav a {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  padding: 0.35rem 0.75rem;
+  margin-right: 0.25rem;
+  border-radius: calc(var(--radius) - 2px);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: background 0.15s, color 0.15s;
+}
+.railnav a:hover { background: var(--muted); color: var(--foreground); }
+.railnav a .nav-num {
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 0.65rem;
+}
+
+/* ── Act headers ──────────────────────────────────────────── */
+
+.act-header { margin: 4rem 0 2rem; }
+.act-header .act-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: 0.5rem;
+}
+.act-header h2 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 0.75rem;
+}
+.act-header .act-desc {
+  color: var(--muted-foreground);
+  max-width: 60ch;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ── Scene (card-based) ───────────────────────────────────── */
+
+.scene {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  transition: border-color 0.15s;
+}
+.scene:hover { border-color: color-mix(in srgb, var(--foreground) 20%, var(--line)); }
+
+@media (min-width: 768px) {
+  .scene { grid-template-columns: 5rem 1fr; gap: 1.5rem; padding: 2rem; }
+}
+
+.scene-index { font-family: var(--font-mono); }
+.scene-index .num {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+  display: block;
+  letter-spacing: -0.02em;
+}
+.scene-index .profile-name {
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 0.5rem;
+  display: block;
+}
+
+.scene-body h3 {
+  font-family: var(--font-sans);
+  font-weight: 650;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.scene-body .thesis {
+  color: var(--muted-foreground);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+  max-width: 60ch;
+}
+
+/* ── Duration badge ───────────────────────────────────────── */
+
+.duration {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  background: var(--muted);
+  border-radius: calc(var(--radius) - 4px);
+  padding: 0.15rem 0.5rem;
+  white-space: nowrap;
+}
+
+/* ── Script blocks ────────────────────────────────────────── */
+
+.script-block { margin: 1rem 0; }
+.script-block:last-child { margin-bottom: 0; }
+
+.script-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.script-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.script-label.say { color: var(--mint); }
+.script-label.type { color: var(--brand); }
+.script-label.cue { color: var(--muted-foreground); }
+
+.say-text {
+  font-size: 0.95rem;
+  color: var(--foreground);
+  line-height: 1.65;
+  border-left: 2px solid var(--mint);
+  padding-left: 1rem;
+  max-width: 60ch;
+}
+
+.cue-text {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted-foreground);
+  background: var(--muted);
+  padding: 0.6rem 0.8rem;
+  border-radius: calc(var(--radius) - 2px);
+  line-height: 1.5;
+}
+
+/* ── Code blocks ──────────────────────────────────────────── */
+
+pre.code {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  background: var(--code);
+  color: var(--code-foreground);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 2px);
+  padding: 0.875rem 1rem;
+  overflow-x: auto;
+  margin: 0.5rem 0;
+}
+pre.code .cmd { color: var(--code-foreground); }
+pre.code .comment { color: var(--muted-foreground); }
+pre.code .output { color: var(--mint); }
+pre.code .prompt { color: var(--brand); user-select: none; font-weight: 600; }
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--code);
+  color: var(--code-foreground);
+  padding: 0.1em 0.35em;
+  border-radius: calc(var(--radius) - 4px);
+}
+
+/* ── Bookend (cold open / closing) ────────────────────────── */
+
+.bookend {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brand);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin: 3rem 0;
+}
+.bookend h3 {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: 1rem;
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+
+.footer {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-ghost);
+  text-align: center;
+  line-height: 1.8;
+}
+
+@media print {
+  .railnav, .theme-toggle { display: none; }
+  body { background: #fff; }
+  .scene { break-inside: avoid; border: 1px solid #ccc; }
+}
+</style>
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">light</button>
+<div class="shell">
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="eyebrow">Video script · 15 min · 27 profiles</div>
+    <h1>rapid<em>·</em>fire</h1>
+    <p class="standfirst">Twenty-seven apps on one engine. Same four primitives — workers, functions, triggers, and the bus — radically different shapes.</p>
+    <div class="byline">
+      <span class="name">Ian Johnson</span>
+      <span class="sep">·</span>
+      <span>iii 0.28.1</span>
+      <span class="sep">·</span>
+      <span>Mistral provider</span>
+    </div>
+    <div class="provenance">github.com/tacoda/rapid-fire</div>
+  </header>
+
+  <!-- Rail nav -->
+  <nav class="railnav">
+    <a href="#cold-open"><span class="nav-num">00</span>Cold open</a>
+    <a href="#act-1"><span class="nav-num">01</span>Foundations</a>
+    <a href="#act-2"><span class="nav-num">02</span>Data</a>
+    <a href="#act-3"><span class="nav-num">03</span>Agentic</a>
+    <a href="#act-4"><span class="nav-num">04</span>Automation</a>
+    <a href="#act-5"><span class="nav-num">05</span>Production AI</a>
+    <a href="#closing"><span class="nav-num">06</span>Closing</a>
+  </nav>
+
+  <!-- Cold open -->
+  <section id="cold-open">
+    <div class="bookend">
+      <h3>Cold open · 0:00–0:30</h3>
+      <div class="script-block">
+        <div class="script-label say">Say</div>
+        <p class="say-text">"iii is a process communication engine. Every app is a set of workers talking over a bus. Let me show you 27 different apps — same engine, same primitives, radically different shapes. Watch how fast I can switch between them."</p>
+      </div>
+      <div class="script-block">
+        <div class="script-label type">Type</div>
+        <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch list</span></pre>
+      </div>
+      <div class="script-block">
+        <div class="script-label cue">Cue</div>
+        <p class="cue-text">Show the full list of 27 profiles scrolling past. This is the hook.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Act 1: Foundations -->
+  <section id="act-1">
+    <div class="act-header">
+      <div class="act-num">Act 1 · 0:30–3:00</div>
+      <h2>Foundations</h2>
+      <p class="act-desc">The primitives. One worker, one function. Then add state, HTTP, queues, and cron — each one a single worker added to the compose file.</p>
+    </div>
+
+    <div class="scene">
+      <div class="scene-index"><span class="num">01</span><span class="profile-name">echo</span></div>
+      <div class="scene-body">
+        <h3>One worker, one function <span class="duration">~20s</span></h3>
+        <p class="thesis">The smallest possible iii app. A single Python file registers two functions on the bus.</p>
+        <div class="script-block">
+          <div class="script-label say">Say</div>
+          <p class="say-text">"This is the smallest possible iii app. One worker, two functions. That's the entire application."</p>
+        </div>
+        <div class="script-block">
+          <div class="script-label type">Type</div>
+          <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 1</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span>
+<span class="prompt">$ </span><span class="cmd">iii call echo::hello --json '{"name":"world"}'</span>
+<span class="output">{"message":"Hello, world!","from":"echo worker"}</span>
+<span class="prompt">$ </span><span class="cmd">iii call echo::add --json '{"a":2,"b":3}'</span>
+<span class="output">{"result":5}</span></pre>
+        </div>
+        <div class="script-block">
+          <div class="script-label cue">Cue</div>
+          <p class="cue-text">Keep the worker code visible. 20 lines of Python. No framework, no boilerplate.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-index"><span class="num">02</span><span class="profile-name">crud</span></div>
+      <div class="scene-body">
+        <h3>Persistent CRUD <span class="duration">~20s</span></h3>
+        <p class="thesis">Add the state worker. Now the app remembers things. Workers call each other through the bus.</p>
+        <div class="script-block">
+          <div class="script-label say">Say</div>
+          <p class="say-text">"Add the state worker. Now we have persistent CRUD. The notes worker calls state functions through the bus — no direct connections."</p>
+        </div>
+        <div class="script-block">
+          <div class="script-label type">Type</div>
+          <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 2</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span>
+<span class="prompt">$ </span><span class="cmd">iii call notes::create --json '{"title":"Buy milk"}'</span>
+<span class="output">{"id":"a1b2c3d4","title":"Buy milk",...}</span>
+<span class="prompt">$ </span><span class="cmd">iii call notes::list --json '{}'</span></pre>
+        </div>
+        <div class="script-block">
+          <div class="script-label cue">Cue</div>
+          <p class="cue-text">Point at the compose file: two workers. The notes worker triggers state:: functions.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-index"><span class="num">03</span><span class="profile-name">web-api</span></div>
+      <div class="scene-body">
+        <h3>HTTP endpoints <span class="duration">~20s</span></h3>
+        <p class="thesis">Add the http worker. Your functions become HTTP endpoints. Same handler code, new transport.</p>
+        <div class="script-block">
+          <div class="script-label say">Say</div>
+          <p class="say-text">"Add the http worker. Your functions are now HTTP endpoints. The handler code doesn't change — the http worker just translates requests into invocations."</p>
+        </div>
+        <div class="script-block">
+          <div class="script-label type">Type</div>
+          <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 3</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span>
+<span class="prompt">$ </span><span class="cmd">curl -X POST http://127.0.0.1:3111/notes \</span>
+<span class="cmd">    -H 'Content-Type: application/json' -d '{"title":"Ship it"}'</span>
+<span class="prompt">$ </span><span class="cmd">curl http://127.0.0.1:3111/notes</span></pre>
+        </div>
+        <div class="script-block">
+          <div class="script-label cue">Cue</div>
+          <p class="cue-text">Show curl output side-by-side with iii call output. Same result, different transport.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-index"><span class="num">04</span><span class="profile-name">queue</span></div>
+      <div class="scene-body">
+        <h3>Durable queues <span class="duration">~25s</span></h3>
+        <p class="thesis">Add the queue worker. Async processing with retries and a dead-letter queue.</p>
+        <div class="script-block">
+          <div class="script-label say">Say</div>
+          <p class="say-text">"Add the queue worker. Publish work, a consumer processes it. If it fails, the queue retries automatically. Exhausted retries land in a dead-letter queue."</p>
+        </div>
+        <div class="script-block">
+          <div class="script-label type">Type</div>
+          <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 4</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span>
+<span class="prompt">$ </span><span class="cmd">iii call iii::durable::publish --json '{"queue":"tasks","data":{"kind":"resize"}}'</span>
+<span class="comment"># Failure — watch it retry 3x then DLQ:</span>
+<span class="prompt">$ </span><span class="cmd">iii call iii::durable::publish --json '{"queue":"tasks","data":{"kind":"explode"}}'</span>
+<span class="prompt">$ </span><span class="cmd">iii call engine::queue::dlq_messages --json '{"queue":"tasks"}'</span></pre>
+        </div>
+        <div class="script-block">
+          <div class="script-label cue">Cue</div>
+          <p class="cue-text">Let the retry loop play out. Attempts 1, 2, 3, then DLQ. This is the reliability moment.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-index"><span class="num">05</span><span class="profile-name">cron</span></div>
+      <div class="scene-body">
+        <h3>Scheduled execution <span class="duration">~15s</span></h3>
+        <p class="thesis">Add the cron worker. Bind functions to cron expressions. The engine fires them on schedule.</p>
+        <div class="script-block">
+          <div class="script-label say">Say</div>
+          <p class="say-text">"Add the cron worker. Three schedules running: heartbeat every five seconds, report every minute, cleanup every two minutes. Watch the counter."</p>
+        </div>
+        <div class="script-block">
+          <div class="script-label type">Type</div>
+          <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 5</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span>
+<span class="comment"># Wait 6 seconds...</span>
+<span class="prompt">$ </span><span class="cmd">iii call state::get --json '{"scope":"cron","key":"heartbeat_count"}'</span>
+<span class="output">{"value":1}</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Act 2: Data & Integration -->
+  <section id="act-2">
+    <div class="act-header">
+      <div class="act-num">Act 2 · 3:00–6:00</div>
+      <h2>Data &amp; integration</h2>
+      <p class="act-desc">ETL pipelines, event sourcing, custom triggers, webhook ingestion, and real-time dashboards.</p>
+    </div>
+
+    <div class="scene">
+      <div class="scene-index"><span class="num">06</span><span class="profile-name">etl-pipeline</span></div>
+      <div class="scene-body">
+        <h3>Fetch → transform → store <span class="duration">~20s</span></h3>
+        <p class="thesis">Chain scrapling, fp, and state with fp::pipe. No custom plumbing code.</p>
+        <div class="script-block">
+          <div class="script-label say">Say</div>
+          <p class="say-text">"Chain existing workers with fp::pipe. Fetch a page, extract content, truncate it, store it. Four steps, one call, zero plumbing code."</p>
+        </div>
+        <div class="script-block">
+          <div class="script-label type">Type</div>
+          <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 6</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span>
+<span class="prompt">$ </span><span class="cmd">iii call pipeline::run --json '{"url":"https://example.com"}'</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-index"><span class="num">07</span><span class="profile-name">event-sourcing</span></div>
+      <div class="scene-body">
+        <h3>Event sourcing <span class="duration">~25s</span></h3>
+        <p class="thesis">Every change is an event. The balance is a projection built by replaying the stream.</p>
+        <div class="script-block">
+          <div class="script-label say">Say</div>
+          <p class="say-text">"Event sourcing. Every deposit and withdrawal is an event appended to a stream. The balance isn't stored — it's projected by replaying events. Full audit trail for free."</p>
+        </div>
+        <div class="script-block">
+          <div class="script-label type">Type</div>
+          <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 7</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span>
+<span class="prompt">$ </span><span class="cmd">iii call bank::deposit --json '{"account":"alice","amount":100}'</span>
+<span class="prompt">$ </span><span class="cmd">iii call bank::withdraw --json '{"account":"alice","amount":30}'</span>
+<span class="prompt">$ </span><span class="cmd">iii call bank::balance --json '{"account":"alice"}'</span>
+<span class="output">{"account":"alice","balance":70,"event_count":2}</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-index"><span class="num">08</span><span class="profile-name">file-watcher</span></div>
+      <div class="scene-body">
+        <h3>Custom trigger types <span class="duration">~20s</span></h3>
+        <p class="thesis">Register a custom fs::watch trigger type. Turn any native event source into a first-class trigger.</p>
+        <div class="script-block">
+          <div class="script-label say">Say</div>
+          <p class="say-text">"This is the deepest leverage in iii. Register a custom trigger type — here, filesystem changes. Any worker can bind to it. No polling."</p>
+        </div>
+        <div class="script-block">
+          <div class="script-label type">Type</div>
+          <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 8</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span>
+<span class="prompt">$ </span><span class="cmd">echo "hello" > data/watched/test.txt</span>
+<span class="prompt">$ </span><span class="cmd">iii call state::list --json '{"scope":"fs-events"}'</span></pre>
+        </div>
+        <div class="script-block">
+          <div class="script-label cue">Cue</div>
+          <p class="cue-text">Emphasize: this pattern works for ANY event source — webhooks, DB changes, message queues.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-index"><span class="num">09</span><span class="profile-name">webhook-receiver</span></div>
+      <div class="scene-body">
+        <h3>Webhook ingestion <span class="duration">~15s</span></h3>
+        <p class="thesis">HTTP in, validate, push to queue, return 202. Process async. Never lose an event.</p>
+        <div class="script-block">
+          <div class="script-label say">Say</div>
+          <p class="say-text">"The classic integration pattern. HTTP endpoint receives a webhook, validates it, pushes to a queue, returns 202 immediately. Processing happens async."</p>
+        </div>
+        <div class="script-block">
+          <div class="script-label type">Type</div>
+          <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 9</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span>
+<span class="prompt">$ </span><span class="cmd">curl -X POST http://127.0.0.1:3111/webhooks/orders \</span>
+<span class="cmd">    -H 'Content-Type: application/json' -d '{"order_id":"ord_123"}'</span>
+<span class="output">{"accepted":true,"event_id":"..."}</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-index"><span class="num">10</span><span class="profile-name">realtime-dashboard</span></div>
+      <div class="scene-body">
+        <h3>Real-time dashboard <span class="duration">~15s</span></h3>
+        <p class="thesis">State triggers fire on every write. Bind a function to a scope and it runs automatically.</p>
+        <div class="script-block">
+          <div class="script-label say">Say</div>
+          <p class="say-text">"State triggers. Write a metric anywhere on the bus, and a bound function fires automatically. The dashboard updates without polling."</p>
+        </div>
+        <div class="script-block">
+          <div class="script-label type">Type</div>
+          <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 10</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span>
+<span class="prompt">$ </span><span class="cmd">iii call dashboard::set_metric --json '{"name":"requests","value":42}'</span>
+<span class="prompt">$ </span><span class="cmd">curl http://127.0.0.1:3111/dashboard</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Act 3: Agentic -->
+  <section id="act-3">
+    <div class="act-header">
+      <div class="act-num">Act 3 · 6:00–9:00</div>
+      <h2>Agentic foundations</h2>
+      <p class="act-desc">Put an LLM on the bus. Basic agent turns, human-in-the-loop queues, and RAG.</p>
+    </div>
+
+    <div class="scene">
+      <div class="scene-index"><span class="num">11</span><span class="profile-name">harness</span></div>
+      <div class="scene-body">
+        <h3>Basic agent turn <span class="duration">~30s</span></h3>
+        <p class="thesis">Five package workers compose into an agent. No custom code.</p>
+        <div class="script-block">
+          <div class="script-label say">Say</div>
+          <p class="say-text">"Now we add the harness. Five package workers — session manager, context manager, LLM router, Mistral provider, and the harness itself. Zero custom code. This is the foundation of every agentic system on iii."</p>
+        </div>
+        <div class="script-block">
+          <div class="script-label type">Type</div>
+          <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 11</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span>
+<span class="prompt">$ </span><span class="cmd">iii call harness::send --json '{</span>
+<span class="cmd">    "session_id": "demo",</span>
+<span class="cmd">    "message": "What is 2+2? Reply with just the number."</span>
+<span class="cmd">  }'</span></pre>
+        </div>
+        <div class="script-block">
+          <div class="script-label cue">Cue</div>
+          <p class="cue-text">Have the console open in a browser tab. Show the transcript streaming in real-time.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-index"><span class="num">12</span><span class="profile-name">agentic-queue</span></div>
+      <div class="scene-body">
+        <h3>Human-in-the-loop <span class="duration">~25s</span></h3>
+        <p class="thesis">Queue + harness + approval-gate. Agents do work, but sensitive actions need human approval.</p>
+        <div class="script-block">
+          <div class="script-label say">Say</div>
+          <p class="say-text">"Queue plus harness plus approval-gate. Work arrives on a queue, the agent processes it, but sensitive actions — shell commands, file writes — are held for human approval."</p>
+        </div>
+        <div class="script-block">
+          <div class="script-label type">Type</div>
+          <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 12</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span>
+<span class="prompt">$ </span><span class="cmd">iii call iii::durable::publish --json '{</span>
+<span class="cmd">    "queue": "tasks",</span>
+<span class="cmd">    "data": {"instruction": "List files using shell::fs::ls"}</span>
+<span class="cmd">  }'</span>
+<span class="prompt">$ </span><span class="cmd">iii call approval::list-pending --json '{}'</span></pre>
+        </div>
+        <div class="script-block">
+          <div class="script-label cue">Cue</div>
+          <p class="cue-text">Show the approval queue filling up. This is the guardrails moment.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-index"><span class="num">13</span><span class="profile-name">rag-pipeline</span></div>
+      <div class="scene-body">
+        <h3>Agents with knowledge <span class="duration">~25s</span></h3>
+        <p class="thesis">Index documents into state, expose a search function, allow the agent to call it.</p>
+        <div class="script-block">
+          <div class="script-label say">Say</div>
+          <p class="say-text">"RAG on iii. Index documents into state, expose a search function, allow the agent to call it. The agent grounds its answers in your data."</p>
+        </div>
+        <div class="script-block">
+          <div class="script-label type">Type</div>
+          <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 13</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span>
+<span class="prompt">$ </span><span class="cmd">iii call rag::index --json '{"dir":"data/docs"}'</span>
+<span class="prompt">$ </span><span class="cmd">iii call harness::send --json '{</span>
+<span class="cmd">    "session_id": "rag-demo",</span>
+<span class="cmd">    "message": "What is iii? Use rag::search.",</span>
+<span class="cmd">    "options": {"functions": {"allow": ["rag::search"]}}</span>
+<span class="cmd">  }'</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Act 4: Automation -->
+  <section id="act-4">
+    <div class="act-header">
+      <div class="act-num">Act 4 · 9:00–12:00</div>
+      <h2>Automation &amp; workflows</h2>
+      <p class="act-desc">CI pipelines, saga workflows, the full agentic factory, and everything on one bus.</p>
+    </div>
+
+    <div class="scene">
+      <div class="scene-index"><span class="num">14</span><span class="profile-name">ci-pipeline</span></div>
+      <div class="scene-body">
+        <h3>Build → test → deploy <span class="duration">~20s</span></h3>
+        <p class="thesis">Each CI stage is a queue consumer. Success publishes to the next stage. Pure deterministic automation.</p>
+        <div class="script-block">
+          <div class="script-label say">Say</div>
+          <p class="say-text">"A CI system from queue plus shell. Each stage is a queue consumer. Build passes, it publishes to test. Test passes, it publishes to deploy. No agentic components — pure deterministic automation."</p>
+        </div>
+        <div class="script-block">
+          <div class="script-label type">Type</div>
+          <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 14</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span>
+<span class="prompt">$ </span><span class="cmd">iii call pipeline::trigger --json '{"repo":"my-app","commit":"abc123"}'</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-index"><span class="num">15</span><span class="profile-name">workflow-engine</span></div>
+      <div class="scene-body">
+        <h3>Saga pattern with compensation <span class="duration">~25s</span></h3>
+        <p class="thesis">Multi-step processes with automatic rollback. If any step fails, completed steps are compensated in reverse.</p>
+        <div class="script-block">
+          <div class="script-label say">Say</div>
+          <p class="say-text">"The saga pattern. Reserve inventory, charge payment, ship order. If payment fails, the system automatically reverses the reservation. Distributed transactions without distributed locks."</p>
+        </div>
+        <div class="script-block">
+          <div class="script-label type">Type</div>
+          <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 15</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span>
+<span class="prompt">$ </span><span class="cmd">iii call workflow::start --json '{"order_id":"ord_1","amount":99}'</span>
+<span class="comment"># Failure path (amount &gt; 1000 → compensation):</span>
+<span class="prompt">$ </span><span class="cmd">iii call workflow::start --json '{"order_id":"ord_2","amount":9999}'</span></pre>
+        </div>
+        <div class="script-block">
+          <div class="script-label cue">Cue</div>
+          <p class="cue-text">Show the compensation history — reserve happened, charge failed, release compensated.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-index"><span class="num">16</span><span class="profile-name">factory</span></div>
+      <div class="scene-body">
+        <h3>Full agentic CI/CD <span class="duration">~30s</span></h3>
+        <p class="thesis">Issue → plan → worktree → implement → test → PR → human approves → merge.</p>
+        <div class="script-block">
+          <div class="script-label say">Say</div>
+          <p class="say-text">"The full agentic factory. Issue comes in, agent plans, creates a worktree, implements, tests, opens a PR. A human approves the merge. Non-agentic routing, agentic coding, human gate."</p>
+        </div>
+        <div class="script-block">
+          <div class="script-label type">Type</div>
+          <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 16</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span>
+<span class="prompt">$ </span><span class="cmd">iii call factory::submit --json '{</span>
+<span class="cmd">    "repo": "my-app",</span>
+<span class="cmd">    "issue": "Add a health check endpoint"</span>
+<span class="cmd">  }'</span>
+<span class="prompt">$ </span><span class="cmd">iii call factory::status --json '{}'</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-index"><span class="num">17</span><span class="profile-name">full-stack</span></div>
+      <div class="scene-body">
+        <h3>Every primitive on one bus <span class="duration">~25s</span></h3>
+        <p class="thesis">HTTP + queue + state + stream + cron + harness + shell + fp + console. The kitchen sink.</p>
+        <div class="script-block">
+          <div class="script-label say">Say</div>
+          <p class="say-text">"Every primitive on one bus. HTTP creates a task, state stores it, a state trigger fires, the stream logs it, the queue processes it, cron summarizes it, and the agent can query it. All connected through the engine."</p>
+        </div>
+        <div class="script-block">
+          <div class="script-label type">Type</div>
+          <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 17</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span>
+<span class="prompt">$ </span><span class="cmd">curl -X POST http://127.0.0.1:3111/tasks \</span>
+<span class="cmd">    -H 'Content-Type: application/json' -d '{"title":"Build something cool"}'</span>
+<span class="prompt">$ </span><span class="cmd">curl http://127.0.0.1:3111/dashboard</span></pre>
+        </div>
+        <div class="script-block">
+          <div class="script-label cue">Cue</div>
+          <p class="cue-text">Show the compose file — it's long. Scroll through all the workers. This is everything.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Act 5: Production AI -->
+  <section id="act-5">
+    <div class="act-header">
+      <div class="act-num">Act 5 · 12:00–14:30</div>
+      <h2>Production agentic patterns</h2>
+      <p class="act-desc">Multi-agent supervision, sandboxed execution, incident response, and automated refactoring.</p>
+    </div>
+
+    <div class="scene">
+      <div class="scene-index"><span class="num">18</span><span class="profile-name">multi-agent</span></div>
+      <div class="scene-body">
+        <h3>Supervisor spawns sub-agents <span class="duration">~30s</span></h3>
+        <p class="thesis">harness::spawn is the most powerful agentic primitive. Fan-out, parallel execution, collect results.</p>
+        <div class="script-block">
+          <div class="script-label say">Say</div>
+          <p class="say-text">"This is the most powerful primitive: harness::spawn. One agent decomposes work, spawns sub-agents in parallel, and collects their results. Fan-out, fan-in, on the bus."</p>
+        </div>
+        <div class="script-block">
+          <div class="script-label type">Type</div>
+          <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 18</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span>
+<span class="prompt">$ </span><span class="cmd">iii call coordinator::research --json '{</span>
+<span class="cmd">    "topic": "iii process communication engine",</span>
+<span class="cmd">    "aspects": ["architecture", "use cases", "alternatives"]</span>
+<span class="cmd">  }'</span></pre>
+        </div>
+        <div class="script-block">
+          <div class="script-label cue">Cue</div>
+          <p class="cue-text">Show multiple session tabs opening simultaneously. The "wait, it can do THAT?" moment.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-index"><span class="num">22</span><span class="profile-name">sandboxed-agent</span></div>
+      <div class="scene-body">
+        <h3>Safe code execution <span class="duration">~20s</span></h3>
+        <p class="thesis">Agent writes code, runs it in an ephemeral microVM — not on your host.</p>
+        <div class="script-block">
+          <div class="script-label say">Say</div>
+          <p class="say-text">"The agent can write and execute arbitrary code — but it runs in an ephemeral microVM sandbox, not on your machine. Untrusted code execution without the risk."</p>
+        </div>
+        <div class="script-block">
+          <div class="script-label type">Type</div>
+          <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 22</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span>
+<span class="prompt">$ </span><span class="cmd">iii call coder::run --json '{</span>
+<span class="cmd">    "task": "Write a Python fibonacci function and test it"</span>
+<span class="cmd">  }'</span></pre>
+        </div>
+        <div class="script-block">
+          <div class="script-label cue">Cue</div>
+          <p class="cue-text">This is the safety story. The agent can code freely without endangering the host.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-index"><span class="num">23</span><span class="profile-name">incident-response</span></div>
+      <div class="scene-body">
+        <h3>Automated ops investigation <span class="duration">~25s</span></h3>
+        <p class="thesis">Cron detects → agent investigates → human approves. Hybrid agentic/non-agentic ops.</p>
+        <div class="script-block">
+          <div class="script-label say">Say</div>
+          <p class="say-text">"Hybrid ops. Cron detects an anomaly — that's non-agentic. The agent investigates logs and metrics — that's agentic. A human approves the fix — that's the gate. Each step uses the right level of autonomy."</p>
+        </div>
+        <div class="script-block">
+          <div class="script-label type">Type</div>
+          <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 23</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span>
+<span class="prompt">$ </span><span class="cmd">iii call responder::alert --json '{</span>
+<span class="cmd">    "service": "api", "metric": "error_rate",</span>
+<span class="cmd">    "value": 0.15, "threshold": 0.05</span>
+<span class="cmd">  }'</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-index"><span class="num">27</span><span class="profile-name">code-migrator</span></div>
+      <div class="scene-body">
+        <h3>Automated refactoring <span class="duration">~25s</span></h3>
+        <p class="thesis">Agent analyzes, creates a worktree, makes changes, runs tests, opens a PR. You approve the merge.</p>
+        <div class="script-block">
+          <div class="script-label say">Say</div>
+          <p class="say-text">"Automated refactoring with safety rails. The agent analyzes the codebase, creates an isolated worktree, makes changes, runs tests, and opens a PR. You approve the merge. High-autonomy coding with human oversight."</p>
+        </div>
+        <div class="script-block">
+          <div class="script-label type">Type</div>
+          <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 27</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span>
+<span class="prompt">$ </span><span class="cmd">iii call migrator::start --json '{</span>
+<span class="cmd">    "repo": "./data/repo",</span>
+<span class="cmd">    "task": "Migrate Python 2 prints to Python 3"</span>
+<span class="cmd">  }'</span></pre>
+        </div>
+        <div class="script-block">
+          <div class="script-label cue">Cue</div>
+          <p class="cue-text">End on this one — it's the most relatable. Everyone has code they need to migrate.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section id="closing">
+    <div class="bookend">
+      <h3>Closing · 14:30–15:00</h3>
+      <div class="script-block">
+        <div class="script-label say">Say</div>
+        <p class="say-text">"Twenty-seven apps. One engine. Four primitives — workers, functions, triggers, and the bus that connects them. The shape of your app is just which workers you put on the bus and how they're wired together. That's iii."</p>
+      </div>
+      <div class="script-block">
+        <div class="script-label type">Type</div>
+        <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch list</span></pre>
+      </div>
+      <div class="script-block">
+        <div class="script-label cue">Cue</div>
+        <p class="cue-text">Show the full list one more time. End card: github.com/tacoda/rapid-fire</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    rapid-fire · 27 profiles · one engine<br>
+    github.com/tacoda/rapid-fire · iii 0.28.1
+  </footer>
+
+</div><!-- /.shell -->
+
+<script>
+function toggleTheme() {
+  const root = document.documentElement;
+  const btn = document.getElementById('theme-btn');
+  const current = root.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  btn.textContent = next === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('rf-theme', next);
+}
+(function() {
+  const saved = localStorage.getItem('rf-theme');
+  if (saved) {
+    document.documentElement.setAttribute('data-theme', saved);
+    document.getElementById('theme-btn').textContent = saved === 'dark' ? 'light' : 'dark';
+  }
+})();
+</script>
+</body>
+</html>
