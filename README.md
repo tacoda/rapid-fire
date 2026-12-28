@@ -1,7 +1,7 @@
-# rapid-fire — 124 iii apps in one repo
+# rapid-fire — 127 iii apps in one repo
 
 A rapid-fire tour of what you can build on [iii](https://iii.dev) — the
-process communication engine. One repo, 124 swappable profiles, each showing
+process communication engine. One repo, 127 swappable profiles, each showing
 a different architectural shape. Switch between them with a single command.
 
 > **iii 0.28.1** · Uses the **observer API** (0.26+) — `worker.observe()`
@@ -10,10 +10,32 @@ a different architectural shape. Switch between them with a single command.
 
 ## Content structure
 
-- **Course 1 — How to use iii** (profiles 1–43): building apps with iii workers — foundations, data, agentic, automation, infrastructure, console, IDE.
-- **Course 2 — How to build on iii** (profiles 44–120): distributed & advanced — custom patterns, protocols, architecture, security, data platform, production agentic, every language, SDKs, publishing artifacts.
-- **Course 3 — iii cloud** (profiles 121–124): auth, deploy, rollback, environments. Plus VPS self-hosting in the book.
-- **Book** (hands-on-iii): all three courses combined, plus custom workers, kits, executables, publishing, VPS self-hosting.
+- **Course 1 — How to use iii** (profiles 1–60): building apps with iii workers — foundations, data, agentic, automation, infrastructure, **the iii console app (42)**, IDE, distributed, protocols, architecture, security.
+- **Course 2 — How to build on iii** (profiles 61–124): production agentic services, data platform, every language, SDKs, publishing workers/kits/executables, iii cloud (121–124), browser SDK, agent kits, registry.
+- **Book** (hands-on-iii): both courses combined, plus VPS self-hosting, deep cloud operations, and running your whole business platform on iii.
+
+
+## Why iii is a platform engine
+
+iii is not just a message bus — it is an **extensible platform engine**. Every part of
+your business platform can be a iii worker:
+
+- **API layer** — the http worker serves REST/GraphQL/gRPC/WebSocket/SSE (profiles 3, 46–49)
+- **Auth & security** — authentication, RBAC, OAuth2, secrets, validation (61–64, 94)
+- **Data** — state worker, event sourcing, CDC, data lake, time-series, geospatial, vector search (2, 7, 86–90, 95–96)
+- **Async work** — durable queues with retries and DLQ (4, 9, 40)
+- **Scheduling** — cron worker (5, 32)
+- **Agents** — harness, multi-agent, RAG, evals, guardrails, orchestration (11–27, 65–68, 76–85)
+- **Integrations** — Slack, Stripe, Twilio, GitHub, Shopify, WhatsApp, Jira (71–75)
+- **Observability** — logs, metrics, traces, console app (38, 41–42, 85)
+- **Deployment** — blue-green, canary, rolling, A/B (85–88, 116)
+- **Cloud** — iii cloud deploy/rollback, or self-host on a VPS (121–124)
+- **Any language** — Python, TS, Rust, Go, JVM, BEAM, .NET, C, Ruby, COBOL, EVM… via SDK or Docker (91–111)
+
+Docker + shell = unbounded. If you can run it in a container or a shell, it's a iii worker.
+**Your whole platform on one engine — one bus, one state, one console, one cloud.**
+
+iii's own tagline: *"More application. Less infrastructure."*
 
 ## Quick start
 
@@ -37,7 +59,7 @@ iii compose --up
 iii call echo::hello --json '{"name":"world"}'
 ```
 
-## The 124 profiles
+## The 127 profiles
 
 ### Act 1 — Foundations (the primitives)
 
@@ -285,6 +307,14 @@ Consumers: `iii compose build` downloads private packages using the saved regist
 | 123 | `cloud-rollback` | rollback semantics — what is preserved vs reverted |
 | 124 | `cloud-environments` | multi-environment, --env flag, machine groups, config versions |
 
+### Act 21 — iii products: browser, kits, registry
+
+| # | Profile | Product covered |
+|---|---|---|
+| 125 | `browser-sdk` | Browser worker (shared Chromium) + browser JS SDK |
+| 126 | `agent-kits` | Agent kits from workers.iii.dev/registry/kits |
+| 127 | `registry-browser` | Registry: workers.iii.dev — find/install/update workers, kits, executables |
+
 ## The observer API (iii 0.26+)
 
 All profiles use the **observer API** introduced in iii 0.26.0, which
@@ -376,7 +406,7 @@ rapid-fire/
 │   │           ├── main.py     # Custom worker code (observer API)
 │   │           └── requirements.txt
 │   ├── 02-crud/
-│   └── ... (124 total)
+│   └── ... (127 total)
 └── README.md           # This file
 ```
 
