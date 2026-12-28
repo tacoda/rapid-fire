@@ -17,39 +17,39 @@ containers:
     worker: package://http
     version: "0.19.1"
     config_name: http
-  m:
-    worker: path://./workers/m
+  memory:
+    worker: path://./workers/memory
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/m/main.py
+      run: .venv/bin/python workers/memory/main.py
     working_dir: .
-  e:
-    worker: path://./workers/e
+  memory:
+    worker: path://./workers/memory
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/e/main.py
+      run: .venv/bin/python workers/memory/main.py
     working_dir: .
-  m:
-    worker: path://./workers/m
+  memory:
+    worker: path://./workers/memory
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/m/main.py
+      run: .venv/bin/python workers/memory/main.py
     working_dir: .
-  o:
-    worker: path://./workers/o
+  memory:
+    worker: path://./workers/memory
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/o/main.py
+      run: .venv/bin/python workers/memory/main.py
     working_dir: .
-  r:
-    worker: path://./workers/r
+  memory:
+    worker: path://./workers/memory
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/r/main.py
+      run: .venv/bin/python workers/memory/main.py
     working_dir: .
-  y:
-    worker: path://./workers/y
+  memory:
+    worker: path://./workers/memory
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/y/main.py
+      run: .venv/bin/python workers/memory/main.py
     working_dir: .

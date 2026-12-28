@@ -17,63 +17,63 @@ containers:
     worker: package://queue
     version: "0.22.2"
     config_name: queue
-  g:
-    worker: path://./workers/g
+  guardrails:
+    worker: path://./workers/guardrails
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/g/main.py
+      run: .venv/bin/python workers/guardrails/main.py
     working_dir: .
-  u:
-    worker: path://./workers/u
+  guardrails:
+    worker: path://./workers/guardrails
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/u/main.py
+      run: .venv/bin/python workers/guardrails/main.py
     working_dir: .
-  a:
-    worker: path://./workers/a
+  guardrails:
+    worker: path://./workers/guardrails
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/a/main.py
+      run: .venv/bin/python workers/guardrails/main.py
     working_dir: .
-  r:
-    worker: path://./workers/r
+  guardrails:
+    worker: path://./workers/guardrails
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/r/main.py
+      run: .venv/bin/python workers/guardrails/main.py
     working_dir: .
-  d:
-    worker: path://./workers/d
+  guardrails:
+    worker: path://./workers/guardrails
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/d/main.py
+      run: .venv/bin/python workers/guardrails/main.py
     working_dir: .
-  r:
-    worker: path://./workers/r
+  guardrails:
+    worker: path://./workers/guardrails
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/r/main.py
+      run: .venv/bin/python workers/guardrails/main.py
     working_dir: .
-  a:
-    worker: path://./workers/a
+  guardrails:
+    worker: path://./workers/guardrails
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/a/main.py
+      run: .venv/bin/python workers/guardrails/main.py
     working_dir: .
-  i:
-    worker: path://./workers/i
+  guardrails:
+    worker: path://./workers/guardrails
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/i/main.py
+      run: .venv/bin/python workers/guardrails/main.py
     working_dir: .
-  l:
-    worker: path://./workers/l
+  guardrails:
+    worker: path://./workers/guardrails
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/l/main.py
+      run: .venv/bin/python workers/guardrails/main.py
     working_dir: .
-  s:
-    worker: path://./workers/s
+  guardrails:
+    worker: path://./workers/guardrails
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/s/main.py
+      run: .venv/bin/python workers/guardrails/main.py
     working_dir: .

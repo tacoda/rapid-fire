@@ -17,39 +17,39 @@ containers:
     worker: package://queue
     version: "0.22.2"
     config_name: queue
-  s:
-    worker: path://./workers/s
+  stripe:
+    worker: path://./workers/stripe
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/s/main.py
+      run: .venv/bin/python workers/stripe/main.py
     working_dir: .
-  t:
-    worker: path://./workers/t
+  stripe:
+    worker: path://./workers/stripe
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/t/main.py
+      run: .venv/bin/python workers/stripe/main.py
     working_dir: .
-  r:
-    worker: path://./workers/r
+  stripe:
+    worker: path://./workers/stripe
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/r/main.py
+      run: .venv/bin/python workers/stripe/main.py
     working_dir: .
-  i:
-    worker: path://./workers/i
+  stripe:
+    worker: path://./workers/stripe
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/i/main.py
+      run: .venv/bin/python workers/stripe/main.py
     working_dir: .
-  p:
-    worker: path://./workers/p
+  stripe:
+    worker: path://./workers/stripe
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/p/main.py
+      run: .venv/bin/python workers/stripe/main.py
     working_dir: .
-  e:
-    worker: path://./workers/e
+  stripe:
+    worker: path://./workers/stripe
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/e/main.py
+      run: .venv/bin/python workers/stripe/main.py
     working_dir: .

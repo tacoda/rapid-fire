@@ -17,39 +17,39 @@ containers:
     worker: package://http
     version: "0.19.1"
     config_name: http
-  d:
-    worker: path://./workers/d
+  debate:
+    worker: path://./workers/debate
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/d/main.py
+      run: .venv/bin/python workers/debate/main.py
     working_dir: .
-  e:
-    worker: path://./workers/e
+  debate:
+    worker: path://./workers/debate
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/e/main.py
+      run: .venv/bin/python workers/debate/main.py
     working_dir: .
-  b:
-    worker: path://./workers/b
+  debate:
+    worker: path://./workers/debate
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/b/main.py
+      run: .venv/bin/python workers/debate/main.py
     working_dir: .
-  a:
-    worker: path://./workers/a
+  debate:
+    worker: path://./workers/debate
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/a/main.py
+      run: .venv/bin/python workers/debate/main.py
     working_dir: .
-  t:
-    worker: path://./workers/t
+  debate:
+    worker: path://./workers/debate
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/t/main.py
+      run: .venv/bin/python workers/debate/main.py
     working_dir: .
-  e:
-    worker: path://./workers/e
+  debate:
+    worker: path://./workers/debate
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/e/main.py
+      run: .venv/bin/python workers/debate/main.py
     working_dir: .

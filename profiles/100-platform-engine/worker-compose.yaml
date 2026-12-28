@@ -21,51 +21,51 @@ containers:
     worker: package://cron
     version: "0.22.1"
     config_name: cron
-  p:
-    worker: path://./workers/p
+  platform:
+    worker: path://./workers/platform
     start_after: [state, queue, http, cron]
     scripts:
-      run: .venv/bin/python workers/p/main.py
+      run: .venv/bin/python workers/platform/main.py
     working_dir: .
-  l:
-    worker: path://./workers/l
+  platform:
+    worker: path://./workers/platform
     start_after: [state, queue, http, cron]
     scripts:
-      run: .venv/bin/python workers/l/main.py
+      run: .venv/bin/python workers/platform/main.py
     working_dir: .
-  a:
-    worker: path://./workers/a
+  platform:
+    worker: path://./workers/platform
     start_after: [state, queue, http, cron]
     scripts:
-      run: .venv/bin/python workers/a/main.py
+      run: .venv/bin/python workers/platform/main.py
     working_dir: .
-  t:
-    worker: path://./workers/t
+  platform:
+    worker: path://./workers/platform
     start_after: [state, queue, http, cron]
     scripts:
-      run: .venv/bin/python workers/t/main.py
+      run: .venv/bin/python workers/platform/main.py
     working_dir: .
-  f:
-    worker: path://./workers/f
+  platform:
+    worker: path://./workers/platform
     start_after: [state, queue, http, cron]
     scripts:
-      run: .venv/bin/python workers/f/main.py
+      run: .venv/bin/python workers/platform/main.py
     working_dir: .
-  o:
-    worker: path://./workers/o
+  platform:
+    worker: path://./workers/platform
     start_after: [state, queue, http, cron]
     scripts:
-      run: .venv/bin/python workers/o/main.py
+      run: .venv/bin/python workers/platform/main.py
     working_dir: .
-  r:
-    worker: path://./workers/r
+  platform:
+    worker: path://./workers/platform
     start_after: [state, queue, http, cron]
     scripts:
-      run: .venv/bin/python workers/r/main.py
+      run: .venv/bin/python workers/platform/main.py
     working_dir: .
-  m:
-    worker: path://./workers/m
+  platform:
+    worker: path://./workers/platform
     start_after: [state, queue, http, cron]
     scripts:
-      run: .venv/bin/python workers/m/main.py
+      run: .venv/bin/python workers/platform/main.py
     working_dir: .

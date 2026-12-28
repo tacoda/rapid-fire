@@ -17,63 +17,63 @@ containers:
     worker: package://http
     version: "0.19.1"
     config_name: http
-  s:
-    worker: path://./workers/s
+  supervisor:
+    worker: path://./workers/supervisor
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/s/main.py
+      run: .venv/bin/python workers/supervisor/main.py
     working_dir: .
-  u:
-    worker: path://./workers/u
+  supervisor:
+    worker: path://./workers/supervisor
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/u/main.py
+      run: .venv/bin/python workers/supervisor/main.py
     working_dir: .
-  p:
-    worker: path://./workers/p
+  supervisor:
+    worker: path://./workers/supervisor
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/p/main.py
+      run: .venv/bin/python workers/supervisor/main.py
     working_dir: .
-  e:
-    worker: path://./workers/e
+  supervisor:
+    worker: path://./workers/supervisor
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/e/main.py
+      run: .venv/bin/python workers/supervisor/main.py
     working_dir: .
-  r:
-    worker: path://./workers/r
+  supervisor:
+    worker: path://./workers/supervisor
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/r/main.py
+      run: .venv/bin/python workers/supervisor/main.py
     working_dir: .
-  v:
-    worker: path://./workers/v
+  supervisor:
+    worker: path://./workers/supervisor
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/v/main.py
+      run: .venv/bin/python workers/supervisor/main.py
     working_dir: .
-  i:
-    worker: path://./workers/i
+  supervisor:
+    worker: path://./workers/supervisor
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/i/main.py
+      run: .venv/bin/python workers/supervisor/main.py
     working_dir: .
-  s:
-    worker: path://./workers/s
+  supervisor:
+    worker: path://./workers/supervisor
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/s/main.py
+      run: .venv/bin/python workers/supervisor/main.py
     working_dir: .
-  o:
-    worker: path://./workers/o
+  supervisor:
+    worker: path://./workers/supervisor
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/o/main.py
+      run: .venv/bin/python workers/supervisor/main.py
     working_dir: .
-  r:
-    worker: path://./workers/r
+  supervisor:
+    worker: path://./workers/supervisor
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/r/main.py
+      run: .venv/bin/python workers/supervisor/main.py
     working_dir: .

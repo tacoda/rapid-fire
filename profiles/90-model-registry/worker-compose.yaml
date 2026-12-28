@@ -13,51 +13,51 @@ containers:
     worker: package://http
     version: "0.19.1"
     config_name: http
-  r:
-    worker: path://./workers/r
+  registry:
+    worker: path://./workers/registry
     start_after: [state, http]
     scripts:
-      run: .venv/bin/python workers/r/main.py
+      run: .venv/bin/python workers/registry/main.py
     working_dir: .
-  e:
-    worker: path://./workers/e
+  registry:
+    worker: path://./workers/registry
     start_after: [state, http]
     scripts:
-      run: .venv/bin/python workers/e/main.py
+      run: .venv/bin/python workers/registry/main.py
     working_dir: .
-  g:
-    worker: path://./workers/g
+  registry:
+    worker: path://./workers/registry
     start_after: [state, http]
     scripts:
-      run: .venv/bin/python workers/g/main.py
+      run: .venv/bin/python workers/registry/main.py
     working_dir: .
-  i:
-    worker: path://./workers/i
+  registry:
+    worker: path://./workers/registry
     start_after: [state, http]
     scripts:
-      run: .venv/bin/python workers/i/main.py
+      run: .venv/bin/python workers/registry/main.py
     working_dir: .
-  s:
-    worker: path://./workers/s
+  registry:
+    worker: path://./workers/registry
     start_after: [state, http]
     scripts:
-      run: .venv/bin/python workers/s/main.py
+      run: .venv/bin/python workers/registry/main.py
     working_dir: .
-  t:
-    worker: path://./workers/t
+  registry:
+    worker: path://./workers/registry
     start_after: [state, http]
     scripts:
-      run: .venv/bin/python workers/t/main.py
+      run: .venv/bin/python workers/registry/main.py
     working_dir: .
-  r:
-    worker: path://./workers/r
+  registry:
+    worker: path://./workers/registry
     start_after: [state, http]
     scripts:
-      run: .venv/bin/python workers/r/main.py
+      run: .venv/bin/python workers/registry/main.py
     working_dir: .
-  y:
-    worker: path://./workers/y
+  registry:
+    worker: path://./workers/registry
     start_after: [state, http]
     scripts:
-      run: .venv/bin/python workers/y/main.py
+      run: .venv/bin/python workers/registry/main.py
     working_dir: .

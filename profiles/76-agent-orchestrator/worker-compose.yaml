@@ -17,75 +17,75 @@ containers:
     worker: package://http
     version: "0.19.1"
     config_name: http
-  o:
-    worker: path://./workers/o
+  orchestrator:
+    worker: path://./workers/orchestrator
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/o/main.py
+      run: .venv/bin/python workers/orchestrator/main.py
     working_dir: .
-  r:
-    worker: path://./workers/r
+  orchestrator:
+    worker: path://./workers/orchestrator
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/r/main.py
+      run: .venv/bin/python workers/orchestrator/main.py
     working_dir: .
-  c:
-    worker: path://./workers/c
+  orchestrator:
+    worker: path://./workers/orchestrator
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/c/main.py
+      run: .venv/bin/python workers/orchestrator/main.py
     working_dir: .
-  h:
-    worker: path://./workers/h
+  orchestrator:
+    worker: path://./workers/orchestrator
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/h/main.py
+      run: .venv/bin/python workers/orchestrator/main.py
     working_dir: .
-  e:
-    worker: path://./workers/e
+  orchestrator:
+    worker: path://./workers/orchestrator
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/e/main.py
+      run: .venv/bin/python workers/orchestrator/main.py
     working_dir: .
-  s:
-    worker: path://./workers/s
+  orchestrator:
+    worker: path://./workers/orchestrator
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/s/main.py
+      run: .venv/bin/python workers/orchestrator/main.py
     working_dir: .
-  t:
-    worker: path://./workers/t
+  orchestrator:
+    worker: path://./workers/orchestrator
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/t/main.py
+      run: .venv/bin/python workers/orchestrator/main.py
     working_dir: .
-  r:
-    worker: path://./workers/r
+  orchestrator:
+    worker: path://./workers/orchestrator
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/r/main.py
+      run: .venv/bin/python workers/orchestrator/main.py
     working_dir: .
-  a:
-    worker: path://./workers/a
+  orchestrator:
+    worker: path://./workers/orchestrator
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/a/main.py
+      run: .venv/bin/python workers/orchestrator/main.py
     working_dir: .
-  t:
-    worker: path://./workers/t
+  orchestrator:
+    worker: path://./workers/orchestrator
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/t/main.py
+      run: .venv/bin/python workers/orchestrator/main.py
     working_dir: .
-  o:
-    worker: path://./workers/o
+  orchestrator:
+    worker: path://./workers/orchestrator
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/o/main.py
+      run: .venv/bin/python workers/orchestrator/main.py
     working_dir: .
-  r:
-    worker: path://./workers/r
+  orchestrator:
+    worker: path://./workers/orchestrator
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/r/main.py
+      run: .venv/bin/python workers/orchestrator/main.py
     working_dir: .

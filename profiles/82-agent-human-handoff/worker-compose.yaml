@@ -17,45 +17,45 @@ containers:
     worker: package://http
     version: "0.19.1"
     config_name: http
-  h:
-    worker: path://./workers/h
+  handoff:
+    worker: path://./workers/handoff
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/h/main.py
+      run: .venv/bin/python workers/handoff/main.py
     working_dir: .
-  a:
-    worker: path://./workers/a
+  handoff:
+    worker: path://./workers/handoff
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/a/main.py
+      run: .venv/bin/python workers/handoff/main.py
     working_dir: .
-  n:
-    worker: path://./workers/n
+  handoff:
+    worker: path://./workers/handoff
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/n/main.py
+      run: .venv/bin/python workers/handoff/main.py
     working_dir: .
-  d:
-    worker: path://./workers/d
+  handoff:
+    worker: path://./workers/handoff
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/d/main.py
+      run: .venv/bin/python workers/handoff/main.py
     working_dir: .
-  o:
-    worker: path://./workers/o
+  handoff:
+    worker: path://./workers/handoff
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/o/main.py
+      run: .venv/bin/python workers/handoff/main.py
     working_dir: .
-  f:
-    worker: path://./workers/f
+  handoff:
+    worker: path://./workers/handoff
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/f/main.py
+      run: .venv/bin/python workers/handoff/main.py
     working_dir: .
-  f:
-    worker: path://./workers/f
+  handoff:
+    worker: path://./workers/handoff
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/f/main.py
+      run: .venv/bin/python workers/handoff/main.py
     working_dir: .

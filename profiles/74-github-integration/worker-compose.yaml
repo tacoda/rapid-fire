@@ -17,63 +17,63 @@ containers:
     worker: package://queue
     version: "0.22.2"
     config_name: queue
-  g:
-    worker: path://./workers/g
+  github_int:
+    worker: path://./workers/github_int
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/g/main.py
+      run: .venv/bin/python workers/github_int/main.py
     working_dir: .
-  i:
-    worker: path://./workers/i
+  github_int:
+    worker: path://./workers/github_int
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/i/main.py
+      run: .venv/bin/python workers/github_int/main.py
     working_dir: .
-  t:
-    worker: path://./workers/t
+  github_int:
+    worker: path://./workers/github_int
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/t/main.py
+      run: .venv/bin/python workers/github_int/main.py
     working_dir: .
-  h:
-    worker: path://./workers/h
+  github_int:
+    worker: path://./workers/github_int
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/h/main.py
+      run: .venv/bin/python workers/github_int/main.py
     working_dir: .
-  u:
-    worker: path://./workers/u
+  github_int:
+    worker: path://./workers/github_int
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/u/main.py
+      run: .venv/bin/python workers/github_int/main.py
     working_dir: .
-  b:
-    worker: path://./workers/b
+  github_int:
+    worker: path://./workers/github_int
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/b/main.py
+      run: .venv/bin/python workers/github_int/main.py
     working_dir: .
   _:
-    worker: path://./workers/_
+    worker: path://./workers/github_int
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/_/main.py
+      run: .venv/bin/python workers/github_int/main.py
     working_dir: .
-  i:
-    worker: path://./workers/i
+  github_int:
+    worker: path://./workers/github_int
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/i/main.py
+      run: .venv/bin/python workers/github_int/main.py
     working_dir: .
-  n:
-    worker: path://./workers/n
+  github_int:
+    worker: path://./workers/github_int
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/n/main.py
+      run: .venv/bin/python workers/github_int/main.py
     working_dir: .
-  t:
-    worker: path://./workers/t
+  github_int:
+    worker: path://./workers/github_int
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/t/main.py
+      run: .venv/bin/python workers/github_int/main.py
     working_dir: .

@@ -17,45 +17,45 @@ containers:
     worker: package://queue
     version: "0.22.2"
     config_name: queue
-  s:
-    worker: path://./workers/s
+  shopify:
+    worker: path://./workers/shopify
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/s/main.py
+      run: .venv/bin/python workers/shopify/main.py
     working_dir: .
-  h:
-    worker: path://./workers/h
+  shopify:
+    worker: path://./workers/shopify
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/h/main.py
+      run: .venv/bin/python workers/shopify/main.py
     working_dir: .
-  o:
-    worker: path://./workers/o
+  shopify:
+    worker: path://./workers/shopify
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/o/main.py
+      run: .venv/bin/python workers/shopify/main.py
     working_dir: .
-  p:
-    worker: path://./workers/p
+  shopify:
+    worker: path://./workers/shopify
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/p/main.py
+      run: .venv/bin/python workers/shopify/main.py
     working_dir: .
-  i:
-    worker: path://./workers/i
+  shopify:
+    worker: path://./workers/shopify
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/i/main.py
+      run: .venv/bin/python workers/shopify/main.py
     working_dir: .
-  f:
-    worker: path://./workers/f
+  shopify:
+    worker: path://./workers/shopify
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/f/main.py
+      run: .venv/bin/python workers/shopify/main.py
     working_dir: .
-  y:
-    worker: path://./workers/y
+  shopify:
+    worker: path://./workers/shopify
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/y/main.py
+      run: .venv/bin/python workers/shopify/main.py
     working_dir: .

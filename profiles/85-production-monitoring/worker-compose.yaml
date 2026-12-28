@@ -21,81 +21,81 @@ containers:
     worker: package://queue
     version: "0.22.2"
     config_name: queue
-  o:
-    worker: path://./workers/o
+  observability:
+    worker: path://./workers/observability
     start_after: [state, http, cron, queue]
     scripts:
-      run: .venv/bin/python workers/o/main.py
+      run: .venv/bin/python workers/observability/main.py
     working_dir: .
-  b:
-    worker: path://./workers/b
+  observability:
+    worker: path://./workers/observability
     start_after: [state, http, cron, queue]
     scripts:
-      run: .venv/bin/python workers/b/main.py
+      run: .venv/bin/python workers/observability/main.py
     working_dir: .
-  s:
-    worker: path://./workers/s
+  observability:
+    worker: path://./workers/observability
     start_after: [state, http, cron, queue]
     scripts:
-      run: .venv/bin/python workers/s/main.py
+      run: .venv/bin/python workers/observability/main.py
     working_dir: .
-  e:
-    worker: path://./workers/e
+  observability:
+    worker: path://./workers/observability
     start_after: [state, http, cron, queue]
     scripts:
-      run: .venv/bin/python workers/e/main.py
+      run: .venv/bin/python workers/observability/main.py
     working_dir: .
-  r:
-    worker: path://./workers/r
+  observability:
+    worker: path://./workers/observability
     start_after: [state, http, cron, queue]
     scripts:
-      run: .venv/bin/python workers/r/main.py
+      run: .venv/bin/python workers/observability/main.py
     working_dir: .
-  v:
-    worker: path://./workers/v
+  observability:
+    worker: path://./workers/observability
     start_after: [state, http, cron, queue]
     scripts:
-      run: .venv/bin/python workers/v/main.py
+      run: .venv/bin/python workers/observability/main.py
     working_dir: .
-  a:
-    worker: path://./workers/a
+  observability:
+    worker: path://./workers/observability
     start_after: [state, http, cron, queue]
     scripts:
-      run: .venv/bin/python workers/a/main.py
+      run: .venv/bin/python workers/observability/main.py
     working_dir: .
-  b:
-    worker: path://./workers/b
+  observability:
+    worker: path://./workers/observability
     start_after: [state, http, cron, queue]
     scripts:
-      run: .venv/bin/python workers/b/main.py
+      run: .venv/bin/python workers/observability/main.py
     working_dir: .
-  i:
-    worker: path://./workers/i
+  observability:
+    worker: path://./workers/observability
     start_after: [state, http, cron, queue]
     scripts:
-      run: .venv/bin/python workers/i/main.py
+      run: .venv/bin/python workers/observability/main.py
     working_dir: .
-  l:
-    worker: path://./workers/l
+  observability:
+    worker: path://./workers/observability
     start_after: [state, http, cron, queue]
     scripts:
-      run: .venv/bin/python workers/l/main.py
+      run: .venv/bin/python workers/observability/main.py
     working_dir: .
-  i:
-    worker: path://./workers/i
+  observability:
+    worker: path://./workers/observability
     start_after: [state, http, cron, queue]
     scripts:
-      run: .venv/bin/python workers/i/main.py
+      run: .venv/bin/python workers/observability/main.py
     working_dir: .
-  t:
-    worker: path://./workers/t
+  observability:
+    worker: path://./workers/observability
     start_after: [state, http, cron, queue]
     scripts:
-      run: .venv/bin/python workers/t/main.py
+      run: .venv/bin/python workers/observability/main.py
     working_dir: .
-  y:
-    worker: path://./workers/y
+  observability:
+    worker: path://./workers/observability
     start_after: [state, http, cron, queue]
     scripts:
-      run: .venv/bin/python workers/y/main.py
+      run: .venv/bin/python workers/observability/main.py
     working_dir: .

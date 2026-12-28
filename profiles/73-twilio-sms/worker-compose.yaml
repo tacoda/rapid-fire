@@ -13,39 +13,39 @@ containers:
     worker: package://http
     version: "0.19.1"
     config_name: http
-  t:
-    worker: path://./workers/t
+  twilio:
+    worker: path://./workers/twilio
     start_after: [state, http]
     scripts:
-      run: .venv/bin/python workers/t/main.py
+      run: .venv/bin/python workers/twilio/main.py
     working_dir: .
-  w:
-    worker: path://./workers/w
+  twilio:
+    worker: path://./workers/twilio
     start_after: [state, http]
     scripts:
-      run: .venv/bin/python workers/w/main.py
+      run: .venv/bin/python workers/twilio/main.py
     working_dir: .
-  i:
-    worker: path://./workers/i
+  twilio:
+    worker: path://./workers/twilio
     start_after: [state, http]
     scripts:
-      run: .venv/bin/python workers/i/main.py
+      run: .venv/bin/python workers/twilio/main.py
     working_dir: .
-  l:
-    worker: path://./workers/l
+  twilio:
+    worker: path://./workers/twilio
     start_after: [state, http]
     scripts:
-      run: .venv/bin/python workers/l/main.py
+      run: .venv/bin/python workers/twilio/main.py
     working_dir: .
-  i:
-    worker: path://./workers/i
+  twilio:
+    worker: path://./workers/twilio
     start_after: [state, http]
     scripts:
-      run: .venv/bin/python workers/i/main.py
+      run: .venv/bin/python workers/twilio/main.py
     working_dir: .
-  o:
-    worker: path://./workers/o
+  twilio:
+    worker: path://./workers/twilio
     start_after: [state, http]
     scripts:
-      run: .venv/bin/python workers/o/main.py
+      run: .venv/bin/python workers/twilio/main.py
     working_dir: .

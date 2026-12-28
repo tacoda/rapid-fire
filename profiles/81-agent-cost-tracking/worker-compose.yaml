@@ -17,27 +17,27 @@ containers:
     worker: package://queue
     version: "0.22.2"
     config_name: queue
-  c:
-    worker: path://./workers/c
+  cost:
+    worker: path://./workers/cost
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/c/main.py
+      run: .venv/bin/python workers/cost/main.py
     working_dir: .
-  o:
-    worker: path://./workers/o
+  cost:
+    worker: path://./workers/cost
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/o/main.py
+      run: .venv/bin/python workers/cost/main.py
     working_dir: .
-  s:
-    worker: path://./workers/s
+  cost:
+    worker: path://./workers/cost
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/s/main.py
+      run: .venv/bin/python workers/cost/main.py
     working_dir: .
-  t:
-    worker: path://./workers/t
+  cost:
+    worker: path://./workers/cost
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/t/main.py
+      run: .venv/bin/python workers/cost/main.py
     working_dir: .

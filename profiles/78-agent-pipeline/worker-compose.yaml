@@ -17,27 +17,27 @@ containers:
     worker: package://http
     version: "0.19.1"
     config_name: http
-  p:
-    worker: path://./workers/p
+  pipe:
+    worker: path://./workers/pipe
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/p/main.py
+      run: .venv/bin/python workers/pipe/main.py
     working_dir: .
-  i:
-    worker: path://./workers/i
+  pipe:
+    worker: path://./workers/pipe
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/i/main.py
+      run: .venv/bin/python workers/pipe/main.py
     working_dir: .
-  p:
-    worker: path://./workers/p
+  pipe:
+    worker: path://./workers/pipe
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/p/main.py
+      run: .venv/bin/python workers/pipe/main.py
     working_dir: .
-  e:
-    worker: path://./workers/e
+  pipe:
+    worker: path://./workers/pipe
     start_after: [state, queue, http]
     scripts:
-      run: .venv/bin/python workers/e/main.py
+      run: .venv/bin/python workers/pipe/main.py
     working_dir: .

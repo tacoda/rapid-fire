@@ -21,21 +21,21 @@ containers:
     worker: package://cron
     version: "0.22.1"
     config_name: cron
-  c:
-    worker: path://./workers/c
+  cdc:
+    worker: path://./workers/cdc
     start_after: [state, queue, http, cron]
     scripts:
-      run: .venv/bin/python workers/c/main.py
+      run: .venv/bin/python workers/cdc/main.py
     working_dir: .
-  d:
-    worker: path://./workers/d
+  cdc:
+    worker: path://./workers/cdc
     start_after: [state, queue, http, cron]
     scripts:
-      run: .venv/bin/python workers/d/main.py
+      run: .venv/bin/python workers/cdc/main.py
     working_dir: .
-  c:
-    worker: path://./workers/c
+  cdc:
+    worker: path://./workers/cdc
     start_after: [state, queue, http, cron]
     scripts:
-      run: .venv/bin/python workers/c/main.py
+      run: .venv/bin/python workers/cdc/main.py
     working_dir: .

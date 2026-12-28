@@ -17,45 +17,45 @@ containers:
     worker: package://queue
     version: "0.22.2"
     config_name: queue
-  s:
-    worker: path://./workers/s
+  sandbox:
+    worker: path://./workers/sandbox
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/s/main.py
+      run: .venv/bin/python workers/sandbox/main.py
     working_dir: .
-  a:
-    worker: path://./workers/a
+  sandbox:
+    worker: path://./workers/sandbox
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/a/main.py
+      run: .venv/bin/python workers/sandbox/main.py
     working_dir: .
-  n:
-    worker: path://./workers/n
+  sandbox:
+    worker: path://./workers/sandbox
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/n/main.py
+      run: .venv/bin/python workers/sandbox/main.py
     working_dir: .
-  d:
-    worker: path://./workers/d
+  sandbox:
+    worker: path://./workers/sandbox
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/d/main.py
+      run: .venv/bin/python workers/sandbox/main.py
     working_dir: .
-  b:
-    worker: path://./workers/b
+  sandbox:
+    worker: path://./workers/sandbox
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/b/main.py
+      run: .venv/bin/python workers/sandbox/main.py
     working_dir: .
-  o:
-    worker: path://./workers/o
+  sandbox:
+    worker: path://./workers/sandbox
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/o/main.py
+      run: .venv/bin/python workers/sandbox/main.py
     working_dir: .
-  x:
-    worker: path://./workers/x
+  sandbox:
+    worker: path://./workers/sandbox
     start_after: [state, http, queue]
     scripts:
-      run: .venv/bin/python workers/x/main.py
+      run: .venv/bin/python workers/sandbox/main.py
     working_dir: .
