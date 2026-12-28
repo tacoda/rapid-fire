@@ -34,6 +34,21 @@ worker.publish "events", kind: "user_signup", user_id: 42 # publish an event
 | `tell` | `notify`, `emit` |
 | `publish` | — |
 
+## Common workflows
+
+See `examples/workflows.rb` for copy-paste patterns:
+
+| # | Workflow | Key calls |
+|---|---|---|
+| 1 | Request/response function | `worker.serve "math::add" do ... end` |
+| 2 | HTTP endpoint | `listen_to "http::on-request", { method:, path: }, then_call:` → `{ status_code:, body: }` |
+| 3 | Pub/sub | `worker.publish "orders", ...` + `listen_to "queue::on-message", { topic: }, then_call:` |
+| 4 | Shared state | `worker.ask "state::get", scope:, key:` / `worker.tell "state::set", ...` |
+| 5 | Cron jobs | `listen_to "cron::on-tick", { expression: "*/30 * * * * *" }, then_call:` |
+| 6 | Queue workflow (pipeline) | publish to next stage from each step |
+| 7 | Fire-and-forget fanout | `worker.tell "email::send", ...` + `publish "analytics", ...` |
+| 8 | Agentic (LLM + tools) | `worker.ask "llm-router::chat", messages: [...], timeout: 60` |
+
 ## The wire protocol underneath
 
 Same six messages, now hidden behind English:
