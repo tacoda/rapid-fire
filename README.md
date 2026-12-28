@@ -10,9 +10,9 @@ a different architectural shape. Switch between them with a single command.
 
 ## Content structure
 
-- **Video Course Part 1** (profiles 1–45): *using iii* — apps, console, IDE, polyglot. Ends with the iii native app.
-- **Video Course Part 2** (profiles 46–111): *building on iii* — protocols, architecture, security, data platform, languages, SDKs.
-- **Book** (hands-on-iii): both courses combined, plus custom workers, kits, executables, publishing, VPS self-hosting, iii cloud, distributed systems.
+- **Video Course Part 1** (profiles 1–43): *basic usage* — foundations, data, agentic, automation, infrastructure, console, IDE.
+- **Video Course Part 2** (profiles 44–111): *distributed, cloud & advanced usage* — distributed calls, polyglot, protocols, architecture, security, data platform, production agentic, languages, SDKs.
+- **Book** (hands-on-iii): both courses combined, plus custom workers, kits, executables, publishing, VPS self-hosting, iii cloud.
 
 ## Quick start
 
