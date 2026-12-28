@@ -8,6 +8,12 @@ a different architectural shape. Switch between them with a single command.
 > replaces the deprecated trigger system. `worker.call()` replaces
 > `worker.trigger()`.
 
+## Content structure
+
+- **Video Course Part 1** (profiles 1–45): *using iii* — apps, console, IDE, polyglot. Ends with the iii native app.
+- **Video Course Part 2** (profiles 46–111): *building on iii* — protocols, architecture, security, data platform, languages, SDKs.
+- **Book** (hands-on-iii): both courses combined, plus custom workers, kits, executables, publishing, VPS self-hosting, iii cloud, distributed systems.
+
 ## Quick start
 
 ```sh
