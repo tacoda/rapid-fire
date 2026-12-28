@@ -1,7 +1,7 @@
-# rapid-fire — 110 iii apps in one repo
+# rapid-fire — 111 iii apps in one repo
 
 A rapid-fire tour of what you can build on [iii](https://iii.dev) — the
-process communication engine. One repo, 110 swappable profiles, each showing
+process communication engine. One repo, 111 swappable profiles, each showing
 a different architectural shape. Switch between them with a single command.
 
 > **iii 0.28.1** · Uses the **observer API** (0.26+) — `worker.observe()`
@@ -228,6 +228,8 @@ iii call echo::hello --json '{"name":"world"}'
 | 106 | `internal-workflows` | Employee workflows: onboarding, approvals, IT tickets | state + queue + http + custom |
 | 107 | `customer-facing` | Customer workflows: signup, support, orders, subscriptions | state + queue + http + custom |
 | 109 | `c-worker` | C via compiled binary or FFI | state + http + C |
+| 111 | `ruby-sdk` | Build your own SDK in Ruby — gemspec, wire protocol, demo worker | state + queue + http + ruby |
+
 | 110 | `ruby-worker` | Ruby via gem, shell, or Docker (Rails ecosystem) | state + http + Ruby |
 
 | 108 | `business-metrics` | KPIs: revenue, churn, NPS, funnels, dashboards | state + queue + http + custom |
@@ -328,7 +330,7 @@ rapid-fire/
 │   │           ├── main.py     # Custom worker code (observer API)
 │   │           └── requirements.txt
 │   ├── 02-crud/
-│   └── ... (110 total)
+│   └── ... (111 total)
 └── README.md           # This file
 ```
 
