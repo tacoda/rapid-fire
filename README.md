@@ -11,7 +11,7 @@ a different architectural shape. Switch between them with a single command.
 ## Content structure
 
 - **Course 1 — How to use iii** (profiles 1–60): building apps with iii workers — foundations, data, agentic, automation, infrastructure, **the iii console app (42)**, IDE, distributed, protocols, architecture, security.
-- **Course 2 — How to build on iii** (profiles 61–120): production agentic services, data platform, every language, your own SDK, custom workers/kits/executables, publishing to the registry, deployment strategies. (Kept long on purpose — this is the bulk of the book.)
+- **Course 2 — How to build on iii** (profiles 61–120): production agentic services, data platform, every language, your own SDK, custom workers/kits/executables, deploy targets — self-host on a VPS (117) vs iii cloud — and deployment strategies. (Kept long on purpose — this is the bulk of the book.)
 - **Course 3 — iii cloud & the iii platform** (profiles 121–127): deep dive on iii cloud — auth (login / `III_TOKEN` / OIDC), deploy (folder or commit), rollback, multi-environment management — plus the remaining iii products: browser SDK (125), agent kits (126), and the registry (127).
 - **Book** (hands-on-iii): parts 1 + 2 + 3 together — all 127 profiles, nothing additional.
 
@@ -30,7 +30,7 @@ your business platform can be a iii worker:
 - **Integrations** — Slack, Stripe, Twilio, GitHub, Shopify, WhatsApp, Jira (71–75)
 - **Observability** — logs, metrics, traces, console app (38, 41–42, 85)
 - **Deployment** — blue-green, canary, rolling, A/B (85–88, 116)
-- **Cloud** — iii cloud deploy/rollback, or self-host on a VPS (121–124)
+- **Deployment** — local engine, self-hosted VPS (44, 117), or iii cloud (117, 121–124)
 - **Any language** — Python, TS, Rust, Go, JVM, BEAM, .NET, C, Ruby, COBOL, EVM… via SDK or Docker (91–111)
 
 Docker + shell = unbounded. If you can run it in a container or a shell, it's a iii worker.
@@ -277,7 +277,7 @@ iii call echo::hello --json '{"name":"world"}'
 | 114 | `structured-output` | LLM JSON mode with schema validation | state + queue + http + custom |
 | 115 | `timeout-fallback` | Degrade gracefully when deps are slow | state + queue + http + custom |
 | 116 | `rolling-deploy` | Update instances one at a time | state + queue + http + custom |
-| 117 | `iii-cloud` | Deploy to iii cloud from the CLI | state + queue + http + custom |
+| 117 | `iii-cloud` | Deploy targets: self-host on a VPS or deploy to iii cloud from the CLI | state + queue + http + custom |
 | 118 | `alerting` | PagerDuty-style alert routing and on-call | state + queue + http + custom |
 
 ### Act 19 — Publishing artifacts: worker, kit, executable
