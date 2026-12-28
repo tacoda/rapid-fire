@@ -1,0 +1,15 @@
+# An EXECUTABLE: a worker compiled to a standalone binary.
+# iii build --target <triple> compiles Rust/Go containers into binaries.
+startup_timeout: 30s
+stop_timeout: 5s
+
+engine:
+  url: ws://127.0.0.1:49134
+
+containers:
+  standalone:
+    worker: path://./src
+    scripts:
+      build: cargo build --release
+      run: ./target/release/standalone-executable
+    working_dir: .

@@ -1,7 +1,7 @@
-# rapid-fire — 118 iii apps in one repo
+# rapid-fire — 120 iii apps in one repo
 
 A rapid-fire tour of what you can build on [iii](https://iii.dev) — the
-process communication engine. One repo, 118 swappable profiles, each showing
+process communication engine. One repo, 120 swappable profiles, each showing
 a different architectural shape. Switch between them with a single command.
 
 > **iii 0.28.1** · Uses the **observer API** (0.26+) — `worker.observe()`
@@ -11,7 +11,7 @@ a different architectural shape. Switch between them with a single command.
 ## Content structure
 
 - **Course 1 — How to use iii** (profiles 1–43): building apps with iii workers — foundations, data, agentic, automation, infrastructure, console, IDE.
-- **Course 2 — How to build on iii** (profiles 44–118): distributed, cloud & advanced — custom patterns, protocols, architecture, security, data platform, production agentic, every language, and building your own SDK.
+- **Course 2 — How to build on iii** (profiles 44–120): distributed, cloud & advanced — custom patterns, protocols, architecture, security, data platform, production agentic, every language, and building your own SDK.
 - **Book** (hands-on-iii): both courses combined, plus custom workers, kits, executables, publishing, VPS self-hosting, iii cloud.
 
 ## Quick start
@@ -36,7 +36,7 @@ iii compose --up
 iii call echo::hello --json '{"name":"world"}'
 ```
 
-## The 118 profiles
+## The 120 profiles
 
 ### Act 1 — Foundations (the primitives)
 
@@ -256,6 +256,14 @@ iii call echo::hello --json '{"name":"world"}'
 | 117 | `iii-cloud` | Deploy to iii cloud from the CLI | state + queue + http + custom |
 | 118 | `alerting` | PagerDuty-style alert routing and on-call | state + queue + http + custom |
 
+### Act 19 — Publishing artifacts: worker, kit, executable
+
+| # | Profile | What it proves | Workers |
+|---|---|---|---|
+| 112 | `audit-log` | Publish a custom worker: iii build → registry → package:// | state + queue + http + custom |
+| 119 | `monitoring-kit` | Publish a KIT: bundle of workers as one package:// unit | state + queue + http + 3 custom |
+| 120 | `standalone-executable` | Publish an EXECUTABLE: compiled binary, standalone or engine mode | rust binary |
+
 ## The observer API (iii 0.26+)
 
 All profiles use the **observer API** introduced in iii 0.26.0, which
@@ -347,7 +355,7 @@ rapid-fire/
 │   │           ├── main.py     # Custom worker code (observer API)
 │   │           └── requirements.txt
 │   ├── 02-crud/
-│   └── ... (118 total)
+│   └── ... (120 total)
 └── README.md           # This file
 ```
 
