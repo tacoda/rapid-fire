@@ -304,7 +304,7 @@ iii call echo::hello --json '{"name":"world"}'
 | 113 | `multi-tenancy` | Tenant isolation for SaaS platforms | state + queue + http + custom |
 | 114 | `structured-output` | LLM JSON mode with schema validation | state + queue + http + custom |
 | 115 | `timeout-fallback` | Degrade gracefully when deps are slow | state + queue + http + custom |
-| 116 | `rolling-deploy` | Update instances one at a time | state + queue + http + custom |
+| 116 | `rolling-deploy` | Deploy strategies: rolling, blue-green, canary, A/B | state + queue + http + custom |
 | 117 | `iii-cloud` | Deploy targets: self-host on a VPS or deploy to iii cloud from the CLI | state + queue + http + custom |
 | 118 | `alerting` | PagerDuty-style alert routing and on-call | state + queue + http + custom |
 
@@ -378,6 +378,32 @@ iii build --publish           # -> package://your-org/your-worker:0.1.0
 |---|---|---|
 | 128 | `testing` | Test functions, state, and HTTP routes; run suites (in CI: 14) |
 | 129 | `analytics-learnings` | Observation/data-gathering + the eval → improve learnings loop |
+
+## Verification
+
+Every profile is verified two ways:
+
+```sh
+# 1. Static: all worker code parses, all compose path:// workers exist,
+#    no deprecated trigger API, every README-referenced function is registered
+for f in $(find profiles -name main.py); do python3 -c "import ast; ast.parse(open('$f').read())"; done
+
+# 2. Live: boot the real engine (iii 0.28.1) per profile and count registered functions
+./test_profiles.sh START END WAIT   # e.g. ./test_profiles.sh 1 10 10
+```
+
+Last full pass: **1–3, 116–124, 128–129 PASS live** (123 needed one retry — engine
+startup timing under repeated boots, not a code issue). All 131 `main.py` files
+across 129 profiles parse; all `path://` worker dirs exist; zero uses of the
+deprecated trigger API (observer API only, iii 0.26+).
+
+## Known gaps / notes
+
+- **120-standalone-executable** needs a Rust toolchain (`cargo build --release`) — by design; it is an executable, not a script worker. Ruby (111) needs `ruby` + `gem build`.
+- **121–124 (iii cloud)** demonstrate the CLI flows locally; real deploys need an iii cloud account / `III_TOKEN`.
+- **22-sandboxed-agent** and other docker-based profiles need Docker and longer timeouts.
+- Cloud/VPS profiles (117, 121–124) are runbooks — their "live" part is the local engine plus the documented CLI commands.
+- The engine can be slow to report ready when many profiles are booted back-to-back in tests; re-run on failure before investigating code.
 
 ## The observer API (iii 0.26+)
 

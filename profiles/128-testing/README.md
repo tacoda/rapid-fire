@@ -21,8 +21,8 @@ iii call tester::suite --json '{}'
 # → {"passed":3,"failed":0,...}
 
 # shell-level assertions in CI (profile 14 runs these per commit)
-OUT=$(iii call echo::add --json '{"a":2,"b":3}')
-echo "$OUT" | grep -q '"result":5' || exit 1
+OUT=$(iii call tester::ping --json '{"n":41}')
+echo "$OUT" | grep -q '"n":42' || exit 1
 
 # pytest-style: a tests/ dir whose tests call worker functions via the SDK
 ```

@@ -238,7 +238,12 @@ worker.register_function("poly::process", process)
 worker.register_function("poly::route", route)
 worker.register_function("poly::aggregate", aggregate)
 worker.register_function("poly::languages", languages)
+def status(payload):
+    return {"worker": "py_processor", "language": "python", "status": "ready",
+            "functions": ["poly::process", "poly::route", "poly::aggregate", "poly::languages", "poly::demo", "poly::status"]}
+
 worker.register_function("poly::demo", demo)
+worker.register_function("poly::status", status)
 
 if __name__ == "__main__":
     sys.excepthook = lambda *exc: (sys.__excepthook__(*exc), os._exit(1))
