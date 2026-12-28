@@ -39,5 +39,5 @@ iii.config.yaml
 /src/
 /target/
 profiles/*/Cargo.toml
-/src/
-/target/
+profiles/*/src/
+profiles/*/target/
