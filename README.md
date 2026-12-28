@@ -258,6 +258,17 @@ iii call echo::hello --json '{"name":"world"}'
 
 ### Act 19 — Publishing artifacts: worker, kit, executable
 
+iii has three publishable artifact types. Publish each to your team registry:
+
+| Artifact | Profile | Build | Publish | Consume |
+|---|---|---|---|---|
+| **Worker** | 112 `audit-log` | `iii build` | `iii build --publish` → `package://team/audit-log:0.1.0` | `worker: package://team/audit-log` |
+| **Kit** | 119 `monitoring-kit` | `iii build` (packs all `path://` containers) | `iii build --publish` → `package://team/monitoring-kit:1.0.0` | `worker: package://team/monitoring-kit` |
+| **Executable** | 120 `standalone-executable` | `iii build --target aarch64-apple-darwin` (Rust/Go → binary) | `iii build --publish --target <triple>` | download binary, run standalone or with `III_URL` |
+
+Auth: `iii registry login` (or `REGISTRY_API_KEY` / `III_TOKEN` / `iii cloud login`).
+Consumers: `iii compose build` downloads private packages using the saved registry token.
+
 | # | Profile | What it proves | Workers |
 |---|---|---|---|
 | 112 | `audit-log` | Publish a custom worker: iii build → registry → package:// | state + queue + http + custom |
