@@ -10,8 +10,8 @@ a different architectural shape. Switch between them with a single command.
 
 ## Content structure
 
-- **Video Course Part 1** (profiles 1–43): *basic usage* — foundations, data, agentic, automation, infrastructure, console, IDE.
-- **Video Course Part 2** (profiles 44–111): *distributed, cloud & advanced usage* — distributed calls, polyglot, protocols, architecture, security, data platform, production agentic, languages, SDKs.
+- **Course 1 — How to use iii** (profiles 1–43): building apps with iii workers — foundations, data, agentic, automation, infrastructure, console, IDE.
+- **Course 2 — How to build on iii** (profiles 44–111): distributed, cloud & advanced — custom patterns, protocols, architecture, security, data platform, production agentic, every language, and building your own SDK.
 - **Book** (hands-on-iii): both courses combined, plus custom workers, kits, executables, publishing, VPS self-hosting, iii cloud.
 
 ## Quick start
@@ -222,10 +222,11 @@ iii call echo::hello --json '{"name":"world"}'
 > iii worker. Docker + shell means it's unbounded — any language, any runtime,
 > any dependency. Profile 100 proves it: your entire platform on one engine.
 
-### Act 17 — More languages & business workflows (the proof is complete)
+### Act 17 — Languages, business workflows & the SDK
 
 | # | Profile | What it proves | Workers |
 |---|---|---|---|
+| 100 | `platform-engine` | **iii as a platform engine — your whole stack on one bus** | state + queue + http + cron + custom |
 | 101 | `cobol-worker` | COBOL via shell — even 1959 languages work | state + http + shell |
 | 102 | `java-worker` | JVM umbrella — Java, Kotlin, Scala, Clojure, Groovy | state + http + JVM |
 | 103 | `elixir-worker` | BEAM + OTP — Elixir, Erlang, Gleam, LFE | state + http + BEAM |
@@ -233,12 +234,10 @@ iii call echo::hello --json '{"name":"world"}'
 | 105 | `evm-solidity` | EVM chains — Solidity, Vyper via Docker | state + http + EVM |
 | 106 | `internal-workflows` | Employee workflows: onboarding, approvals, IT tickets | state + queue + http + custom |
 | 107 | `customer-facing` | Customer workflows: signup, support, orders, subscriptions | state + queue + http + custom |
-| 109 | `c-worker` | C via compiled binary or FFI | state + http + C |
-| 111 | `ruby-sdk` | Build your own SDK in Ruby — gemspec, wire protocol, demo worker | state + queue + http + ruby |
-
-| 110 | `ruby-worker` | Ruby via gem, shell, or Docker (Rails ecosystem) | state + http + Ruby |
-
 | 108 | `business-metrics` | KPIs: revenue, churn, NPS, funnels, dashboards | state + queue + http + custom |
+| 109 | `c-worker` | C via compiled binary or FFI | state + http + C |
+| 110 | `ruby-worker` | Ruby via gem, shell, or Docker (Rails ecosystem) | state + http + Ruby |
+| 111 | `ruby-sdk` | Build your own SDK in Ruby — gemspec, wire protocol, demo worker | state + queue + http + ruby |
 
 > **The proof is complete.** If you can run it in a shell or a Docker container,
 > it can be a iii worker. Python, TypeScript, Rust, Go, Haskell, Blood, COBOL,
