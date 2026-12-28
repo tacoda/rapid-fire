@@ -19,7 +19,7 @@ containers:
     config_name: shell
   http:
     worker: package://http
-    version: "0.19.1"
+    version: "0.23.2"
     config_name: http
   llm-router:
     worker: package://llm-router

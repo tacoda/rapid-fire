@@ -11,7 +11,7 @@ containers:
     config_name: state
   http:
     worker: package://http
-    version: "0.19.1"
+    version: "0.23.2"
     config_name: http
   blood:
     worker: path://./workers/blood

@@ -1,7 +1,7 @@
-# rapid-fire — 130 iii apps in one repo
+# rapid-fire — 135 iii apps in one repo
 
 A rapid-fire tour of what you can build on [iii](https://iii.dev) — the
-process communication engine. One repo, 130 swappable profiles, each showing
+process communication engine. One repo, 135 swappable profiles, each showing
 a different architectural shape. Switch between them with a single command.
 
 > **iii 0.28.1** · Uses the **observer API** (0.26+) — `worker.observe()`
@@ -40,8 +40,8 @@ The spine of the whole repo — four lines plus cross-cutting practices, each ma
 
 - **Part 1 — Use iii** (profiles 1–60): foundations, data, agentic, automation, infrastructure patterns, **the iii console app (42)**, IDE, distributed (44), protocols, architecture, security.
 - **Part 2 — Build on iii** (profiles 61–111): security (61–64), production integrations (71–75), production agentic services (76–85), data platform (86–90), **every language** (91–111 incl. the Ruby SDK), business workflows (106–108). (Kept long on purpose — this is the bulk of the book.)
-- **Part 3 — Share, host & deliver** (profiles 112–130): SaaS/compliance patterns (112–115), deploy strategies (116) and deploy targets — self-host on a VPS vs iii cloud (117), alerting & monitoring kit (118–119), publishing artifacts + contributing (112/119/120/127), **iii cloud deep dive** (121 auth, 122 deploy & CI delivery, 123 rollback, 124 environments), iii products — browser SDK (125), agent kits (126), registry (127) — cross-cutting practices capstone: testing (128), observation/analytics & learnings (129), standards & regulations (130).
-- **Book** (hands-on-iii): parts 1 + 2 + 3 together — all 130 profiles, nothing additional.
+- **Part 3 — Share, host & deliver** (profiles 112–135): SaaS/compliance patterns (112–115), deploy strategies (116) and deploy targets — self-host on a VPS vs iii cloud (117), alerting & monitoring kit (118–119), publishing artifacts + contributing (112/119/120/127), **iii cloud deep dive** (121 auth, 122 deploy & CI delivery, 123 rollback, 124 environments), iii products — browser SDK (125), agent kits (126), registry (127) — cross-cutting practices capstone: testing (128), observation/analytics & learnings (129), standards & regulations (130), web stack: static assets, Postgres, Redis, CDN/edge, OAuth/CORS (131–135).
+- **Book** (hands-on-iii): parts 1 + 2 + 3 together — all 135 profiles, nothing additional.
 
 
 ## Why iii is a platform engine
@@ -66,6 +66,23 @@ Docker + shell = unbounded. If you can run it in a container or a shell, it's a 
 
 iii's own tagline: *"More application. Less infrastructure."*
 
+## Video script site (Hugo)
+
+The teleprompter/script page exists in two forms:
+
+- **`script.html`** — single self-contained file (no build step): open it in a browser.
+- **`site/`** — the same content as a Hugo site (per-scene pages, part indexes, prev/next nav):
+
+```sh
+python3 site/generate.py        # regenerate site/content from profiles/
+hugo server -s site             # dev server
+hugo -s site                   # build to site/public
+```
+
+`site/generate.py` is the source of truth for acts and part boundaries; it reads
+every profile's README. Regenerate both after adding/changing profiles:
+`python3 site/generate.py && hugo -s site && python3 /tmp/rebuild_html.py` (or copy the generator logic).
+
 ## Quick start
 
 ```sh
@@ -88,7 +105,7 @@ iii compose --up
 iii call echo::hello --json '{"name":"world"}'
 ```
 
-## The 130 profiles
+## The 135 profiles
 
 ### Act 1 — Foundations (the primitives)
 
@@ -353,7 +370,7 @@ iii build --publish           # -> package://your-org/your-worker:0.1.0
 | iii.dev/docs + SDKs (Python/Node/Rust/Browser) | Docs and language SDKs | Doc PRs, SDK improvements, examples |
 
 - Workflow: fork → branch → PR. The registry also lists community workers, so a merged worker or a published `package://` both end up discoverable on workers.iii.dev
-- Publishing (channel 1) is for *your* apps; contributing (channel 2) is for improving *the platform* — this repo's 130 profiles are designed to generate exactly the feedback and examples that feed both
+- Publishing (channel 1) is for *your* apps; contributing (channel 2) is for improving *the platform* — this repo's 135 profiles are designed to generate exactly the feedback and examples that feed both
 
 ### Standards, regulations & policy compliance (part 3 — profile 130)
 
@@ -405,6 +422,20 @@ Full regulation→control→proof map: `profiles/130-compliance-standards/README
 |---|---|---|
 | 130 | `compliance-standards` | Policy-as-code + evidence-backed compliance reports (HIPAA, SOC 2, PCI-DSS, SOX, GDPR, company policy) fed by the observation layer |
 
+### Act 24 — Web stack technologies (servers, cache, database, edge, auth flows)
+
+| # | Profile | Web technology covered |
+|---|---|---|
+| 131 | `static-assets` | Static file hosting + SPA fallback + hashed asset deploys |
+| 132 | `postgres-sql` | Real Postgres via Docker — SQL CRUD + migrations over the wire |
+| 133 | `redis-cache` | Real Redis via Docker — cache, pub-sub, fixed-window rate limiting |
+| 134 | `cdn-edge` | CDN/edge: cache-aside, HIT/MISS, purge on deploy, stale-while-revalidate |
+| 135 | `oauth-cors` | OAuth2 auth-code flow (mock provider) + CORS preflight/headers on the API |
+
+Already covered elsewhere: REST 03, WebSocket 46, GraphQL 47, gRPC 48, SSE 49,
+email 50, object storage 51, API gateway/LB 35 + 44, rate limiting 29,
+cache-aside 30, search 37, uploads/doc processing 26/39, scraping (scrapling), JWT 61.
+
 ## Verification
 
 Every profile is verified two ways:
@@ -418,18 +449,27 @@ for f in $(find profiles -name main.py); do python3 -c "import ast; ast.parse(op
 ./test_profiles.sh START END WAIT   # e.g. ./test_profiles.sh 1 10 10
 ```
 
-Last full pass: **1–3, 116–124, 128–129 PASS live** (123 needed one retry — engine
-startup timing under repeated boots, not a code issue). All 131 `main.py` files
-across 129 profiles parse; all `path://` worker dirs exist; zero uses of the
-deprecated trigger API (observer API only, iii 0.26+).
+**Final pass: all 135 profiles PASS live on iii 0.28.1** (`./test_profiles.sh` over
+1–130 in batches, plus 131–135 individually; every initially-failing profile
+was fixed and retested to PASS — see git log). Static checks: all `main.py` files
+parse, all `path://` worker dirs exist, no duplicate compose keys, zero uses of
+the deprecated trigger API (observer API only, iii 0.26+), every README-referenced
+function is registered in code.
 
-## Known gaps / notes
+Fixes made during verification:
 
-- **120-standalone-executable** needs a Rust toolchain (`cargo build --release`) — by design; it is an executable, not a script worker. Ruby (111) needs `ruby` + `gem build`.
+- `http` worker pinned to `0.19.1` in 88 profiles — that version is no longer published; bumped all to `0.23.2` (fixed 51, 62, 65, 86, 89)
+- **22-sandboxed-agent** had a duplicate `engine:` key (invalid compose YAML) — fixed
+- **120-standalone-executable** had a Rust format-string compile error — fixed; binary builds and runs in standalone and engine modes
+- `switch` now also copies `src/`, `target/`, `Cargo.toml` etc. (build files); test runner got a second readiness round for slow builds
+
+## Known gaps / notes (by design, not bugs)
+
+- **120** needs a Rust toolchain to *rebuild* the binary (`cargo build --release`); **111** needs `ruby` + `gem build`. **132/133** need Docker (postgres/redis images).
 - **121–124 (iii cloud)** demonstrate the CLI flows locally; real deploys need an iii cloud account / `III_TOKEN`.
-- **22-sandboxed-agent** and other docker-based profiles need Docker and longer timeouts.
-- Cloud/VPS profiles (117, 121–124) are runbooks — their "live" part is the local engine plus the documented CLI commands.
-- The engine can be slow to report ready when many profiles are booted back-to-back in tests; re-run on failure before investigating code.
+- Cloud/VPS profiles (117, 121–124) are runbooks — their live part is the local engine plus the documented CLI commands.
+- Docker-based sandbox profiles (22, 83) need Docker and up to ~90s startup; the test runner's second readiness round covers this.
+- Engine readiness can lag when many profiles boot back-to-back in tests; the runner retries before failing.
 
 ## The observer API (iii 0.26+)
 
@@ -522,7 +562,7 @@ rapid-fire/
 │   │           ├── main.py     # Custom worker code (observer API)
 │   │           └── requirements.txt
 │   ├── 02-crud/
-│   └── ... (130 total)
+│   └── ... (135 total)
 └── README.md           # This file
 ```
 

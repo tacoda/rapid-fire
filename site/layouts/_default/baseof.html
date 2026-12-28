@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+{{ $css := resources.Get "css/style.css" }}<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+</head>
+<body>
+<header>
+  <div>
+    <h1><a href="/" style="color:inherit;text-decoration:none">rapid-fire</a></h1>
+    <div class="eyebrow">Video script · {{ .Site.Params.parts }} · {{ len (where .Site.RegularPages "Section" "scenes") }} profiles</div>
+  </div>
+  <nav class="parts">
+    {{ range .Site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+  </nav>
+</header>
+<main>
+{{ block "main" . }}{{ end }}
+</main>
+<footer>rapid-fire · 135 iii profiles · <a href="https://iii.dev" style="color:inherit">iii.dev</a> · single-file version: <code>script.html</code></footer>
+<script>
+// theme toggle (explicit override wins over prefers-color-scheme)
+(function(){
+  var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+</body>
+</html>

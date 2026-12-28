@@ -1,0 +1,18 @@
+{{ define "main" }}
+<section class="intro">
+  <h2>{{ .Title }}</h2>
+  <p class="cue-text">{{ .Description }}</p>
+</section>
+{{ $part := .Section }}
+<ul class="scene-list">
+{{ range where .Site.RegularPages "Section" "scenes" }}
+  {{ if eq (printf "part-%d" .Params.part) $part }}
+<li>
+  <span class="num">{{ printf "%02d" .Params.num }}</span>
+  <span class="pn">{{ .Params.profile }}</span>
+  <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+</li>
+  {{ end }}
+{{ end }}
+</ul>
+{{ end }}

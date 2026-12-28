@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{ $scenes := where .Site.RegularPages "Section" "scenes" }}
+{{ $idx := -1 }}
+{{ range $i, $p := $scenes }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $idx = $i }}{{ end }}{{ end }}
+<section class="scene">
+  <div class="scene-index"><span class="num">{{ printf "%02d" .Params.num }}</span><span class="profile-name">{{ .Params.profile }}</span>{{ if .Params.act }}<span class="pn">{{ .Params.act }}</span>{{ end }}</div>
+  <h3>{{ .Title }}</h3>
+  <pre class="code"><span class="prompt">$ </span>./switch {{ .Params.num }}
+<span class="prompt">$ </span>iii compose --up</pre>
+  <p class="cue-text">Switch to <code>{{ .Params.profile }}</code> and start the engine. Call functions from the profile README: <code>profiles/{{ .Params.profile }}/README.md</code></p>
+  {{ .Content }}
+  <div class="scene-nav">
+    {{ if gt $idx 0 }}<a href="{{ (index $scenes (sub $idx 1)).RelPermalink }}">← {{ (index $scenes (sub $idx 1)).Title }}</a>{{ else }}<span></span>{{ end }}
+    {{ if lt $idx (sub (len $scenes) 1) }}<a href="{{ (index $scenes (add $idx 1)).RelPermalink }}">{{ (index $scenes (add $idx 1)).Title }} →</a>{{ else }}<span></span>{{ end }}
+  </div>
+</section>
+<p class="cue-text"><a href="/part-{{ .Params.part }}/" style="color:var(--brand)">↑ back to Part {{ .Params.part }}</a></p>
+{{ end }}

@@ -15,7 +15,7 @@ containers:
     config_name: queue
   http:
     worker: package://http
-    version: "0.19.1"
+    version: "0.23.2"
     config_name: http
   lake:
     worker: path://./workers/lake

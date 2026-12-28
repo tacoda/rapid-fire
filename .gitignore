@@ -41,3 +41,8 @@ iii.config.yaml
 profiles/*/Cargo.toml
 profiles/*/src/
 profiles/*/target/
+
+# Hugo site build output
+site/public/
+site/resources/
+site/assets/_gen/

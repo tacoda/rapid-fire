@@ -35,7 +35,3 @@ containers:
     scripts:
       run: .venv/bin/python workers/coder/main.py
     working_dir: .
-engine:
-  url: ws://127.0.0.1:49134
-  sandbox:
-    enabled: true

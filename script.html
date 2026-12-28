@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>rapid-fire — video script (111 profiles)</title>
+<title>rapid-fire — video script (135 profiles)</title>
 <style>
 :root {
   --background: #fff; --foreground: #0a0a0a; --card: #fff; --card-foreground: #0a0a0a;
@@ -56,7 +56,7 @@ footer { text-align: center; padding: 2rem; color: var(--muted-foreground); font
 <header>
   <div>
     <h1>rapid-fire</h1>
-    <div class="eyebrow">Video script · Part 1 "Use iii": 1–60 · Part 2 "Build on iii": 61–111 · Part 3 "Share, host & deliver": 112–130 · 130 profiles</div>
+    <div class="eyebrow">Video script · Part 1 "Use iii": 1–60 · Part 2 "Build on iii": 61–111 · Part 3 "Share, host & deliver": 112–135 · 135 profiles</div>
   </div>
   <button class="theme-toggle">☾ dark</button>
 </header>
@@ -841,7 +841,7 @@ footer { text-align: center; padding: 2rem; color: var(--muted-foreground); font
 <span class="prompt">$ </span>iii compose --up</pre>
   <p class="cue-text">Switch to <code>business-metrics</code> and start the engine. Call functions from the profile README.</p>
 </section>
-<section class="act-header"><h2>Act 18 — C, Ruby & Build Your Own SDK</h2><p>C worker, Ruby worker, Ruby SDK from scratch.</p></section>
+<section class="act-header"><h2>Act 18 — C, Ruby & Your Own SDK</h2><p>C worker, Ruby worker, Ruby SDK from scratch.</p></section>
 <section class="scene" id="scene-109">
   <div class="scene-index"><span class="num">109</span><span class="profile-name">c-worker</span></div>
   <h3>C Worker via compiled binary or FFI</h3>
@@ -864,7 +864,8 @@ footer { text-align: center; padding: 2rem; color: var(--muted-foreground); font
 <span class="prompt">$ </span>iii compose --up</pre>
   <p class="cue-text">Switch to <code>ruby-sdk</code> and start the engine. Call functions from the profile README.</p>
 </section>
-<section class="course-break"><h2>Part 3 — Share, host &amp; deliver (112–130)</h2><p>Publish to the registry &amp; contribute to iii open source (112/119/120/127) · deploy strategies &amp; targets — VPS self-host vs iii cloud (116–117) · iii cloud deep dive: auth, CI delivery, rollback, environments (121–124) · browser SDK, agent kits, registry (125–127), practices capstone: testing (128), observation &amp; learnings (129), standards &amp; regulations (130). The book is exactly these three parts together.</p></section>
+<section class="act-header"><h2>Act 19 — Compliance, SaaS & Publishing</h2><p>Audit log, tenancy, deploy strategies, targets, alerting, kit, executable, registry publishing.</p></section>
+<section class="course-break"><h2>Part 3 — Share, host &amp; deliver (112–135)</h2><p>Publish to the registry &amp; contribute to iii open source (112/119/120/127) · deploy strategies &amp; targets — VPS self-host vs iii cloud (116–117) · iii cloud deep dive: auth, CI delivery, rollback, environments (121–124) · browser SDK, agent kits, registry (125–127), practices capstone: testing (128), observation &amp; learnings (129), standards &amp; regulations (130), web stack: static/Postgres/Redis/CDN/OAuth-CORS (131–135). The book is exactly these three parts together.</p></section>
 <section class="scene" id="scene-112">
   <div class="scene-index"><span class="num">112</span><span class="profile-name">audit-log</span></div>
   <h3>audit-log: Publish Your Custom Worker</h3>
@@ -929,6 +930,7 @@ footer { text-align: center; padding: 2rem; color: var(--muted-foreground); font
 <span class="prompt">$ </span>iii compose --up</pre>
   <p class="cue-text">Switch to <code>standalone-executable</code> and start the engine. Call functions from the profile README.</p>
 </section>
+<section class="act-header"><h2>Act 20 — iii cloud deep dive</h2><p>Auth, CI delivery, rollback, environments.</p></section>
 <section class="scene" id="scene-121">
   <div class="scene-index"><span class="num">121</span><span class="profile-name">cloud-auth</span></div>
   <h3>iii Cloud Auth</h3>
@@ -957,6 +959,7 @@ footer { text-align: center; padding: 2rem; color: var(--muted-foreground); font
 <span class="prompt">$ </span>iii compose --up</pre>
   <p class="cue-text">Switch to <code>cloud-environments</code> and start the engine. Call functions from the profile README.</p>
 </section>
+<section class="act-header"><h2>Act 21 — iii products</h2><p>Browser SDK, agent kits, registry.</p></section>
 <section class="scene" id="scene-125">
   <div class="scene-index"><span class="num">125</span><span class="profile-name">browser-sdk</span></div>
   <h3>Browser Worker and SDK</h3>
@@ -994,13 +997,49 @@ footer { text-align: center; padding: 2rem; color: var(--muted-foreground); font
   <p class="cue-text">Switch to <code>analytics-learnings</code> and start the engine. Call functions from the profile README.</p>
 </section>
 <section class="act-header"><h2>Act 23 — Standards, regulations & compliance</h2><p>Policy-as-code + evidence-backed proof from the observation layer: HIPAA, SOC 2, PCI-DSS, SOX, GDPR, company policy.</p></section>
-<div class="course-end-note">◉ Part 3 ends — all 130 profiles complete. Book: hands-on-iii = parts 1 + 2 + 3, nothing additional.</div>
 <section class="scene" id="scene-130">
   <div class="scene-index"><span class="num">130</span><span class="profile-name">compliance-standards</span></div>
   <h3>Standards, regulations & policy compliance</h3>
   <pre class="code"><span class="prompt">$ </span>./switch 130
 <span class="prompt">$ </span>iii compose --up</pre>
   <p class="cue-text">Switch to <code>compliance-standards</code> and start the engine. Call functions from the profile README.</p>
+</section>
+<section class="act-header"><h2>Act 24 — Web stack technologies</h2><p>Static assets/SPA, Postgres via Docker, Redis via Docker, CDN/edge, OAuth2 + CORS.</p></section>
+<section class="scene" id="scene-131">
+  <div class="scene-index"><span class="num">131</span><span class="profile-name">static-assets</span></div>
+  <h3>Static Assets & SPA Hosting</h3>
+  <pre class="code"><span class="prompt">$ </span>./switch 131
+<span class="prompt">$ </span>iii compose --up</pre>
+  <p class="cue-text">Switch to <code>static-assets</code> and start the engine. Call functions from the profile README.</p>
+</section>
+<section class="scene" id="scene-132">
+  <div class="scene-index"><span class="num">132</span><span class="profile-name">postgres-sql</span></div>
+  <h3>Postgres (SQL) via Docker</h3>
+  <pre class="code"><span class="prompt">$ </span>./switch 132
+<span class="prompt">$ </span>iii compose --up</pre>
+  <p class="cue-text">Switch to <code>postgres-sql</code> and start the engine. Call functions from the profile README.</p>
+</section>
+<section class="scene" id="scene-133">
+  <div class="scene-index"><span class="num">133</span><span class="profile-name">redis-cache</span></div>
+  <h3>Redis (cache / pub-sub / rate-limit) via Docker</h3>
+  <pre class="code"><span class="prompt">$ </span>./switch 133
+<span class="prompt">$ </span>iii compose --up</pre>
+  <p class="cue-text">Switch to <code>redis-cache</code> and start the engine. Call functions from the profile README.</p>
+</section>
+<section class="scene" id="scene-134">
+  <div class="scene-index"><span class="num">134</span><span class="profile-name">cdn-edge</span></div>
+  <h3>CDN / Edge Caching</h3>
+  <pre class="code"><span class="prompt">$ </span>./switch 134
+<span class="prompt">$ </span>iii compose --up</pre>
+  <p class="cue-text">Switch to <code>cdn-edge</code> and start the engine. Call functions from the profile README.</p>
+</section>
+<div class="course-end-note">◉ Part 3 ends — all 135 profiles complete. Book: hands-on-iii = parts 1 + 2 + 3, nothing additional.</div>
+<section class="scene" id="scene-135">
+  <div class="scene-index"><span class="num">135</span><span class="profile-name">oauth-cors</span></div>
+  <h3>OAuth2/OIDC + CORS</h3>
+  <pre class="code"><span class="prompt">$ </span>./switch 135
+<span class="prompt">$ </span>iii compose --up</pre>
+  <p class="cue-text">Switch to <code>oauth-cors</code> and start the engine. Call functions from the profile README.</p>
 </section>
 <section class="section-note"><h2>Cross-cutting practices — woven through every part</h2><p><b>Observation / data-gathering:</b> any data that can inform a future decision about the product or platform — logs, traces, metrics, events, evals, agent logs, audit trails (20, 38, 41–43, 85, 112, 118, 119, 129). <b>Analytics &amp; learnings:</b> act on that data — events → metrics → evals → promote the best config (129). Also: testing (128, 14), security (61–64, 83), resilience (29–31, 54, 58–60, 115), compliance (112, 70, 113), cost (81), config &amp; flags (36, 124), incident response (23, 118), release &amp; deployment (116, 117, 121–124), <b>standards &amp; regulations</b> (130: policy-as-code + evidence-backed proof — HIPAA/SOC 2/PCI-DSS/SOX/GDPR fed by observation data), documentation (every README).</p></section>
 </main>

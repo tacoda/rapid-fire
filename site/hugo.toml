@@ -1,0 +1,19 @@
+baseURL = "/"
+title = "rapid-fire — video script"
+defaultContentLanguage = "en"
+disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+[params]
+  parts = "Part 1 Use iii: 1-60 · Part 2 Build on iii: 61-111 · Part 3 Share, host & deliver: 112-135"
+[menu]
+  [[menu.main]]
+    name = "Part 1 — Use iii (1–60)"
+    url = "/part-1/"
+    weight = 1
+  [[menu.main]]
+    name = "Part 2 — Build on iii (61–111)"
+    url = "/part-2/"
+    weight = 2
+  [[menu.main]]
+    name = "Part 3 — Share, host & deliver (112–135)"
+    url = "/part-3/"
+    weight = 3

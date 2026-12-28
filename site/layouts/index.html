@@ -1,0 +1,15 @@
+{{ define "main" }}
+<section class="intro">
+  <h2>rapid-fire — the video script</h2>
+  <p>135 swappable iii apps, one repo. Each scene below is one profile: switch to it, start the engine, call its functions.
+  Three parts — <b>Use iii</b>, <b>Build on iii</b>, <b>Share, host &amp; deliver</b>. The book (hands-on-iii) is exactly these three parts together.</p>
+</section>
+{{ range .Site.Sections }}
+  {{ if ne .Section "scenes" }}
+<section class="scene" style="margin-bottom:1rem">
+  <h3><a href="{{ .RelPermalink }}" style="color:inherit;text-decoration:none">{{ .Title }}</a></h3>
+  <p class="cue-text">{{ .Description }}</p>
+</section>
+  {{ end }}
+{{ end }}
+{{ end }}
