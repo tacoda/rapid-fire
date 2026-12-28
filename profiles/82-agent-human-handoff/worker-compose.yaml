@@ -23,39 +23,3 @@ containers:
     scripts:
       run: .venv/bin/python workers/handoff/main.py
     working_dir: .
-  handoff:
-    worker: path://./workers/handoff
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/handoff/main.py
-    working_dir: .
-  handoff:
-    worker: path://./workers/handoff
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/handoff/main.py
-    working_dir: .
-  handoff:
-    worker: path://./workers/handoff
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/handoff/main.py
-    working_dir: .
-  handoff:
-    worker: path://./workers/handoff
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/handoff/main.py
-    working_dir: .
-  handoff:
-    worker: path://./workers/handoff
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/handoff/main.py
-    working_dir: .
-  handoff:
-    worker: path://./workers/handoff
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/handoff/main.py
-    working_dir: .

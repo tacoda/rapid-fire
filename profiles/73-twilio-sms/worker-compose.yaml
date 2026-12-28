@@ -19,33 +19,3 @@ containers:
     scripts:
       run: .venv/bin/python workers/twilio/main.py
     working_dir: .
-  twilio:
-    worker: path://./workers/twilio
-    start_after: [state, http]
-    scripts:
-      run: .venv/bin/python workers/twilio/main.py
-    working_dir: .
-  twilio:
-    worker: path://./workers/twilio
-    start_after: [state, http]
-    scripts:
-      run: .venv/bin/python workers/twilio/main.py
-    working_dir: .
-  twilio:
-    worker: path://./workers/twilio
-    start_after: [state, http]
-    scripts:
-      run: .venv/bin/python workers/twilio/main.py
-    working_dir: .
-  twilio:
-    worker: path://./workers/twilio
-    start_after: [state, http]
-    scripts:
-      run: .venv/bin/python workers/twilio/main.py
-    working_dir: .
-  twilio:
-    worker: path://./workers/twilio
-    start_after: [state, http]
-    scripts:
-      run: .venv/bin/python workers/twilio/main.py
-    working_dir: .

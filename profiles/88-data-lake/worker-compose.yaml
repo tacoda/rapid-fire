@@ -23,21 +23,3 @@ containers:
     scripts:
       run: .venv/bin/python workers/lake/main.py
     working_dir: .
-  lake:
-    worker: path://./workers/lake
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/lake/main.py
-    working_dir: .
-  lake:
-    worker: path://./workers/lake
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/lake/main.py
-    working_dir: .
-  lake:
-    worker: path://./workers/lake
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/lake/main.py
-    working_dir: .

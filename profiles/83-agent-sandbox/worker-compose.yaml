@@ -23,39 +23,3 @@ containers:
     scripts:
       run: .venv/bin/python workers/sandbox/main.py
     working_dir: .
-  sandbox:
-    worker: path://./workers/sandbox
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/sandbox/main.py
-    working_dir: .
-  sandbox:
-    worker: path://./workers/sandbox
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/sandbox/main.py
-    working_dir: .
-  sandbox:
-    worker: path://./workers/sandbox
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/sandbox/main.py
-    working_dir: .
-  sandbox:
-    worker: path://./workers/sandbox
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/sandbox/main.py
-    working_dir: .
-  sandbox:
-    worker: path://./workers/sandbox
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/sandbox/main.py
-    working_dir: .
-  sandbox:
-    worker: path://./workers/sandbox
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/sandbox/main.py
-    working_dir: .

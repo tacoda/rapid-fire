@@ -23,21 +23,3 @@ containers:
     scripts:
       run: .venv/bin/python workers/pipe/main.py
     working_dir: .
-  pipe:
-    worker: path://./workers/pipe
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/pipe/main.py
-    working_dir: .
-  pipe:
-    worker: path://./workers/pipe
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/pipe/main.py
-    working_dir: .
-  pipe:
-    worker: path://./workers/pipe
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/pipe/main.py
-    working_dir: .

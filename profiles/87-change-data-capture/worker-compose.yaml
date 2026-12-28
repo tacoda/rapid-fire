@@ -27,15 +27,3 @@ containers:
     scripts:
       run: .venv/bin/python workers/cdc/main.py
     working_dir: .
-  cdc:
-    worker: path://./workers/cdc
-    start_after: [state, queue, http, cron]
-    scripts:
-      run: .venv/bin/python workers/cdc/main.py
-    working_dir: .
-  cdc:
-    worker: path://./workers/cdc
-    start_after: [state, queue, http, cron]
-    scripts:
-      run: .venv/bin/python workers/cdc/main.py
-    working_dir: .

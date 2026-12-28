@@ -23,15 +23,3 @@ containers:
     scripts:
       run: .venv/bin/python workers/eda/main.py
     working_dir: .
-  eda:
-    worker: path://./workers/eda
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/eda/main.py
-    working_dir: .
-  eda:
-    worker: path://./workers/eda
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/eda/main.py
-    working_dir: .

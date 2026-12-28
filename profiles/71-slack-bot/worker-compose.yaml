@@ -23,27 +23,3 @@ containers:
     scripts:
       run: .venv/bin/python workers/slack/main.py
     working_dir: .
-  slack:
-    worker: path://./workers/slack
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/slack/main.py
-    working_dir: .
-  slack:
-    worker: path://./workers/slack
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/slack/main.py
-    working_dir: .
-  slack:
-    worker: path://./workers/slack
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/slack/main.py
-    working_dir: .
-  slack:
-    worker: path://./workers/slack
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/slack/main.py
-    working_dir: .

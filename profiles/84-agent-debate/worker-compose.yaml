@@ -23,33 +23,3 @@ containers:
     scripts:
       run: .venv/bin/python workers/debate/main.py
     working_dir: .
-  debate:
-    worker: path://./workers/debate
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/debate/main.py
-    working_dir: .
-  debate:
-    worker: path://./workers/debate
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/debate/main.py
-    working_dir: .
-  debate:
-    worker: path://./workers/debate
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/debate/main.py
-    working_dir: .
-  debate:
-    worker: path://./workers/debate
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/debate/main.py
-    working_dir: .
-  debate:
-    worker: path://./workers/debate
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/debate/main.py
-    working_dir: .

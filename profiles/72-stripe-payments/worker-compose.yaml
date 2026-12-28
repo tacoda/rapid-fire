@@ -23,33 +23,3 @@ containers:
     scripts:
       run: .venv/bin/python workers/stripe/main.py
     working_dir: .
-  stripe:
-    worker: path://./workers/stripe
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/stripe/main.py
-    working_dir: .
-  stripe:
-    worker: path://./workers/stripe
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/stripe/main.py
-    working_dir: .
-  stripe:
-    worker: path://./workers/stripe
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/stripe/main.py
-    working_dir: .
-  stripe:
-    worker: path://./workers/stripe
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/stripe/main.py
-    working_dir: .
-  stripe:
-    worker: path://./workers/stripe
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/stripe/main.py
-    working_dir: .

@@ -23,55 +23,7 @@ containers:
     scripts:
       run: .venv/bin/python workers/github_int/main.py
     working_dir: .
-  github_int:
-    worker: path://./workers/github_int
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/github_int/main.py
-    working_dir: .
-  github_int:
-    worker: path://./workers/github_int
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/github_int/main.py
-    working_dir: .
-  github_int:
-    worker: path://./workers/github_int
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/github_int/main.py
-    working_dir: .
-  github_int:
-    worker: path://./workers/github_int
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/github_int/main.py
-    working_dir: .
-  github_int:
-    worker: path://./workers/github_int
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/github_int/main.py
-    working_dir: .
   _:
-    worker: path://./workers/github_int
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/github_int/main.py
-    working_dir: .
-  github_int:
-    worker: path://./workers/github_int
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/github_int/main.py
-    working_dir: .
-  github_int:
-    worker: path://./workers/github_int
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/github_int/main.py
-    working_dir: .
-  github_int:
     worker: path://./workers/github_int
     start_after: [state, http, queue]
     scripts:

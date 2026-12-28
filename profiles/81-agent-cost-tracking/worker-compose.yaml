@@ -23,21 +23,3 @@ containers:
     scripts:
       run: .venv/bin/python workers/cost/main.py
     working_dir: .
-  cost:
-    worker: path://./workers/cost
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/cost/main.py
-    working_dir: .
-  cost:
-    worker: path://./workers/cost
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/cost/main.py
-    working_dir: .
-  cost:
-    worker: path://./workers/cost
-    start_after: [state, http, queue]
-    scripts:
-      run: .venv/bin/python workers/cost/main.py
-    working_dir: .

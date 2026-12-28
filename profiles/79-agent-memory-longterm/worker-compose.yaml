@@ -23,33 +23,3 @@ containers:
     scripts:
       run: .venv/bin/python workers/memory/main.py
     working_dir: .
-  memory:
-    worker: path://./workers/memory
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/memory/main.py
-    working_dir: .
-  memory:
-    worker: path://./workers/memory
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/memory/main.py
-    working_dir: .
-  memory:
-    worker: path://./workers/memory
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/memory/main.py
-    working_dir: .
-  memory:
-    worker: path://./workers/memory
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/memory/main.py
-    working_dir: .
-  memory:
-    worker: path://./workers/memory
-    start_after: [state, queue, http]
-    scripts:
-      run: .venv/bin/python workers/memory/main.py
-    working_dir: .
