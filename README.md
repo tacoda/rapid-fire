@@ -30,7 +30,7 @@ iii compose --up
 iii call echo::hello --json '{"name":"world"}'
 ```
 
-## The 70 profiles
+## The 111 profiles
 
 ### Act 1 — Foundations (the primitives)
 
