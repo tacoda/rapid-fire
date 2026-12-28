@@ -1,28 +1,40 @@
-"""Polyglot coordinator — demonstrates iii's language-agnostic architecture.
+"""Polyglot platform — a holistic system with parts in different languages.
 
-iii workers communicate via WebSocket + JSON. Any language that can speak
-WebSocket can be a iii worker. This coordinator shows the polyglot pattern:
+Demonstrates: build a complete system where each component uses the
+language best suited to its problem domain, all coordinated through iii.
 
-  Python  — data processing, orchestration (full SDK: iii-sdk)
-  Node/TS — API layer, async I/O (SDK: iii npm package or raw WebSocket)
-  Rust    — performance-critical compute (SDK: iii-sdk crate)
-  Go      — concurrent services (SDK: iii-sdk Go module)
-  Shell   — system operations (iii CLI or raw WebSocket)
-  Docker  — any language/runtime (container exposes WebSocket endpoint)
+Architecture — best language for each job:
+  ┌─────────────────────────────────────────────────────────┐
+  │                    iii engine (bus)                      │
+  │  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐  │
+  │  │ Python   │ │TypeScript│ │  Rust    │ │   Go     │  │
+  │  │ orchestr │ │  API     │ │ compute  │ │  infra   │  │
+  │  │  ator    │ │  layer   │ │  engine  │ │  svcs    │  │
+  │  └────┬─────┘ └────┬─────┘ └────┬─────┘ └────┬─────┘  │
+  │       └─────────────┴─────────────┴─────────────┘         │
+  │                    state worker                          │
+  └─────────────────────────────────────────────────────────┘
+
+  Python  — orchestration, data processing, ML glue (this worker)
+  TypeScript — web API, async I/O, real-time (profile 93)
+  Rust    — performance-critical compute (profile 91)
+  Go      — concurrent infrastructure services (profile 92)
+  Shell   — system ops, Blood/Haskell via shell (profiles 95-96)
+  Docker  — any other language/runtime (profile 97)
+  FFI/C   — native code integration (profiles 98-99, 51)
 
 Functions:
-  poly::process     — process data (Python)
-  poly::aggregate   — aggregate results from all language workers
-  poly::languages   — list supported languages and their SDKs
-  poly::status      — return coordinator status
-  poly::demo        — run a full polyglot demo
+  poly::process     — Python data processing
+  poly::route       — route a task to the right language worker
+  poly::aggregate   — combine results from all language workers
+  poly::languages   — list all supported languages and their roles
+  poly::demo        — full polyglot demo
 """
 
 import os
 import sys
 import threading
 import json
-import subprocess
 from datetime import datetime, timezone
 
 from iii import InitOptions, register_worker
@@ -33,77 +45,118 @@ worker = register_worker(
 )
 
 
-def _state(function_id: str, payload: dict) -> dict:
-    return worker.call({"function_id": function_id, "payload": payload})
+def _state(fn, p):
+    return worker.call({"function_id": fn, "payload": p})
 
 
+# Each language mapped to its best-suited domain
 LANGUAGES = {
     "python": {
-        "sdk": "iii-sdk (pip install iii-sdk)",
-        "best_for": "Data processing, orchestration, glue code, ML/AI",
-        "example": "This worker",
+        "sdk": "pip install iii-sdk",
+        "best_for": "Orchestration, data processing, ML/AI, glue code",
+        "profile": "This worker (45) + most profiles",
+        "why": "Rich ecosystem, fast iteration, data libraries",
     },
     "typescript": {
-        "sdk": "iii (npm install iii) or raw WebSocket",
-        "best_for": "API layer, async I/O, web handlers, real-time",
-        "example": "workers/ts_api/main.js",
+        "sdk": "npm install iii",
+        "best_for": "Web APIs, async I/O, real-time, frontend backends",
+        "profile": "93-typescript-worker",
+        "why": "Event loop model perfect for I/O-bound APIs",
     },
     "rust": {
-        "sdk": "iii-sdk (cargo add iii-sdk)",
-        "best_for": "Performance-critical compute, CLI tools, systems",
-        "example": "workers/rs_compute/",
+        "sdk": "cargo add iii-sdk",
+        "best_for": "Performance-critical compute, CLI tools, systems programming",
+        "profile": "91-rust-worker, 98-ffi-rust",
+        "why": "Zero-cost abstractions, memory safety, raw speed",
     },
     "go": {
-        "sdk": "iii-sdk (go get github.com/iii-engine/iii-sdk-go)",
-        "best_for": "Concurrent services, network servers, DevOps",
-        "example": "workers/go_worker/",
+        "sdk": "go get github.com/iii-engine/iii-sdk-go",
+        "best_for": "Concurrent services, network servers, DevOps tools",
+        "profile": "92-go-worker",
+        "why": "Goroutines for massive concurrency, great stdlib",
     },
-    "shell": {
-        "sdk": "iii CLI or raw WebSocket",
-        "best_for": "System operations, file management, glue scripts",
-        "example": "workers/sh_system/main.sh",
+    "haskell": {
+        "sdk": "via shell/compiled binary",
+        "best_for": "Correctness-critical logic, formal verification, DSLs",
+        "profile": "96-haskell-shell",
+        "why": "Pure functions, strong type system, algebraic data types",
     },
-    "docker": {
-        "sdk": "Any — container exposes WebSocket endpoint",
-        "best_for": "Legacy apps, specialized runtimes, isolation",
-        "example": "Any Docker image with a iii-compatible endpoint",
+    "blood": {
+        "sdk": "via shell (esoteric)",
+        "best_for": "Proof that ANY language works — esoteric included",
+        "profile": "95-blood-shell",
+        "why": "Demonstrates iii is unbounded: shell + WebSocket = worker",
+    },
+    "c/c++": {
+        "sdk": "via FFI or C extension",
+        "best_for": "Native libraries, hardware access, legacy integration",
+        "profile": "99-c-extension-python, 98-ffi-rust, 51-object-storage",
+        "why": "Direct hardware/memory access, existing C libraries",
+    },
+    "docker/any": {
+        "sdk": "any Docker image with WebSocket support",
+        "best_for": "Legacy apps, specialized runtimes, language isolation",
+        "profile": "97-docker-worker",
+        "why": "Container = any language, any dependencies, any runtime",
     },
 }
 
 
 def process(payload: dict) -> dict:
-    """Process data using Python (the coordinator's native language)."""
+    """Python: data processing and orchestration."""
     data = payload.get("data", [])
     if not isinstance(data, list):
         data = [data]
 
     processed = [
-        {
-            "item": item,
-            "length": len(str(item)),
-            "upper": str(item).upper(),
-            "processed_by": "python",
-        }
+        {"item": item, "length": len(str(item)), "upper": str(item).upper(),
+         "processed_by": "python", "domain": "data_processing"}
         for item in data
     ]
 
-    _state("state::set", {
-        "scope": "polyglot",
-        "key": "py_result",
-        "value": processed,
-    })
+    _state("state::set", {"scope": "polyglot", "key": "py_result", "value": processed})
+    return {"language": "python", "domain": "orchestration", "count": len(processed), "results": processed}
+
+
+def route(payload: dict) -> dict:
+    """Route a task to the best language worker for the job."""
+    body = payload.get("body", payload)
+    task_type = body.get("task_type", "compute")
+    data = body.get("data", {})
+
+    # Map task type to best language
+    routing = {
+        "orchestration": "python",
+        "data_processing": "python",
+        "api_request": "typescript",
+        "real_time": "typescript",
+        "compute_heavy": "rust",
+        "native_call": "rust (FFI)" if "c" in str(body) else "c extension",
+        "concurrent_io": "go",
+        "network_service": "go",
+        "system_op": "shell",
+        "correctness_critical": "haskell",
+        "anything_else": "docker",
+    }
+
+    best = routing.get(task_type, "python")
+    rid = f"{task_type}:{datetime.now(timezone.utc).isoformat()}"
+
+    _state("state::set", {"scope": "polyglot", "key": f"route:{rid[:20]}",
+                          "value": {"task_type": task_type, "routed_to": best, "data": data, "at": rid}})
 
     return {
-        "language": "python",
-        "count": len(processed),
-        "results": processed,
+        "task_type": task_type,
+        "routed_to": best,
+        "reason": LANGUAGES.get(best.split(" ")[0], {}).get("why", ""),
+        "sdk": LANGUAGES.get(best.split(" ")[0], {}).get("sdk", ""),
     }
 
 
 def aggregate(payload: dict) -> dict:
-    """Aggregate results from all polyglot workers via state."""
+    """Combine results from all language workers via shared state."""
     results = {}
-    for lang in ["py", "ts", "rs", "go", "sh"]:
+    for lang in ["py", "ts", "rs", "go", "sh", "hs", "c"]:
         val = _state("state::get", {"scope": "polyglot", "key": f"{lang}_result"})
         if val is not None:
             results[lang] = val
@@ -112,73 +165,53 @@ def aggregate(payload: dict) -> dict:
         "coordinator": "python",
         "results": results,
         "languages_reporting": list(results.keys()),
-        "total_workers": len(results),
+        "message": "Each language did what it's best at — coordinated through iii",
     }
 
 
 def languages(payload: dict) -> dict:
-    """List all supported languages and their iii SDKs."""
-    return {
-        "languages": LANGUAGES,
-        "count": len(LANGUAGES),
-        "message": "iii is language-agnostic — any language with WebSocket support can be a worker",
-    }
-
-
-def status(payload: dict) -> dict:
-    return {
-        "coordinator": "python",
-        "status": "healthy",
-        "languages_supported": list(LANGUAGES.keys()),
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-    }
+    """List all supported languages, their SDKs, and best use cases."""
+    return {"languages": LANGUAGES, "count": len(LANGUAGES),
+            "message": "iii is language-agnostic — pick the best tool for each job"}
 
 
 def demo(payload: dict) -> dict:
-    """Run a full polyglot demo — process data and aggregate results."""
-    data = payload.get("data", ["hello", "world", "iii"])
+    """Full polyglot demo — simulate all language workers contributing."""
+    body = payload.get("body", payload)
+    data = body.get("data", ["hello", "world", "iii"])
 
-    # Step 1: Python processes the data
+    # Python processes
     py_result = process({"data": data})
 
-    # Step 2: Simulate other language workers writing to state
-    # (In production, these would be separate workers in Node/Rust/Go/Shell)
-    _state("state::set", {
-        "scope": "polyglot",
-        "key": "ts_result",
-        "value": [{"item": d, "processed_by": "typescript", "async": True} for d in data],
-    })
-    _state("state::set", {
-        "scope": "polyglot",
-        "key": "rs_result",
-        "value": [{"item": d, "processed_by": "rust", "fast": True} for d in data],
-    })
-    _state("state::set", {
-        "scope": "polyglot",
-        "key": "sh_result",
-        "value": [{"item": d, "processed_by": "shell", "system": True} for d in data],
-    })
+    # Simulate other languages writing results to shared state
+    _state("state::set", {"scope": "polyglot", "key": "ts_result",
+                          "value": [{"item": d, "processed_by": "typescript", "domain": "api"} for d in data]})
+    _state("state::set", {"scope": "polyglot", "key": "rs_result",
+                          "value": [{"item": d, "processed_by": "rust", "domain": "compute"} for d in data]})
+    _state("state::set", {"scope": "polyglot", "key": "go_result",
+                          "value": [{"item": d, "processed_by": "go", "domain": "concurrent"} for d in data]})
+    _state("state::set", {"scope": "polyglot", "key": "sh_result",
+                          "value": [{"item": d, "processed_by": "shell", "domain": "system"} for d in data]})
 
-    # Step 3: Aggregate all results
-    agg_result = aggregate({})
+    agg = aggregate({})
 
     return {
-        "demo": "polyglot",
+        "demo": "holistic polyglot system",
         "input": data,
         "python_result": py_result,
-        "aggregated": agg_result,
-        "message": "Each language did what it's best at, coordinated through iii state",
+        "all_languages": agg,
+        "message": "One system, multiple languages, each in its element — all on iii",
     }
 
 
 worker.register_function("poly::process", process)
+worker.register_function("poly::route", route)
 worker.register_function("poly::aggregate", aggregate)
 worker.register_function("poly::languages", languages)
-worker.register_function("poly::status", status)
 worker.register_function("poly::demo", demo)
 
 if __name__ == "__main__":
     sys.excepthook = lambda *exc: (sys.__excepthook__(*exc), os._exit(1))
-    print("poly worker: polyglot coordinator (Python)")
-    print(f"  supports: {', '.join(LANGUAGES.keys())}")
+    print("poly worker: holistic polyglot platform")
+    print(f"  languages: {', '.join(LANGUAGES.keys())}")
     threading.Event().wait()

@@ -1,0 +1,61 @@
+startup_timeout: 30s
+stop_timeout: 5s
+
+engine:
+  url: ws://127.0.0.1:49134
+
+containers:
+  state:
+    worker: package://state
+    version: "0.23.1"
+    config_name: state
+  http:
+    worker: package://http
+    version: "0.19.1"
+    config_name: http
+  queue:
+    worker: package://queue
+    version: "0.22.2"
+    config_name: queue
+  s:
+    worker: path://./workers/s
+    start_after: [state, http, queue]
+    scripts:
+      run: .venv/bin/python workers/s/main.py
+    working_dir: .
+  a:
+    worker: path://./workers/a
+    start_after: [state, http, queue]
+    scripts:
+      run: .venv/bin/python workers/a/main.py
+    working_dir: .
+  n:
+    worker: path://./workers/n
+    start_after: [state, http, queue]
+    scripts:
+      run: .venv/bin/python workers/n/main.py
+    working_dir: .
+  d:
+    worker: path://./workers/d
+    start_after: [state, http, queue]
+    scripts:
+      run: .venv/bin/python workers/d/main.py
+    working_dir: .
+  b:
+    worker: path://./workers/b
+    start_after: [state, http, queue]
+    scripts:
+      run: .venv/bin/python workers/b/main.py
+    working_dir: .
+  o:
+    worker: path://./workers/o
+    start_after: [state, http, queue]
+    scripts:
+      run: .venv/bin/python workers/o/main.py
+    working_dir: .
+  x:
+    worker: path://./workers/x
+    start_after: [state, http, queue]
+    scripts:
+      run: .venv/bin/python workers/x/main.py
+    working_dir: .

@@ -1,7 +1,7 @@
-# rapid-fire — 70 iii apps in one repo
+# rapid-fire — 100 iii apps in one repo
 
 A rapid-fire tour of what you can build on [iii](https://iii.dev) — the
-process communication engine. One repo, 70 swappable profiles, each showing
+process communication engine. One repo, 100 swappable profiles, each showing
 a different architectural shape. Switch between them with a single command.
 
 > **iii 0.28.1** · Uses the **observer API** (0.26+) — `worker.observe()`
@@ -162,6 +162,60 @@ iii call echo::hello --json '{"name":"world"}'
 | 69 | `database-migrations` | Schema versioning, expand/contract | state + http + cron + custom |
 | 70 | `data-retention` | TTL, archival, compliance cleanup | state + http + cron + custom |
 
+### Act 13 — Production integrations
+
+| # | Profile | What it proves | Workers |
+|---|---|---|---|
+| 71 | `slack-bot` | Slack slash commands, events, interactive | state + http + queue + custom |
+| 72 | `stripe-payments` | Payment processing with webhooks | state + http + queue + custom |
+| 73 | `twilio-sms` | SMS and voice calls | state + http + custom |
+| 74 | `github-integration` | GitHub issues, PRs, webhooks | state + http + queue + custom |
+| 75 | `shopify-store` | E-commerce: products, orders | state + http + queue + custom |
+
+### Act 14 — Production agentic services
+
+| # | Profile | What it proves | Workers |
+|---|---|---|---|
+| 76 | `agent-orchestrator` | Multi-agent workflow coordination | state + queue + http + custom |
+| 77 | `agent-supervisor` | Supervisor spawns and monitors sub-agents | state + queue + http + custom |
+| 78 | `agent-pipeline` | Sequential agent stages with state passing | state + queue + http + custom |
+| 79 | `agent-memory-longterm` | Persistent memory across sessions | state + queue + http + custom |
+| 80 | `agent-guardrails` | Input/output validation, PII detection, rate limits | state + http + queue + custom |
+| 81 | `agent-cost-tracking` | Token usage and cost monitoring per agent | state + http + queue + custom |
+| 82 | `agent-human-handoff` | Agent escalates to human when uncertain | state + queue + http + custom |
+| 83 | `agent-sandbox` | Safe execution of agent-generated code | state + http + queue + custom |
+| 84 | `agent-debate` | Multi-agent debate for answer quality | state + queue + http + custom |
+| 85 | `production-monitoring` | Logs + metrics + traces + alerts | state + http + cron + queue + custom |
+
+### Act 15 — Data platform
+
+| # | Profile | What it proves | Workers |
+|---|---|---|---|
+| 86 | `event-driven-arch` | Everything is an event | state + queue + http + custom |
+| 87 | `change-data-capture` | Stream DB changes as events | state + queue + http + cron + custom |
+| 88 | `data-lake` | Raw storage with schema-on-read | state + queue + http + custom |
+| 89 | `feature-store` | ML features: online and offline | state + http + queue + custom |
+| 90 | `model-registry` | Version and manage ML models | state + http + custom |
+
+### Act 16 — Polyglot & platform engine (the capstone)
+
+| # | Profile | What it proves | Workers |
+|---|---|---|---|
+| 91 | `rust-worker` | Rust via iii-sdk crate | state + http + rust |
+| 92 | `go-worker` | Go via iii-sdk Go module | state + http + go |
+| 93 | `typescript-worker` | TypeScript via iii npm SDK | state + http + node |
+| 94 | `python-worker-sdk` | Reference Python SDK patterns | state + http + python |
+| 95 | `blood-shell` | Blood esoteric language via shell — proves unbounded | state + http + shell |
+| 96 | `haskell-shell` | Haskell via compiled binary/shell | state + http + shell |
+| 97 | `docker-worker` | ANY language via Docker container | state + http + docker |
+| 98 | `ffi-rust` | C libraries from Rust via FFI | state + http + rust/c |
+| 99 | `c-extension-python` | CPython C extension compiled at build | state + http + c |
+| 100 | `platform-engine` | **iii as a platform engine — your whole stack on one bus** | state + queue + http + cron + custom |
+
+> **iii is a platform framework.** Every service in your platform is just a
+> iii worker. Docker + shell means it's unbounded — any language, any runtime,
+> any dependency. Profile 100 proves it: your entire platform on one engine.
+
 ## The observer API (iii 0.26+)
 
 All profiles use the **observer API** introduced in iii 0.26.0, which
@@ -253,7 +307,7 @@ rapid-fire/
 │   │           ├── main.py     # Custom worker code (observer API)
 │   │           └── requirements.txt
 │   ├── 02-crud/
-│   └── ... (70 total)
+│   └── ... (100 total)
 └── README.md           # This file
 ```
 
