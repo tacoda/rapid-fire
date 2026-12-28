@@ -99,6 +99,24 @@ LANGUAGES = {
         "profile": "97-docker-worker",
         "why": "Container = any language, any dependencies, any runtime",
     },
+    "cobol": {
+        "sdk": "via shell (GnuCOBOL)",
+        "best_for": "Legacy mainframe integration, batch processing",
+        "profile": "101-cobol-worker",
+        "why": "Proves iii is unbounded — even 1959 languages work",
+    },
+    "java/jvm": {
+        "sdk": "JVM + WebSocket library (proves Kotlin, Scala, Clojure, Groovy too)",
+        "best_for": "Enterprise systems, Android, big JVM ecosystems",
+        "profile": "102-java-worker",
+        "why": "One JVM worker = every JVM language on iii",
+    },
+    "elixir/beam": {
+        "sdk": "BEAM VM + WebSocket (proves Erlang, Gleam, LFE too)",
+        "best_for": "Fault-tolerant distributed systems, real-time (WhatsApp-scale)",
+        "profile": "103-elixir-worker",
+        "why": "Actor model maps perfectly to iii's worker model",
+    },
 }
 
 

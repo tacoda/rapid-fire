@@ -1,7 +1,7 @@
-# rapid-fire — 100 iii apps in one repo
+# rapid-fire — 108 iii apps in one repo
 
 A rapid-fire tour of what you can build on [iii](https://iii.dev) — the
-process communication engine. One repo, 100 swappable profiles, each showing
+process communication engine. One repo, 108 swappable profiles, each showing
 a different architectural shape. Switch between them with a single command.
 
 > **iii 0.28.1** · Uses the **observer API** (0.26+) — `worker.observe()`
@@ -216,6 +216,24 @@ iii call echo::hello --json '{"name":"world"}'
 > iii worker. Docker + shell means it's unbounded — any language, any runtime,
 > any dependency. Profile 100 proves it: your entire platform on one engine.
 
+### Act 17 — More languages & business workflows (the proof is complete)
+
+| # | Profile | What it proves | Workers |
+|---|---|---|---|
+| 101 | `cobol-worker` | COBOL via shell — even 1959 languages work | state + http + shell |
+| 102 | `java-worker` | JVM umbrella — Java, Kotlin, Scala, Clojure, Groovy | state + http + JVM |
+| 103 | `elixir-worker` | BEAM + OTP — Elixir, Erlang, Gleam, LFE | state + http + BEAM |
+| 104 | `csharp-dotnet` | .NET 8 umbrella — C#, F#, VB.NET via Docker | state + http + .NET |
+| 105 | `evm-solidity` | EVM chains — Solidity, Vyper via Docker | state + http + EVM |
+| 106 | `internal-workflows` | Employee workflows: onboarding, approvals, IT tickets | state + queue + http + custom |
+| 107 | `customer-facing` | Customer workflows: signup, support, orders, subscriptions | state + queue + http + custom |
+| 108 | `business-metrics` | KPIs: revenue, churn, NPS, funnels, dashboards | state + queue + http + custom |
+
+> **The proof is complete.** If you can run it in a shell or a Docker container,
+> it can be a iii worker. Python, TypeScript, Rust, Go, Haskell, Blood, COBOL,
+> Java/JVM, Elixir/BEAM+OTP, C#/.NET, EVM/Solidity — all on one engine.
+> iii is an extensible platform engine: your whole platform on one bus.
+
 ## The observer API (iii 0.26+)
 
 All profiles use the **observer API** introduced in iii 0.26.0, which
@@ -307,7 +325,7 @@ rapid-fire/
 │   │           ├── main.py     # Custom worker code (observer API)
 │   │           └── requirements.txt
 │   ├── 02-crud/
-│   └── ... (100 total)
+│   └── ... (108 total)
 └── README.md           # This file
 ```
 
