@@ -1,7 +1,7 @@
-# rapid-fire — 108 iii apps in one repo
+# rapid-fire — 110 iii apps in one repo
 
 A rapid-fire tour of what you can build on [iii](https://iii.dev) — the
-process communication engine. One repo, 108 swappable profiles, each showing
+process communication engine. One repo, 110 swappable profiles, each showing
 a different architectural shape. Switch between them with a single command.
 
 > **iii 0.28.1** · Uses the **observer API** (0.26+) — `worker.observe()`
@@ -227,6 +227,9 @@ iii call echo::hello --json '{"name":"world"}'
 | 105 | `evm-solidity` | EVM chains — Solidity, Vyper via Docker | state + http + EVM |
 | 106 | `internal-workflows` | Employee workflows: onboarding, approvals, IT tickets | state + queue + http + custom |
 | 107 | `customer-facing` | Customer workflows: signup, support, orders, subscriptions | state + queue + http + custom |
+| 109 | `c-worker` | C via compiled binary or FFI | state + http + C |
+| 110 | `ruby-worker` | Ruby via gem, shell, or Docker (Rails ecosystem) | state + http + Ruby |
+
 | 108 | `business-metrics` | KPIs: revenue, churn, NPS, funnels, dashboards | state + queue + http + custom |
 
 > **The proof is complete.** If you can run it in a shell or a Docker container,
@@ -325,7 +328,7 @@ rapid-fire/
 │   │           ├── main.py     # Custom worker code (observer API)
 │   │           └── requirements.txt
 │   ├── 02-crud/
-│   └── ... (108 total)
+│   └── ... (110 total)
 └── README.md           # This file
 ```
 

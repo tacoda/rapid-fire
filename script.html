@@ -2893,3 +2893,982 @@ function toggleTheme() {
 </script>
 </body>
 </html>
+<section class="act-header">
+  <h2>Act 1 — Foundations</h2>
+  <p>The five primitives: echo, CRUD, web API, queue, cron.</p>
+</section>
+<section class="scene" id="scene-01">
+  <div class="scene-index"><span class="num">01</span><span class="profile-name">echo</span></div>
+  <h3>One worker, one function</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 1</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>echo</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-02">
+  <div class="scene-index"><span class="num">02</span><span class="profile-name">crud</span></div>
+  <h3>Persistent CRUD with state</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 2</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>crud</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-03">
+  <div class="scene-index"><span class="num">03</span><span class="profile-name">web-api</span></div>
+  <h3>HTTP endpoints from functions</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 3</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>web-api</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-04">
+  <div class="scene-index"><span class="num">04</span><span class="profile-name">queue</span></div>
+  <h3>Durable queues with retries and DLQ</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 4</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>queue</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-05">
+  <div class="scene-index"><span class="num">05</span><span class="profile-name">cron</span></div>
+  <h3>Scheduled execution</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 5</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>cron</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="act-header">
+  <h2>Act 2 — Data & Integration</h2>
+  <p>ETL, event sourcing, file watching, webhooks, real-time.</p>
+</section>
+<section class="scene" id="scene-06">
+  <div class="scene-index"><span class="num">06</span><span class="profile-name">etl-pipeline</span></div>
+  <h3>Fetch → transform → store</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 6</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>etl-pipeline</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-07">
+  <div class="scene-index"><span class="num">07</span><span class="profile-name">event-sourcing</span></div>
+  <h3>Append-only event log + projections</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 7</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>event-sourcing</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-08">
+  <div class="scene-index"><span class="num">08</span><span class="profile-name">file-watcher</span></div>
+  <h3>File watcher (function-based events)</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 8</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>file-watcher</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-09">
+  <div class="scene-index"><span class="num">09</span><span class="profile-name">webhook-receiver</span></div>
+  <h3>HTTP in → queue → async process</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 9</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>webhook-receiver</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-10">
+  <div class="scene-index"><span class="num">10</span><span class="profile-name">realtime-dashboard</span></div>
+  <h3>Live updates via state triggers</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 10</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>realtime-dashboard</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-100">
+  <div class="scene-index"><span class="num">100</span><span class="profile-name">platform-engine</span></div>
+  <h3>iii as Platform Engine</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 100</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>platform-engine</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-101">
+  <div class="scene-index"><span class="num">101</span><span class="profile-name">cobol-worker</span></div>
+  <h3>COBOL Worker</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 101</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>cobol-worker</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-102">
+  <div class="scene-index"><span class="num">102</span><span class="profile-name">java-worker</span></div>
+  <h3>Java Worker (JVM)</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 102</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>java-worker</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-103">
+  <div class="scene-index"><span class="num">103</span><span class="profile-name">elixir-worker</span></div>
+  <h3>Elixir Worker</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 103</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>elixir-worker</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-104">
+  <div class="scene-index"><span class="num">104</span><span class="profile-name">csharp-dotnet</span></div>
+  <h3>C# / .NET Worker</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 104</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>csharp-dotnet</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-105">
+  <div class="scene-index"><span class="num">105</span><span class="profile-name">evm-solidity</span></div>
+  <h3>EVM / Solidity Worker</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 105</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>evm-solidity</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-106">
+  <div class="scene-index"><span class="num">106</span><span class="profile-name">internal-workflows</span></div>
+  <h3>Internal Business Workflows</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 106</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>internal-workflows</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-107">
+  <div class="scene-index"><span class="num">107</span><span class="profile-name">customer-facing</span></div>
+  <h3>Customer-Facing Workflows</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 107</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>customer-facing</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-108">
+  <div class="scene-index"><span class="num">108</span><span class="profile-name">business-metrics</span></div>
+  <h3>Business Metrics and KPIs</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 108</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>business-metrics</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-109">
+  <div class="scene-index"><span class="num">109</span><span class="profile-name">c-worker</span></div>
+  <h3>C Worker via compiled binary or FFI</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 109</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>c-worker</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="act-header">
+  <h2>Act 3 — Agentic Foundations</h2>
+  <p>Harness, agentic queue, RAG.</p>
+</section>
+<section class="scene" id="scene-11">
+  <div class="scene-index"><span class="num">11</span><span class="profile-name">harness</span></div>
+  <h3>Basic agent turn</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 11</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>harness</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-110">
+  <div class="scene-index"><span class="num">110</span><span class="profile-name">ruby-worker</span></div>
+  <h3>Ruby Worker via shell or Docker</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 110</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>ruby-worker</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-12">
+  <div class="scene-index"><span class="num">12</span><span class="profile-name">agentic-queue</span></div>
+  <h3>Human-in-the-loop agent work</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 12</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>agentic-queue</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-13">
+  <div class="scene-index"><span class="num">13</span><span class="profile-name">rag-pipeline</span></div>
+  <h3>Agents with knowledge (RAG)</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 13</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>rag-pipeline</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="act-header">
+  <h2>Act 4 — Automation & Workflows</h2>
+  <p>CI pipeline, workflow engine, factory, full-stack.</p>
+</section>
+<section class="scene" id="scene-14">
+  <div class="scene-index"><span class="num">14</span><span class="profile-name">ci-pipeline</span></div>
+  <h3>Build → test → deploy</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 14</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>ci-pipeline</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-15">
+  <div class="scene-index"><span class="num">15</span><span class="profile-name">workflow-engine</span></div>
+  <h3>Saga pattern with compensation</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 15</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>workflow-engine</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-16">
+  <div class="scene-index"><span class="num">16</span><span class="profile-name">factory</span></div>
+  <h3>Full agentic CI/CD</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 16</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>factory</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-17">
+  <div class="scene-index"><span class="num">17</span><span class="profile-name">full-stack</span></div>
+  <h3>Every primitive on one bus</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 17</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>full-stack</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="act-header">
+  <h2>Act 5 — Production Agentic</h2>
+  <p>Multi-agent, review bot, evals, memory, sandbox, incidents, moderation, search, docs, migrator.</p>
+</section>
+<section class="scene" id="scene-18">
+  <div class="scene-index"><span class="num">18</span><span class="profile-name">multi-agent</span></div>
+  <h3>Supervisor spawns sub-agents</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 18</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>multi-agent</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-19">
+  <div class="scene-index"><span class="num">19</span><span class="profile-name">code-review-bot</span></div>
+  <h3>Automated PR reviews</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 19</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>code-review-bot</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-20">
+  <div class="scene-index"><span class="num">20</span><span class="profile-name">agent-evals</span></div>
+  <h3>Agent quality testing</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 20</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>agent-evals</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-21">
+  <div class="scene-index"><span class="num">21</span><span class="profile-name">agent-memory</span></div>
+  <h3>Cross-session personalization</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 21</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>agent-memory</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-22">
+  <div class="scene-index"><span class="num">22</span><span class="profile-name">sandboxed-agent</span></div>
+  <h3>Safe code execution in microVMs</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 22</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>sandboxed-agent</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-23">
+  <div class="scene-index"><span class="num">23</span><span class="profile-name">incident-response</span></div>
+  <h3>Automated ops investigation</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 23</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>incident-response</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-24">
+  <div class="scene-index"><span class="num">24</span><span class="profile-name">content-moderation</span></div>
+  <h3>AI-moderated content pipeline</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 24</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>content-moderation</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-25">
+  <div class="scene-index"><span class="num">25</span><span class="profile-name">agentic-search</span></div>
+  <h3>Autonomous web research</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 25</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>agentic-search</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-26">
+  <div class="scene-index"><span class="num">26</span><span class="profile-name">doc-processor</span></div>
+  <h3>AI document understanding</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 26</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>doc-processor</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-27">
+  <div class="scene-index"><span class="num">27</span><span class="profile-name">code-migrator</span></div>
+  <h3>Automated refactoring with PRs</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 27</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>code-migrator</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="act-header">
+  <h2>Act 6 — Infrastructure Patterns</h2>
+  <p>Pub-sub, rate limiting, cache, circuit breaker, batch, fanout, sync, gateway, flags, search, metrics, files, webhooks.</p>
+</section>
+<section class="scene" id="scene-28">
+  <div class="scene-index"><span class="num">28</span><span class="profile-name">pub-sub-broadcast</span></div>
+  <h3>Pub/sub broadcast with multiple subscribers</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 28</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>pub-sub-broadcast</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-29">
+  <div class="scene-index"><span class="num">29</span><span class="profile-name">rate-limiter</span></div>
+  <h3>Token bucket rate limiting</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 29</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>rate-limiter</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-30">
+  <div class="scene-index"><span class="num">30</span><span class="profile-name">cache-aside</span></div>
+  <h3>Cache-aside pattern with TTL</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 30</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>cache-aside</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-31">
+  <div class="scene-index"><span class="num">31</span><span class="profile-name">circuit-breaker</span></div>
+  <h3>Circuit breaker pattern</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 31</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>circuit-breaker</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-32">
+  <div class="scene-index"><span class="num">32</span><span class="profile-name">batch-processor</span></div>
+  <h3>Scheduled batch processing</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 32</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>batch-processor</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-33">
+  <div class="scene-index"><span class="num">33</span><span class="profile-name">notification-fanout</span></div>
+  <h3>Notification fan-out</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 33</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>notification-fanout</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-34">
+  <div class="scene-index"><span class="num">34</span><span class="profile-name">data-sync</span></div>
+  <h3>Bi-directional data sync</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 34</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>data-sync</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-35">
+  <div class="scene-index"><span class="num">35</span><span class="profile-name">api-gateway</span></div>
+  <h3>API gateway with route-based backends</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 35</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>api-gateway</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-36">
+  <div class="scene-index"><span class="num">36</span><span class="profile-name">feature-flags</span></div>
+  <h3>Runtime feature flags</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 36</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>feature-flags</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-37">
+  <div class="scene-index"><span class="num">37</span><span class="profile-name">search-indexer</span></div>
+  <h3>Search index builder and query</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 37</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>search-indexer</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-38">
+  <div class="scene-index"><span class="num">38</span><span class="profile-name">metrics-aggregator</span></div>
+  <h3>Metrics collection and aggregation</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 38</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>metrics-aggregator</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-39">
+  <div class="scene-index"><span class="num">39</span><span class="profile-name">file-processor</span></div>
+  <h3>Directory watcher with file processing pipeline</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 39</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>file-processor</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-40">
+  <div class="scene-index"><span class="num">40</span><span class="profile-name">webhook-dispatcher</span></div>
+  <h3>Reliable webhook delivery with retries</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 40</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>webhook-dispatcher</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="act-header">
+  <h2>Act 7 — Observability & Tooling</h2>
+  <p>Logs, console, IDE, distributed, polyglot.</p>
+</section>
+<section class="scene" id="scene-41">
+  <div class="scene-index"><span class="num">41</span><span class="profile-name">logs</span></div>
+  <h3>Centralized Logging</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 41</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>logs</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<div class="course-end-note">◉ Video Course Part 1 ends here — the iii native app (console)</div>
+<section class="scene" id="scene-42">
+  <div class="scene-index"><span class="num">42</span><span class="profile-name">console</span></div>
+  <h3>Console / Observability</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 42</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>console</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="course-break">
+  <h2>Video Course Part 2 begins</h2>
+  <p>The book continues: custom workers, kits, executables, publishing, self-hosting on VPS, iii cloud, distributed systems.</p>
+</section>
+<section class="scene" id="scene-43">
+  <div class="scene-index"><span class="num">43</span><span class="profile-name">ide</span></div>
+  <h3>IDE / Agentic Development Environment</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 43</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>ide</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-44">
+  <div class="scene-index"><span class="num">44</span><span class="profile-name">distributed</span></div>
+  <h3>Distributed Gateway</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 44</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>distributed</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-45">
+  <div class="scene-index"><span class="num">45</span><span class="profile-name">polyglot</span></div>
+  <h3>Polyglot: Best Language for Each Job</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 45</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>polyglot</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="act-header">
+  <h2>Act 8 — Service & Protocol Types</h2>
+  <p>WebSocket, GraphQL, gRPC, SSE, email, object storage.</p>
+</section>
+<section class="scene" id="scene-46">
+  <div class="scene-index"><span class="num">46</span><span class="profile-name">websocket-server</span></div>
+  <h3>WebSocket Server</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 46</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>websocket-server</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-47">
+  <div class="scene-index"><span class="num">47</span><span class="profile-name">graphql-api</span></div>
+  <h3>GraphQL API</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 47</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>graphql-api</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-48">
+  <div class="scene-index"><span class="num">48</span><span class="profile-name">grpc-service</span></div>
+  <h3>gRPC Service</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 48</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>grpc-service</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-49">
+  <div class="scene-index"><span class="num">49</span><span class="profile-name">sse-stream</span></div>
+  <h3>Server-Sent Events</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 49</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>sse-stream</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-50">
+  <div class="scene-index"><span class="num">50</span><span class="profile-name">email-service</span></div>
+  <h3>Email Service</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 50</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>email-service</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-51">
+  <div class="scene-index"><span class="num">51</span><span class="profile-name">object-storage</span></div>
+  <h3>Object Storage</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 51</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>object-storage</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="act-header">
+  <h2>Act 9 — Architectural Patterns</h2>
+  <p>CQRS, outbox, idempotency, locking, BFF, strangler, health, shutdown, bulkhead.</p>
+</section>
+<section class="scene" id="scene-52">
+  <div class="scene-index"><span class="num">52</span><span class="profile-name">cqrs</span></div>
+  <h3>CQRS</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 52</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>cqrs</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-53">
+  <div class="scene-index"><span class="num">53</span><span class="profile-name">transactional-outbox</span></div>
+  <h3>Transactional Outbox</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 53</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>transactional-outbox</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-54">
+  <div class="scene-index"><span class="num">54</span><span class="profile-name">idempotency-keys</span></div>
+  <h3>Idempotency Keys</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 54</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>idempotency-keys</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-55">
+  <div class="scene-index"><span class="num">55</span><span class="profile-name">distributed-locking</span></div>
+  <h3>Distributed Locking</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 55</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>distributed-locking</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-56">
+  <div class="scene-index"><span class="num">56</span><span class="profile-name">backend-for-frontend</span></div>
+  <h3>Backend for Frontend</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 56</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>backend-for-frontend</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-57">
+  <div class="scene-index"><span class="num">57</span><span class="profile-name">strangler-fig</span></div>
+  <h3>Strangler Fig</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 57</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>strangler-fig</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-58">
+  <div class="scene-index"><span class="num">58</span><span class="profile-name">health-checks</span></div>
+  <h3>Health Checks</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 58</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>health-checks</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-59">
+  <div class="scene-index"><span class="num">59</span><span class="profile-name">graceful-shutdown</span></div>
+  <h3>Graceful Shutdown</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 59</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>graceful-shutdown</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-60">
+  <div class="scene-index"><span class="num">60</span><span class="profile-name">bulkhead</span></div>
+  <h3>Bulkhead</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 60</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>bulkhead</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="act-header">
+  <h2>Act 10 — Security</h2>
+  <p>Authentication, RBAC, secrets, input validation.</p>
+</section>
+<section class="scene" id="scene-61">
+  <div class="scene-index"><span class="num">61</span><span class="profile-name">authentication</span></div>
+  <h3>Authentication</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 61</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>authentication</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-62">
+  <div class="scene-index"><span class="num">62</span><span class="profile-name">rbac</span></div>
+  <h3>RBAC</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 62</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>rbac</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-63">
+  <div class="scene-index"><span class="num">63</span><span class="profile-name">secrets-management</span></div>
+  <h3>Secrets Management</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 63</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>secrets-management</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-64">
+  <div class="scene-index"><span class="num">64</span><span class="profile-name">input-validation</span></div>
+  <h3>Input Validation</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 64</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>input-validation</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="act-header">
+  <h2>Act 11 — Advanced Agentic</h2>
+  <p>Tool use, self-correction, multi-modal, agent-to-agent.</p>
+</section>
+<section class="scene" id="scene-65">
+  <div class="scene-index"><span class="num">65</span><span class="profile-name">tool-use</span></div>
+  <h3>Tool Use / Function Calling</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 65</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>tool-use</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-66">
+  <div class="scene-index"><span class="num">66</span><span class="profile-name">self-correction</span></div>
+  <h3>Self-Correction</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 66</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>self-correction</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-67">
+  <div class="scene-index"><span class="num">67</span><span class="profile-name">multi-modal</span></div>
+  <h3>Multi-Modal</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 67</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>multi-modal</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-68">
+  <div class="scene-index"><span class="num">68</span><span class="profile-name">agent-to-agent</span></div>
+  <h3>Agent-to-Agent</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 68</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>agent-to-agent</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="act-header">
+  <h2>Act 12 — Data Lifecycle</h2>
+  <p>Migrations, retention.</p>
+</section>
+<section class="scene" id="scene-69">
+  <div class="scene-index"><span class="num">69</span><span class="profile-name">database-migrations</span></div>
+  <h3>Database Migrations</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 69</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>database-migrations</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-70">
+  <div class="scene-index"><span class="num">70</span><span class="profile-name">data-retention</span></div>
+  <h3>Data Retention</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 70</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>data-retention</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="act-header">
+  <h2>Act 13 — Production Integrations</h2>
+  <p>Slack, Stripe, Twilio, GitHub, Shopify.</p>
+</section>
+<section class="scene" id="scene-71">
+  <div class="scene-index"><span class="num">71</span><span class="profile-name">slack-bot</span></div>
+  <h3>Slack Bot</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 71</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>slack-bot</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-72">
+  <div class="scene-index"><span class="num">72</span><span class="profile-name">stripe-payments</span></div>
+  <h3>Stripe Payments</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 72</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>stripe-payments</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-73">
+  <div class="scene-index"><span class="num">73</span><span class="profile-name">twilio-sms</span></div>
+  <h3>Twilio SMS/Voice</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 73</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>twilio-sms</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-74">
+  <div class="scene-index"><span class="num">74</span><span class="profile-name">github-integration</span></div>
+  <h3>GitHub Integration</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 74</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>github-integration</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-75">
+  <div class="scene-index"><span class="num">75</span><span class="profile-name">shopify-store</span></div>
+  <h3>Shopify Store</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 75</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>shopify-store</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="act-header">
+  <h2>Act 14 — Production Agentic Services</h2>
+  <p>Orchestrator, supervisor, pipeline, memory, guardrails, cost, handoff, sandbox, debate, monitoring.</p>
+</section>
+<section class="scene" id="scene-76">
+  <div class="scene-index"><span class="num">76</span><span class="profile-name">agent-orchestrator</span></div>
+  <h3>Agent Orchestrator</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 76</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>agent-orchestrator</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-77">
+  <div class="scene-index"><span class="num">77</span><span class="profile-name">agent-supervisor</span></div>
+  <h3>Agent Supervisor</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 77</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>agent-supervisor</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-78">
+  <div class="scene-index"><span class="num">78</span><span class="profile-name">agent-pipeline</span></div>
+  <h3>Agent Pipeline</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 78</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>agent-pipeline</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-79">
+  <div class="scene-index"><span class="num">79</span><span class="profile-name">agent-memory-longterm</span></div>
+  <h3>Long-Term Agent Memory</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 79</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>agent-memory-longterm</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-80">
+  <div class="scene-index"><span class="num">80</span><span class="profile-name">agent-guardrails</span></div>
+  <h3>Agent Guardrails</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 80</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>agent-guardrails</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-81">
+  <div class="scene-index"><span class="num">81</span><span class="profile-name">agent-cost-tracking</span></div>
+  <h3>Agent Cost Tracking</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 81</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>agent-cost-tracking</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-82">
+  <div class="scene-index"><span class="num">82</span><span class="profile-name">agent-human-handoff</span></div>
+  <h3>Human-in-the-Loop</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 82</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>agent-human-handoff</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-83">
+  <div class="scene-index"><span class="num">83</span><span class="profile-name">agent-sandbox</span></div>
+  <h3>Agent Sandbox</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 83</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>agent-sandbox</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-84">
+  <div class="scene-index"><span class="num">84</span><span class="profile-name">agent-debate</span></div>
+  <h3>Multi-Agent Debate</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 84</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>agent-debate</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-85">
+  <div class="scene-index"><span class="num">85</span><span class="profile-name">production-monitoring</span></div>
+  <h3>Production Monitoring</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 85</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>production-monitoring</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="act-header">
+  <h2>Act 15 — Data Platform</h2>
+  <p>EDA, CDC, data lake, feature store, model registry.</p>
+</section>
+<section class="scene" id="scene-86">
+  <div class="scene-index"><span class="num">86</span><span class="profile-name">event-driven-arch</span></div>
+  <h3>Event-Driven Architecture</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 86</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>event-driven-arch</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-87">
+  <div class="scene-index"><span class="num">87</span><span class="profile-name">change-data-capture</span></div>
+  <h3>Change Data Capture</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 87</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>change-data-capture</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-88">
+  <div class="scene-index"><span class="num">88</span><span class="profile-name">data-lake</span></div>
+  <h3>Data Lake</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 88</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>data-lake</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-89">
+  <div class="scene-index"><span class="num">89</span><span class="profile-name">feature-store</span></div>
+  <h3>Feature Store</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 89</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>feature-store</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-90">
+  <div class="scene-index"><span class="num">90</span><span class="profile-name">model-registry</span></div>
+  <h3>Model Registry</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 90</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>model-registry</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="act-header">
+  <h2>Act 16 — Polyglot & Platform Engine</h2>
+  <p>Rust, Go, TypeScript, Python, Blood, Haskell, Docker, FFI, C extension, platform engine capstone.</p>
+</section>
+<section class="scene" id="scene-91">
+  <div class="scene-index"><span class="num">91</span><span class="profile-name">rust-worker</span></div>
+  <h3>Rust Worker</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 91</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>rust-worker</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-92">
+  <div class="scene-index"><span class="num">92</span><span class="profile-name">go-worker</span></div>
+  <h3>Go Worker</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 92</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>go-worker</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-93">
+  <div class="scene-index"><span class="num">93</span><span class="profile-name">typescript-worker</span></div>
+  <h3>TypeScript Worker</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 93</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>typescript-worker</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-94">
+  <div class="scene-index"><span class="num">94</span><span class="profile-name">python-worker-sdk</span></div>
+  <h3>Python Worker SDK</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 94</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>python-worker-sdk</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-95">
+  <div class="scene-index"><span class="num">95</span><span class="profile-name">blood-shell</span></div>
+  <h3>Blood Language Shell</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 95</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>blood-shell</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-96">
+  <div class="scene-index"><span class="num">96</span><span class="profile-name">haskell-shell</span></div>
+  <h3>Haskell Shell</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 96</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>haskell-shell</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-97">
+  <div class="scene-index"><span class="num">97</span><span class="profile-name">docker-worker</span></div>
+  <h3>Docker Worker</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 97</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>docker-worker</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-98">
+  <div class="scene-index"><span class="num">98</span><span class="profile-name">ffi-rust</span></div>
+  <h3>FFI via Rust</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 98</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>ffi-rust</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+<section class="scene" id="scene-99">
+  <div class="scene-index"><span class="num">99</span><span class="profile-name">c-extension-python</span></div>
+  <h3>C Extension Python</h3>
+  <pre class="code"><span class="prompt">$ </span><span class="cmd">./switch 99</span>
+<span class="prompt">$ </span><span class="cmd">iii compose --up</span></pre>
+  <p class="cue-text">Switch to <code>c-extension-python</code> and start the engine. Call the functions shown in the profile README.</p>
+</section>
+
+
+
+
+  <footer class="footer">
+    rapid-fire · 100 profiles · one engine<br>
+    github.com/tacoda/rapid-fire · iii 0.28.1
+  </footer>
+
+</div><!-- /.shell -->
+
+<script>
+function toggleTheme() {
+  const root = document.documentElement;
+  const btn = document.getElementById('theme-btn');
+  const current = root.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  btn.textContent = next === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('rf-theme', next);
+}
+(function() {
+  const saved = localStorage.getItem('rf-theme');
+  if (saved) {
+    document.documentElement.setAttribute('data-theme', saved);
+    document.getElementById('theme-btn').textContent = saved === 'dark' ? 'light' : 'dark';
+  }
+})();
+</script>
+</body>
+</html>

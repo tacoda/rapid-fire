@@ -117,6 +117,18 @@ LANGUAGES = {
         "profile": "103-elixir-worker",
         "why": "Actor model maps perfectly to iii's worker model",
     },
+    "c": {
+        "sdk": "compiled binary + WebSocket, or FFI from any language",
+        "best_for": "Systems programming, embedded, maximum performance",
+        "profile": "109-c-worker, 98-ffi-rust, 99-c-extension-python",
+        "why": "The foundation — everything else compiles to C eventually",
+    },
+    "ruby": {
+        "sdk": "gem install iii-sdk-ruby, or shell/Docker",
+        "best_for": "Web apps (Rails), automation, DSLs, dev tooling",
+        "profile": "110-ruby-worker",
+        "why": "Rich gem ecosystem, fast prototyping, Rails integration",
+    },
 }
 
 
