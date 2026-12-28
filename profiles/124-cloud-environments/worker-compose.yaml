@@ -1,0 +1,21 @@
+startup_timeout: 30s
+stop_timeout: 5s
+
+engine:
+  url: ws://127.0.0.1:49134
+
+containers:
+  state:
+    worker: package://state
+    version: "0.23.1"
+    config_name: state
+  http:
+    worker: package://http
+    version: "0.19.1"
+    config_name: http
+  cloudenvs:
+    worker: path://./workers/cloudenvs
+    start_after: [state, http]
+    scripts:
+      run: .venv/bin/python workers/cloudenvs/main.py
+    working_dir: .

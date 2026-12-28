@@ -1,7 +1,7 @@
-# rapid-fire — 120 iii apps in one repo
+# rapid-fire — 124 iii apps in one repo
 
 A rapid-fire tour of what you can build on [iii](https://iii.dev) — the
-process communication engine. One repo, 120 swappable profiles, each showing
+process communication engine. One repo, 124 swappable profiles, each showing
 a different architectural shape. Switch between them with a single command.
 
 > **iii 0.28.1** · Uses the **observer API** (0.26+) — `worker.observe()`
@@ -11,8 +11,9 @@ a different architectural shape. Switch between them with a single command.
 ## Content structure
 
 - **Course 1 — How to use iii** (profiles 1–43): building apps with iii workers — foundations, data, agentic, automation, infrastructure, console, IDE.
-- **Course 2 — How to build on iii** (profiles 44–120): distributed, cloud & advanced — custom patterns, protocols, architecture, security, data platform, production agentic, every language, and building your own SDK.
-- **Book** (hands-on-iii): both courses combined, plus custom workers, kits, executables, publishing, VPS self-hosting, iii cloud.
+- **Course 2 — How to build on iii** (profiles 44–120): distributed & advanced — custom patterns, protocols, architecture, security, data platform, production agentic, every language, SDKs, publishing artifacts.
+- **Course 3 — iii cloud** (profiles 121–124): auth, deploy, rollback, environments. Plus VPS self-hosting in the book.
+- **Book** (hands-on-iii): all three courses combined, plus custom workers, kits, executables, publishing, VPS self-hosting.
 
 ## Quick start
 
@@ -36,7 +37,7 @@ iii compose --up
 iii call echo::hello --json '{"name":"world"}'
 ```
 
-## The 120 profiles
+## The 124 profiles
 
 ### Act 1 — Foundations (the primitives)
 
@@ -275,6 +276,15 @@ Consumers: `iii compose build` downloads private packages using the saved regist
 | 119 | `monitoring-kit` | Publish a KIT: bundle of workers as one package:// unit | state + queue + http + 3 custom |
 | 120 | `standalone-executable` | Publish an EXECUTABLE: compiled binary, standalone or engine mode | rust binary |
 
+### Act 20 — iii cloud deep dive
+
+| # | Profile | What it proves |
+|---|---|---|
+| 121 | `cloud-auth` | iii cloud login, III_TOKEN, OIDC in CI, whoami |
+| 122 | `cloud-deploy` | deploy folder or commit, .iiicloudignore, CI-built environments |
+| 123 | `cloud-rollback` | rollback semantics — what is preserved vs reverted |
+| 124 | `cloud-environments` | multi-environment, --env flag, machine groups, config versions |
+
 ## The observer API (iii 0.26+)
 
 All profiles use the **observer API** introduced in iii 0.26.0, which
@@ -366,7 +376,7 @@ rapid-fire/
 │   │           ├── main.py     # Custom worker code (observer API)
 │   │           └── requirements.txt
 │   ├── 02-crud/
-│   └── ... (120 total)
+│   └── ... (124 total)
 └── README.md           # This file
 ```
 
